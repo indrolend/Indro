@@ -43,4 +43,3 @@ test('identical traces have no differences', () => {
   const trace = load('original.jsonl');
   assert.deepEqual(compare(trace, trace), []);
 });
-

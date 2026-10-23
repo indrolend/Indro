@@ -169,5 +169,3 @@ export function compareRepositories(leftPath, rightPath, outputPath) {
 
   return { output: out, summary: counts };
 }
-
-
