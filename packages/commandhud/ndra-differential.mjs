@@ -183,8 +183,8 @@ export function runDifferential({ left, right, out, epsilon = 0 }) {
     const build = join(destination, 'build');
     run('cmake', [
       '-S', fixture, '-B', build,
-      `-DNATIVE_ROOT=${roots.left.replaceAll('\\', '/')}`,
-      `-DMIGRATED_ROOT=${roots.right.replaceAll('\\', '/')}`,
+      `-DNDRA_LEFT_GAME=${locations.left.replaceAll('\\', '/')}`,
+      `-DNDRA_RIGHT_GAME=${locations.right.replaceAll('\\', '/')}`,
     ], destination, 'configure');
     run('cmake', [
       '--build', build, '--config', 'Release',
