@@ -1,0 +1,1543 @@
+{
+  "schema_version": "ndra.gauntlet/v1",
+  "purpose": "Deterministic bounded residue behavior exploration",
+  "seed": 0,
+  "cases": [
+    {
+      "id": "R000-T1",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R000-T2",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R000-T4",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R000-T8",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R001-T1",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R001-T2",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R001-T4",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R001-T8",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R010-T1",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R010-T2",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R010-T4",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R010-T8",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R011-T1",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R011-T2",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R011-T4",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R011-T8",
+      "height": 0,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R200-T1",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R200-T2",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R200-T4",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R200-T8",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R201-T1",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R201-T2",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R201-T4",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R201-T8",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R210-T1",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R210-T2",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R210-T4",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R210-T8",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R211-T1",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R211-T2",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R211-T4",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R211-T8",
+      "height": 0,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R400-T1",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R400-T2",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R400-T4",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R400-T8",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R401-T1",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R401-T2",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R401-T4",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R401-T8",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R410-T1",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R410-T2",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R410-T4",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R410-T8",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R411-T1",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R411-T2",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R411-T4",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R411-T8",
+      "height": 0,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R250-T1",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R250-T2",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R250-T4",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R250-T8",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R251-T1",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R251-T2",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R251-T4",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R251-T8",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R260-T1",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R260-T2",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R260-T4",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R260-T8",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R261-T1",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R261-T2",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R261-T4",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R261-T8",
+      "height": 0.25,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R450-T1",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R450-T2",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R450-T4",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R450-T8",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R451-T1",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R451-T2",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R451-T4",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R451-T8",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R460-T1",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R460-T2",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R460-T4",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R460-T8",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R461-T1",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R461-T2",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R461-T4",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R461-T8",
+      "height": 0.25,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R650-T1",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R650-T2",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R650-T4",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R650-T8",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R651-T1",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R651-T2",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R651-T4",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R651-T8",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R660-T1",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R660-T2",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R660-T4",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R660-T8",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R661-T1",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R661-T2",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R661-T4",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R661-T8",
+      "height": 0.25,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R1000-T1",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R1000-T2",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R1000-T4",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R1000-T8",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R1001-T1",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R1001-T2",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R1001-T4",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R1001-T8",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R1010-T1",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R1010-T2",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R1010-T4",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R1010-T8",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R1011-T1",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R1011-T2",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R1011-T4",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R1011-T8",
+      "height": 1,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R1200-T1",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R1200-T2",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R1200-T4",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R1200-T8",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R1201-T1",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R1201-T2",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R1201-T4",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R1201-T8",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R1210-T1",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R1210-T2",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R1210-T4",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R1210-T8",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R1211-T1",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R1211-T2",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R1211-T4",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R1211-T8",
+      "height": 1,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R1400-T1",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R1400-T2",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R1400-T4",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R1400-T8",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R1401-T1",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R1401-T2",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R1401-T4",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R1401-T8",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R1410-T1",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R1410-T2",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R1410-T4",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R1410-T8",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R1411-T1",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R1411-T2",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R1411-T4",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R1411-T8",
+      "height": 1,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R2000-T1",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R2000-T2",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R2000-T4",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R2000-T8",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R2001-T1",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R2001-T2",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R2001-T4",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R2001-T8",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R2010-T1",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R2010-T2",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R2010-T4",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R2010-T8",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R2011-T1",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R2011-T2",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R2011-T4",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R2011-T8",
+      "height": 2,
+      "vertical_velocity": -2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R2200-T1",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R2200-T2",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R2200-T4",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R2200-T8",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R2201-T1",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R2201-T2",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R2201-T4",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R2201-T8",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R2210-T1",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R2210-T2",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R2210-T4",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R2210-T8",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R2211-T1",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R2211-T2",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R2211-T4",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R2211-T8",
+      "height": 2,
+      "vertical_velocity": 0,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R2400-T1",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R2400-T2",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R2400-T4",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R2400-T8",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R2401-T1",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R2401-T2",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R2401-T4",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R2401-T8",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": false,
+      "vacuum": true,
+      "ticks": 8
+    },
+    {
+      "id": "R2410-T1",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 1
+    },
+    {
+      "id": "R2410-T2",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 2
+    },
+    {
+      "id": "R2410-T4",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 4
+    },
+    {
+      "id": "R2410-T8",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": false,
+      "ticks": 8
+    },
+    {
+      "id": "R2411-T1",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 1
+    },
+    {
+      "id": "R2411-T2",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 2
+    },
+    {
+      "id": "R2411-T4",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 4
+    },
+    {
+      "id": "R2411-T8",
+      "height": 2,
+      "vertical_velocity": 2,
+      "grounded": true,
+      "vacuum": true,
+      "ticks": 8
+    }
+  ]
+}
