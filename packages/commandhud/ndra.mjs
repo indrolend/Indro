@@ -4,8 +4,11 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { compareRepositories } from './ndra-compare.mjs';
+
 const SCHEMA = 'ndra.commandhud.run/v1';
 const HELP = `CommandHUD NDRA — bounded native differential experiments
+  hud ndra compare --left <path> --right <path> --out <path>
   hud ndra help
   hud ndra inspect residue --repo <path> [--out <path>]
   hud ndra gauntlet finite [--out <path>]
@@ -19,7 +22,7 @@ function parse(args) {
   const options = {};
   for (let i = 0; i < args.length; i++) {
     const value = args[i];
-    if (value === '--repo' || value === '--out') {
+    if (value === '--repo' || value === '--out' || value === '--left' || value === '--right') {
       if (!args[i + 1] || args[i + 1].startsWith('-')) throw new Error(`${value} requires a path.`);
       options[value.slice(2)] = args[++i];
     } else if (value.startsWith('-')) throw new Error(`Unknown NDRA option: ${value}`);
@@ -187,6 +190,16 @@ export async function runNdra(argv) {
       console.log(`EVIDENCE=${dirname(path)}`);
       return 0;
     }
+    if (positionals.join(' ') === 'compare') {
+      if (!options.left || !options.right || !options.out) {
+        throw new Error('compare requires --left, --right, and --out');
+      }
+      const result = compareRepositories(options.left, options.right, options.out);
+      console.log('NDRA_STATUS=COMPLETE');
+      console.log(`EVIDENCE=${result.output}`);
+      console.log(`SUMMARY=${JSON.stringify(result.summary)}`);
+      return 0;
+    }
     const repo = options.repo || process.cwd();
     const authority = verifyRepo(repo);
     let result;
@@ -206,3 +219,4 @@ export async function runNdra(argv) {
     return /requires|Unknown/.test(error.message) ? 2 : 3;
   }
 }
+

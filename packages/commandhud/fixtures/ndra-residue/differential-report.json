@@ -1,0 +1,67 @@
+{
+  "schema": "ndra.runtime-differential/v1",
+  "classification": "COUNTEREXAMPLE",
+  "comparison": "original-native-vs-migrated-parent-cpp",
+  "records_per_runtime": 11,
+  "differing_records": 2,
+  "field_differences": [
+    {
+      "case": "B_airborne",
+      "tick": 0,
+      "field": "post.velocity",
+      "original": "[7.49992561,0.0333332717,0]",
+      "migrated": "[0,-0.13333334,0]"
+    },
+    {
+      "case": "B_airborne",
+      "tick": 0,
+      "field": "native_attracted",
+      "original": "true",
+      "migrated": "false"
+    },
+    {
+      "case": "C_grounded_to_airborne",
+      "tick": 1,
+      "field": "post.velocity",
+      "original": "[3.64997149,6.55192423,0]",
+      "migrated": "[3.65784073,6.41420126,0]"
+    },
+    {
+      "case": "C_grounded_to_airborne",
+      "tick": 1,
+      "field": "native_attracted",
+      "original": "true",
+      "migrated": "false"
+    }
+  ],
+  "identities": [
+    {
+      "Path": "C:\\Users\\indro\\Projects\\data-game\\game\\Game.cpp",
+      "Hash": "CC28DA70533479EBB63070CF53875374E6E7748733887AD9B1E241A26B8CDE06"
+    },
+    {
+      "Path": "C:\\Users\\indro\\Projects\\data-game\\game\\Game.hpp",
+      "Hash": "D07F2B355E298341CA41B3A1C11E8DB3D73A0213D5B073E8AED7F599E0273D43"
+    },
+    {
+      "Path": "C:\\Users\\indro\\Projects\\DigitalBreakdown-Godot-Migration\\parent\\game\\Game.cpp",
+      "Hash": "E77C431600A4A7C2833162AA0BC0E9C9043FAA26173471B26DEAF3901A03AA7D"
+    },
+    {
+      "Path": "C:\\Users\\indro\\Projects\\DigitalBreakdown-Godot-Migration\\parent\\game\\Game.hpp",
+      "Hash": "D07F2B355E298341CA41B3A1C11E8DB3D73A0213D5B073E8AED7F599E0273D43"
+    },
+    {
+      "Path": "C:\\Users\\indro\\Projects\\Indro-NDRA-Formal-Compare\\evidence\\paired-residue\\residue_trace.cpp",
+      "Hash": "9887298A6ABB3A4EB743D37125EB87E441F90F4DDBC81F65E28642B11B58B153"
+    },
+    {
+      "Path": "C:\\Users\\indro\\Projects\\Indro-NDRA-Formal-Compare\\evidence\\paired-residue\\build\\Release\\ndra_original.exe",
+      "Hash": "0C3911B0A59E76A6523A9216338F89A8CC26BCC830EF48FB2197F80695E1E216"
+    },
+    {
+      "Path": "C:\\Users\\indro\\Projects\\Indro-NDRA-Formal-Compare\\evidence\\paired-residue\\build\\Release\\ndra_migrated.exe",
+      "Hash": "F334016A86771F3769C1929A22EB4C8BE2D856FFE90DEB5CF33F6165D65A6322"
+    }
+  ]
+}
