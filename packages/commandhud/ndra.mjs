@@ -5,10 +5,12 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { compareRepositories } from './ndra-compare.mjs';
+import { runDifferential } from './ndra-differential.mjs';
 
 const SCHEMA = 'ndra.commandhud.run/v1';
 const HELP = `CommandHUD NDRA — bounded native differential experiments
   hud ndra compare --left <path> --right <path> --out <path>
+  hud ndra differential --left <path> --right <path> --out <path>
   hud ndra help
   hud ndra inspect residue --repo <path> [--out <path>]
   hud ndra gauntlet finite [--out <path>]
@@ -189,6 +191,20 @@ export async function runNdra(argv) {
       console.log(readFileSync(path, 'utf8').trimEnd());
       console.log(`EVIDENCE=${dirname(path)}`);
       return 0;
+    }
+    if (positionals.join(' ') === 'differential') {
+      if (!options.left || !options.right || !options.out) {
+        throw new Error('differential requires --left, --right, and --out');
+      }
+      const result = runDifferential(options);
+      console.log(`NDRA_STATUS=${result.status}`);
+      console.log(`RECORDS=${result.records ?? 0}`);
+      console.log(`DIFFERING_RECORDS=${result.differing_records ?? 0}`);
+      console.log(`FIELD_DIFFERENCES=${result.field_differences ?? 0}`);
+      console.log(`EVIDENCE=${result.evidence}`);
+      if (result.error) console.error(`NDRA_ERROR=${result.error}`);
+      return result.status === 'COUNTEREXAMPLE' ? 1
+        : result.status === 'INCONCLUSIVE' ? 3 : 0;
     }
     if (positionals.join(' ') === 'compare') {
       if (!options.left || !options.right || !options.out) {
