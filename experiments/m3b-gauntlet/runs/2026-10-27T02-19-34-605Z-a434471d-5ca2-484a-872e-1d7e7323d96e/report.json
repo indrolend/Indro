@@ -1,0 +1,16 @@
+{
+  "verdict": "BLOCKED_FRESH_AGENT_RUNTIME",
+  "verification": {
+    "valid": true,
+    "issues": [],
+    "status": "BLOCKED_FRESH_AGENT_RUNTIME",
+    "agent_trials": 0,
+    "independently_verified_fixtures": true
+  },
+  "performance": null,
+  "performance_reason": "NO_LIVE_AGENT_TRIALS",
+  "blockers": [
+    "NO_REPOSITORY_AGENT_RUNTIME",
+    "MODEL_TOKEN_TELEMETRY_UNAVAILABLE"
+  ]
+}

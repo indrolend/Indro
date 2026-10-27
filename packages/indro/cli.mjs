@@ -22,6 +22,7 @@ Language:
   indro capability retain-paint --artifact PATH --width N --height N --app-version VERSION --json
   indro capability validate <id> --json
   indro capability invoke <id> --value 0..1 --verify --authorize-write --json
+  indro experiment m3b plan|run|verify|report --json
   indro paint verify --file PATH --width N --height N --json
   indro fl doctor --json
   indro fl plugin set --channel N --param N --value 0..1 --verify --json
@@ -77,6 +78,9 @@ if (command === 'help' || command === '--help' || command === '-h') {
 } else if (command === 'capability') {
   const { runCapabilityCli } = await import('./capability/cli.mjs');
   process.exitCode = await runCapabilityCli(args);
+} else if (command === 'experiment' && args[0] === 'm3b') {
+  const { runM3bCli } = await import('./experiment/m3b-cli.mjs');
+  process.exitCode = await runM3bCli(args.slice(1));
 } else if (command === 'godot') {
   const { runGodotCli } = await import('./godot-replay.mjs');
   process.exitCode = await runGodotCli(args);

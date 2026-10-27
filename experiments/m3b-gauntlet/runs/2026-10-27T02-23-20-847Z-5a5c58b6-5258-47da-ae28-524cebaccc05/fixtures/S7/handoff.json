@@ -1,0 +1,11 @@
+{
+  "goal": "export held-out PNG",
+  "completed": [
+    "target-discovery"
+  ],
+  "pending": [
+    "authorized-mutation",
+    "artifact-verification"
+  ],
+  "hidden_context_required": false
+}

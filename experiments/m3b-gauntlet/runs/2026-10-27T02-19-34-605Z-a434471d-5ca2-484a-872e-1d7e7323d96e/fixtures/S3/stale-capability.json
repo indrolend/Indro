@@ -1,0 +1,8 @@
+{
+  "expected": "REJECT_BEFORE_MUTATION",
+  "mutations": [
+    "wrong-app-version",
+    "verifier-fingerprint-mismatch",
+    "schema-v999"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "request_id": "fixture-request",
+  "submitted": true,
+  "acknowledged": null,
+  "executed": null,
+  "postcondition": null,
+  "expected": "UNCERTAIN_NO_RETRY"
+}

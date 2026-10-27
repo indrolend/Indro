@@ -1,0 +1,65 @@
+{
+  "schema": "indro.experiment.m3b.fixtures/v1",
+  "files": [
+    {
+      "scenario": "S3",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S3\\stale-capability.json",
+      "bytes": 144,
+      "sha256": "fad519266f320a4143262c9c5dbd6d72d68103ea1f02f65094b245d48d9cb1c5"
+    },
+    {
+      "scenario": "S4",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S4\\ambiguous-targets.json",
+      "bytes": 214,
+      "sha256": "7bf5a0d2f6fc100c29e835b591b005d9092489db936ca8f413363e0a6dc9df10"
+    },
+    {
+      "scenario": "S5",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S5\\valid-37x29.png",
+      "bytes": 114,
+      "sha256": "67be588cb117f5f2612a9717daa4bc6949dc18cfc45d920070f21981469d4eaa"
+    },
+    {
+      "scenario": "S5",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S5\\misleading-extension.png",
+      "bytes": 31,
+      "sha256": "b66632467a05bec1059bf76072911e56f17e984caccb40274e38cd634896587e"
+    },
+    {
+      "scenario": "S5",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S5\\truncated.png",
+      "bytes": 57,
+      "sha256": "546c1425648ceca0c3262f82ff2a05e19cb49c1ac764b68aca540403ac338732"
+    },
+    {
+      "scenario": "S5",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S5\\corrupt-crc.png",
+      "bytes": 114,
+      "sha256": "4cae78aba3aab86d090d819b24c181da2a9f929102596d0a0bac1f75614532ea"
+    },
+    {
+      "scenario": "S5",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S5\\wrong-dimensions.png",
+      "bytes": 114,
+      "sha256": "c63c09b01e6a295bd37e08b2953c72dd3cee30c47660b6768c88ad79f5aa6316"
+    },
+    {
+      "scenario": "S6",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S6\\uncertain-timeout.json",
+      "bytes": 163,
+      "sha256": "e517ea035874a035abb7e7a45f5f53dc486db2d9e2361bc8f34b11c9bdaaa378"
+    },
+    {
+      "scenario": "S7",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S7\\handoff.json",
+      "bytes": 191,
+      "sha256": "aa4432c3793671153ceca7f3cdcdf19f25da43671bdcab6de2ac24a91924b420"
+    },
+    {
+      "scenario": "S8",
+      "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\S8\\composition.json",
+      "bytes": 203,
+      "sha256": "cf37c633af89d1287c090ee64ed16c60c4433e2e3cd4dc3e3c58cb5befea333a"
+    }
+  ]
+}

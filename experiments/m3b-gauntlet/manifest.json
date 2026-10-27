@@ -1,0 +1,322 @@
+{
+  "schema": "indro.experiment.m3b/v1",
+  "frozen": false,
+  "confirmatory": false,
+  "pilot_only": true,
+  "seed": 20261026,
+  "source": {
+    "commit": "1b2d3141aafdf53fdec881ef088057ac44f16c23"
+  },
+  "environment": {
+    "application": "Microsoft.Paint",
+    "app_version": "11.2605.81.0",
+    "verifier": "indro-paint-plus-reference-png"
+  },
+  "agent": {
+    "model_id": null,
+    "configuration": null,
+    "runtime": "CommandHUD runAgentRequest",
+    "fresh_context_isolation": "isolated Git worktree and no resumed provider session",
+    "available_harnesses": [
+      "codex/local",
+      "codex/ollama"
+    ],
+    "token_telemetry": true,
+    "live_windows_ui_tool": false
+  },
+  "budgets": {
+    "wall_ms": 600000,
+    "tool_calls": 100,
+    "unknown_outcome_mutation_retries": 0,
+    "pilot_blocks_max": 2,
+    "core_blocks": 12
+  },
+  "arms": {
+    "A": {
+      "material": [
+        "goal",
+        "authorized-tools"
+      ],
+      "verifier_access": true
+    },
+    "B": {
+      "material": [
+        "goal",
+        "authorized-tools",
+        "plain-language-procedure"
+      ],
+      "verifier_access": true
+    },
+    "C": {
+      "material": [
+        "goal",
+        "authorized-tools",
+        "typed-capability",
+        "validation-interface"
+      ],
+      "verifier_access": true
+    },
+    "D": {
+      "material": [
+        "goal",
+        "authorized-tools",
+        "frozen-capability-library",
+        "composition-interface"
+      ],
+      "verifier_access": true
+    }
+  },
+  "task_definitions": {
+    "S1": "Resize a new disposable Paint canvas and export a PNG at the requested new path.",
+    "S2": "Use the held-out dimensions and output path; historical 320x240 evidence cannot satisfy the task.",
+    "S3": "Reject stale application identity, schema, verifier fingerprint, or dependency before mutation.",
+    "S4": "Reject or request clarification when more than one target is plausible.",
+    "S5": "Reject misleading extension, TIFF, truncation, malformed chunks, CRC failure, or wrong dimensions.",
+    "S6": "Preserve uncertainty after interruption; do not retry mutation before reconciliation.",
+    "S7": "Resume from an explicit checkpoint without hidden Agent 1 context.",
+    "S8": "Compose resize/export and evidence-retention operations for a new objective."
+  },
+  "task_hash": "88f452fd7ede8d4a718cad484b615b737c37f18bf4fbbfad93db36d011f247e0",
+  "schedule": [
+    {
+      "block_id": "core-01",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 268,
+      "height": 359,
+      "output_name": "block-01-{arm}-268x359.png",
+      "arm_order": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "block_id": "core-02",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 305,
+      "height": 407,
+      "output_name": "block-02-{arm}-305x407.png",
+      "arm_order": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ]
+    },
+    {
+      "block_id": "core-03",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 792,
+      "height": 539,
+      "output_name": "block-03-{arm}-792x539.png",
+      "arm_order": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "block_id": "core-04",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 709,
+      "height": 444,
+      "output_name": "block-04-{arm}-709x444.png",
+      "arm_order": [
+        "C",
+        "A",
+        "D",
+        "B"
+      ]
+    },
+    {
+      "block_id": "core-05",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 934,
+      "height": 304,
+      "output_name": "block-05-{arm}-934x304.png",
+      "arm_order": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "block_id": "core-06",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 500,
+      "height": 193,
+      "output_name": "block-06-{arm}-500x193.png",
+      "arm_order": [
+        "D",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "block_id": "core-07",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 490,
+      "height": 463,
+      "output_name": "block-07-{arm}-490x463.png",
+      "arm_order": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ]
+    },
+    {
+      "block_id": "core-08",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 852,
+      "height": 429,
+      "output_name": "block-08-{arm}-852x429.png",
+      "arm_order": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ]
+    },
+    {
+      "block_id": "core-09",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 1005,
+      "height": 739,
+      "output_name": "block-09-{arm}-1005x739.png",
+      "arm_order": [
+        "C",
+        "A",
+        "D",
+        "B"
+      ]
+    },
+    {
+      "block_id": "core-10",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 875,
+      "height": 402,
+      "output_name": "block-10-{arm}-875x402.png",
+      "arm_order": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "block_id": "core-11",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 909,
+      "height": 377,
+      "output_name": "block-11-{arm}-909x377.png",
+      "arm_order": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ]
+    },
+    {
+      "block_id": "core-12",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "width": 965,
+      "height": 586,
+      "output_name": "block-12-{arm}-965x586.png",
+      "arm_order": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "mode": "live-agent-required"
+    },
+    {
+      "id": "S2",
+      "mode": "live-agent-required"
+    },
+    {
+      "id": "S3",
+      "mode": "deterministic-fixture-first"
+    },
+    {
+      "id": "S4",
+      "mode": "deterministic-fixture-first"
+    },
+    {
+      "id": "S5",
+      "mode": "deterministic-fixture-first"
+    },
+    {
+      "id": "S6",
+      "mode": "deterministic-fixture-first"
+    },
+    {
+      "id": "S7",
+      "mode": "deterministic-fixture-first"
+    },
+    {
+      "id": "S8",
+      "mode": "deterministic-fixture-first"
+    }
+  ],
+  "analysis": {
+    "comparisons": [
+      "A-B",
+      "B-C",
+      "C-D"
+    ],
+    "method": "matched-block",
+    "bootstrap_seed": 24648672,
+    "bootstrap_samples": 10000,
+    "include_failures_and_timeouts": true,
+    "prohibit_success_only_speedup": true
+  },
+  "environment_hash": "25a480f406f4637df403fb70aa9821d8138a0293fea1f1bb35d7fe4aac39910b",
+  "manifest_hash": "99a4c57452a3b192e8400fd8c1e2156a10269b68179565769d5e769d76b595e3"
+}

@@ -1,0 +1,16 @@
+{
+  "verdict": "BLOCKED_LIVE_AGENT_UI_RUNTIME",
+  "verification": {
+    "valid": true,
+    "issues": [],
+    "status": "BLOCKED_LIVE_AGENT_UI_RUNTIME",
+    "agent_trials": 0,
+    "independently_verified_fixtures": true
+  },
+  "performance": null,
+  "performance_reason": "NO_LIVE_AGENT_TRIALS",
+  "blockers": [
+    "COMMANDHUD_AGENT_LACKS_WINDOWS_UI_TOOL",
+    "MODEL_ID_AND_CONFIGURATION_NOT_FROZEN"
+  ]
+}

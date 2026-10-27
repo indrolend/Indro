@@ -1,0 +1,8 @@
+{
+  "objective": "produce held-out PNG and retain new evidence",
+  "required_operations": [
+    "paint.canvas.resize-and-export-png",
+    "capability.evidence.retain"
+  ],
+  "precomposed_recipe": false
+}

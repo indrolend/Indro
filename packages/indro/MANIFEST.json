@@ -122,8 +122,8 @@
     },
     {
       "path": "cli.mjs",
-      "bytes": 3749,
-      "sha256": "8cfd35d4a5b38dc83229d30113e0e2362bfc6130447ea57c15ae12a445d95394"
+      "bytes": 3981,
+      "sha256": "fb1a24bc401e687726536dd19ff1ed59f260129dccf0e7943b41189a5a8a6ee0"
     },
     {
       "path": "cli.test.mjs",
@@ -169,6 +169,31 @@
       "path": "examples/session.indro",
       "bytes": 53,
       "sha256": "0da7cba84fd1f29f393445b6fe69ef0b246cb0539ad92bb0b1b5273fa07776d0"
+    },
+    {
+      "path": "experiment/m3b-agent.mjs",
+      "bytes": 3877,
+      "sha256": "f23c554f3c0441a718c4fe77cae364709a9e3c97b7b6c2fe0bc010b9c5951693"
+    },
+    {
+      "path": "experiment/m3b-agent.test.mjs",
+      "bytes": 2137,
+      "sha256": "7c2643a9a4a26fb893495e88bde0c4b04a8a291f4e4c6162e5fea0adc8a7a094"
+    },
+    {
+      "path": "experiment/m3b-cli.mjs",
+      "bytes": 2852,
+      "sha256": "357fc81cbb78b4b77940b918418bcfb00ff56876a82477596fe1cc13b0de8ffd"
+    },
+    {
+      "path": "experiment/m3b.mjs",
+      "bytes": 13992,
+      "sha256": "45c69dc90a543caa786c9ff981179084c3d6a1f42e4bc1a95a052eccf3954170"
+    },
+    {
+      "path": "experiment/m3b.test.mjs",
+      "bytes": 3726,
+      "sha256": "05ce017fe3e095e3665f034af69c08c1ba54cc81e17dfc375d23682e133b5090"
     },
     {
       "path": "fl/adapter.mjs",
@@ -252,8 +277,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 388,
-      "sha256": "44204d9b1c21a2c99af80c3eba283e918a469a3fb2f04ea94ce815f5ee8ee3cd"
+      "bytes": 412,
+      "sha256": "6757c280c332f159c8537b92b8ab264bad388f317fd888e9f73711326fe34ff4"
     },
     {
       "path": "paint/artifact.mjs",
@@ -269,6 +294,16 @@
       "path": "paint/cli.mjs",
       "bytes": 1015,
       "sha256": "9c7ec4da583675b7dca1fa16c7476cfbdb598a9265dfe2183ab3292005c769ed"
+    },
+    {
+      "path": "paint/reference-png.mjs",
+      "bytes": 3441,
+      "sha256": "4e78bc4509afc2c8363e4060f6c47756c0568cea9f30a5cf0000200a980a51a7"
+    },
+    {
+      "path": "paint/reference-png.test.mjs",
+      "bytes": 754,
+      "sha256": "0fe4dda89753effac5c64ccabbbbf97cc3e6bd1c09e21e02735391a91119c797"
     },
     {
       "path": "README.md",

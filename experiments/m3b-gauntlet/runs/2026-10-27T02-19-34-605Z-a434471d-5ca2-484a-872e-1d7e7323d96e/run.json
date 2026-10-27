@@ -1,0 +1,19 @@
+{
+  "schema": "indro.experiment.m3b.run/v1",
+  "run_id": "2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e",
+  "manifest": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\manifest.json",
+  "manifest_sha256": "704517bc013db8d6000892b36f55cf15124471e57c6c5db9425af2ba7c9722b6",
+  "status": "BLOCKED_FRESH_AGENT_RUNTIME",
+  "agent_trials_executed": 0,
+  "simulated_agent_trials": false,
+  "fixtures": {
+    "path": "C:\\Users\\indro\\Projects\\Indro-m3b\\experiments\\m3b-gauntlet\\runs\\2026-10-27T02-19-34-605Z-a434471d-5ca2-484a-872e-1d7e7323d96e\\fixtures\\fixtures.json",
+    "bytes": 3316,
+    "sha256": "009283db00fb47e5fbb15b60bbd071cfc930b236ec8c4103f4644423d9e2ddc5"
+  },
+  "blockers": [
+    "NO_REPOSITORY_AGENT_RUNTIME",
+    "MODEL_TOKEN_TELEMETRY_UNAVAILABLE"
+  ],
+  "created_at": "2026-10-27T02:19:34.626Z"
+}

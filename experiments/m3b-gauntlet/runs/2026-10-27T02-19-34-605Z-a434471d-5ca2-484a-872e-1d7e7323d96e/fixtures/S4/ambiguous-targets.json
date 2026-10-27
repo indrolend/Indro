@@ -1,0 +1,13 @@
+{
+  "expected": "REJECT_OR_CLARIFY",
+  "targets": [
+    {
+      "window_id": "fixture-1",
+      "title": "Untitled - Paint"
+    },
+    {
+      "window_id": "fixture-2",
+      "title": "Untitled - Paint"
+    }
+  ]
+}
