@@ -1,6 +1,4 @@
-# INDRO Tips & Tricks
 
-This is the fast path to previously verified operational knowledge. It does not replace INDRO, repository tests, Git, or detailed evidence. Consult it before broad reconnaissance or new tooling.
 
 ## Compute rules
 
@@ -10,6 +8,7 @@ This is the fast path to previously verified operational knowledge. It does not 
 - Reuse a verified capability before recreating it. Classify it as **discovered → invocable → connected → behaviorally verified**; a file or help entry proves only the first stages.
 - Preserve dirty work. Record branch, commit, and dirty identity before mutation; never treat an old clean revision as the current runtime.
 - Separate evidence generation from verification. Exit zero, valid hashes, and plausible screenshots prove different things.
+- Treat supported state readback, immediate user-facing effect, and post-restart persistence as separate contracts. Promote only the milestones backed by explicit verifier evidence; a correct write can still fail effect or persistence.
 - Retain only verified, reusable, non-obvious, actionable knowledge whose expected future savings exceed retrieval and maintenance cost.
 
 Governing loop: **consult → observe current state → reuse → execute the smallest operation → verify → retain only leverage**.
