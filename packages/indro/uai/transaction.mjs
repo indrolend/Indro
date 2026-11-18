@@ -1,6 +1,6 @@
 import { randomUUID, createHash } from 'node:crypto';
 
-export const MILESTONES = Object.freeze(['SUBMITTED', 'RECEIVED', 'ACCEPTED', 'EXECUTED', 'STATE_CONFIRMED', 'EFFECT_VERIFIED']);
+export const MILESTONES = Object.freeze(['SUBMITTED', 'RECEIVED', 'ACCEPTED', 'EXECUTED', 'STATE_CONFIRMED', 'EFFECT_VERIFIED', 'PERSISTENCE_VERIFIED']);
 export const UNKNOWN = 'UNKNOWN';
 export const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -60,10 +60,29 @@ export async function executeTransaction(spec) {
         else tx.verdict = 'READBACK_MISMATCH';
       }
     }
-    if (tx.verdict === UNKNOWN && tx.milestones.STATE_CONFIRMED === true) tx.verdict = 'STATE_CONFIRMED';
-    if (tx.milestones.EFFECT_VERIFIED !== true) tx.limitations.push('Independent effect not verified');
+    if (tx.milestones.STATE_CONFIRMED === true && typeof spec.verifyEffect === 'function') {
+      stage = 'effect_verification';
+      const effect = await spec.verifyEffect({ transaction: tx, invocation: result });
+      tx.effect_verification = effect;
+      if (effect?.verified === true) tx.milestones.EFFECT_VERIFIED = true;
+      else tx.verdict = 'EFFECT_MISMATCH';
+    }
+    if (tx.milestones.EFFECT_VERIFIED === true && typeof spec.verifyPersistence === 'function') {
+      stage = 'persistence_verification';
+      const persistence = await spec.verifyPersistence({ transaction: tx });
+      tx.persistence_verification = persistence;
+      if (persistence?.verified === true) tx.milestones.PERSISTENCE_VERIFIED = true;
+      else tx.verdict = 'PERSISTENCE_MISMATCH';
+    }
+    if (tx.verdict === UNKNOWN && tx.milestones.PERSISTENCE_VERIFIED === true) tx.verdict = 'PERSISTENCE_VERIFIED';
+    else if (tx.verdict === UNKNOWN && tx.milestones.EFFECT_VERIFIED === true) tx.verdict = 'EFFECT_VERIFIED';
+    else if (tx.verdict === UNKNOWN && tx.milestones.STATE_CONFIRMED === true) tx.verdict = 'STATE_CONFIRMED';
+    if (tx.milestones.EFFECT_VERIFIED !== true) tx.limitations.push('User-facing effect not verified');
   } catch (error) {
-    tx.verdict = stage === 'invoke' ? 'TRANSPORT_UNKNOWN' : 'OBSERVATION_FAILED';
+    tx.verdict = stage === 'invoke' ? 'TRANSPORT_UNKNOWN'
+      : stage === 'effect_verification' ? 'EFFECT_VERIFICATION_FAILED'
+      : stage === 'persistence_verification' ? 'PERSISTENCE_VERIFICATION_FAILED'
+      : 'OBSERVATION_FAILED';
     tx.limitations.push(String(error?.message ?? error));
   }
   tx.timestamps.completed = new Date().toISOString();

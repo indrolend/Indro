@@ -39,7 +39,7 @@ export function evaluateAuthority({ transaction, observation, graph }) {
   if (!isDeepStrictEqual(reported, observed))
     return { verdict: 'CONTRADICTED', reason: 'Observations disagree', source: secondary };
 
-  if (transaction.verdict !== 'STATE_CONFIRMED')
+  if (!['STATE_CONFIRMED', 'EFFECT_VERIFIED', 'PERSISTENCE_VERIFIED'].includes(transaction.verdict))
     return unknown('Transaction confirmation missing');
 
   return {

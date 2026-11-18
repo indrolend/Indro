@@ -13,11 +13,14 @@ import time
 
 import channels
 import device
+import mixer
+import patterns
 import plugins
 import transport
+import ui
 
 BRIDGE_SCHEMA = "indro.fl.bridge.v1"
-BRIDGE_VERSION = "1"
+BRIDGE_VERSION = "3"
 ROOT = os.path.join(
     os.path.expanduser("~"), "Documents", "Image-Line", "FL Studio",
     "Settings", "Hardware", "FL Granulizer Bridge", "indro-mailbox"
@@ -91,6 +94,86 @@ def _target_matches(request, identity):
         raise ValueError("WRONG_PLUGIN_IDENTITY")
 
 
+def _beat_snapshot(arguments):
+    pattern = patterns.patternNumber()
+    expected = arguments.get("pattern")
+    if expected is not None and expected != pattern:
+        raise ValueError("WRONG_PATTERN_IDENTITY")
+    length = arguments.get("length", patterns.getPatternLength(pattern))
+    if not isinstance(length, int) or isinstance(length, bool) or length < 1 or length > 256:
+        raise ValueError("INVALID_PATTERN_LENGTH")
+    track_values = []
+    for track in arguments.get("tracks") or []:
+        channel = track.get("channel")
+        identity = _channel_identity(channel)
+        track_values.append({
+            **identity,
+            "steps": [step for step in range(length) if channels.getGridBit(channel, step)],
+        })
+    return {
+        "project_title": ui.getProgTitle(),
+        "pattern": pattern,
+        "pattern_name": patterns.getPatternName(pattern),
+        "length": patterns.getPatternLength(pattern),
+        "sequencing_horizon": length,
+        "pattern_length_writable": hasattr(patterns, "setPatternLength"),
+        "tempo": mixer.getCurrentTempo(1),
+        "tracks": track_values,
+    }
+
+
+def _validate_mix_arguments(arguments):
+    tracks = arguments.get("tracks") or []
+    routes = arguments.get("routes") or []
+    if not isinstance(tracks, list) or len(tracks) > 125:
+        raise ValueError("INVALID_MIX_TRACKS")
+    if not isinstance(routes, list) or len(routes) > 256:
+        raise ValueError("INVALID_MIX_ROUTES")
+    seen_tracks = set()
+    seen_channels = set()
+    track_count = mixer.trackCount()
+    for item in tracks:
+        track = item.get("track")
+        volume = item.get("volume")
+        pan = item.get("pan")
+        stereo = item.get("stereo_separation")
+        if not isinstance(track, int) or isinstance(track, bool) or track < 0 or track >= track_count or track in seen_tracks:
+            raise ValueError("INVALID_MIXER_TRACK")
+        if not isinstance(volume, (int, float)) or isinstance(volume, bool) or volume < 0.0 or volume > 1.0:
+            raise ValueError("INVALID_MIXER_VOLUME")
+        if not isinstance(pan, (int, float)) or isinstance(pan, bool) or pan < -1.0 or pan > 1.0:
+            raise ValueError("INVALID_MIXER_PAN")
+        if not isinstance(stereo, (int, float)) or isinstance(stereo, bool) or stereo < -1.0 or stereo > 1.0:
+            raise ValueError("INVALID_MIXER_STEREO_SEPARATION")
+        seen_tracks.add(track)
+    for item in routes:
+        channel = item.get("channel")
+        mixer_track = item.get("mixer_track")
+        _channel_identity(channel)
+        if channel in seen_channels or not isinstance(mixer_track, int) or isinstance(mixer_track, bool) or mixer_track < 0 or mixer_track >= track_count:
+            raise ValueError("INVALID_CHANNEL_ROUTE")
+        seen_channels.add(channel)
+
+
+def _mix_snapshot(arguments):
+    _validate_mix_arguments(arguments)
+    return {
+        "project_title": ui.getProgTitle(),
+        "tracks": [{
+            "track": item["track"],
+            "track_name": mixer.getTrackName(item["track"]),
+            "volume": mixer.getTrackVolume(item["track"]),
+            "pan": mixer.getTrackPan(item["track"]),
+            "stereo_separation": mixer.getTrackStereoSep(item["track"]),
+        } for item in arguments.get("tracks") or []],
+        "routes": [{
+            "channel": item["channel"],
+            "channel_name": channels.getChannelName(item["channel"]),
+            "mixer_track": channels.getTargetFxTrack(item["channel"]),
+        } for item in arguments.get("routes") or []],
+    }
+
+
 def _execute(request):
     operation = request.get("operation")
     arguments = request.get("arguments") or {}
@@ -105,6 +188,55 @@ def _execute(request):
             "playing": bool(transport.isPlaying()),
         }
 
+    if operation == "beat.inspect":
+        return _beat_snapshot(arguments)
+
+    if operation == "beat.apply":
+        if request.get("authorization") != "explicit-user-write":
+            raise PermissionError("WRITE_NOT_AUTHORIZED")
+        tempo = arguments.get("tempo")
+        length = arguments.get("length")
+        tracks = arguments.get("tracks")
+        if not isinstance(tempo, (int, float)) or isinstance(tempo, bool) or tempo < 40 or tempo > 300:
+            raise ValueError("INVALID_TEMPO")
+        if not isinstance(length, int) or isinstance(length, bool) or length < 1 or length > 256:
+            raise ValueError("INVALID_PATTERN_LENGTH")
+        if not isinstance(tracks, list) or not tracks or len(tracks) > 32:
+            raise ValueError("INVALID_TRACKS")
+        for track in tracks:
+            _channel_identity(track.get("channel"))
+            steps = track.get("steps")
+            if not isinstance(steps, list) or any(not isinstance(step, int) or isinstance(step, bool) or step < 0 or step >= length for step in steps):
+                raise ValueError("INVALID_STEPS")
+            if len(set(steps)) != len(steps):
+                raise ValueError("DUPLICATE_STEPS")
+        before = _beat_snapshot(arguments)
+        mixer.setCurrentTempo(float(tempo), 1)
+        if hasattr(patterns, "setPatternLength"):
+            patterns.setPatternLength(patterns.patternNumber(), length)
+        for track in tracks:
+            channel = track["channel"]
+            active = set(track["steps"])
+            for step in range(length):
+                channels.setGridBit(channel, step, 1 if step in active else 0)
+        return {"before": before, "requested": arguments, "readback": _beat_snapshot(arguments)}
+
+    if operation == "mix.inspect":
+        return _mix_snapshot(arguments)
+
+    if operation == "mix.apply":
+        if request.get("authorization") != "explicit-user-write":
+            raise PermissionError("WRITE_NOT_AUTHORIZED")
+        _validate_mix_arguments(arguments)
+        before = _mix_snapshot(arguments)
+        for route in arguments.get("routes") or []:
+            channels.setTargetFxTrack(route["channel"], route["mixer_track"])
+        for item in arguments.get("tracks") or []:
+            mixer.setTrackVolume(item["track"], float(item["volume"]))
+            mixer.setTrackPan(item["track"], float(item["pan"]))
+            mixer.setTrackStereoSep(item["track"], float(item["stereo_separation"]))
+        return {"before": before, "requested": arguments, "readback": _mix_snapshot(arguments)}
+
     if operation == "channels.list":
         return {
             "selected_channel": channels.selectedChannel(),
@@ -113,6 +245,16 @@ def _execute(request):
 
     if operation == "transport.status":
         return {"playing": bool(transport.isPlaying())}
+
+    if operation in ("transport.play", "transport.stop"):
+        if request.get("authorization") != "explicit-user-write":
+            raise PermissionError("WRITE_NOT_AUTHORIZED")
+        before = bool(transport.isPlaying())
+        requested = operation == "transport.play"
+        if before != requested:
+            transport.start() if requested else transport.stop()
+        return {"before": {"playing": before}, "requested": requested,
+                "readback": {"playing": bool(transport.isPlaying())}}
 
     channel = arguments.get("channel")
     identity = _channel_identity(channel)

@@ -1,12 +1,18 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, parse, relative, resolve, sep } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const digest = value => sha(JSON.stringify(value));
+const nativeTempRoot = tmpdir();
+const proofEnvironment = env => Object.entries(env)
+  // Codex assigns a fresh tracing ID to every tool call; it cannot affect CMake or CTest behavior.
+  .filter(([key]) => key !== 'CODEX_TOOL_CALL_ID')
+  .sort(([a], [b]) => a.localeCompare(b));
 const inside = (root, file) => { const r = relative(root, file); return r !== '' && r !== '..' && !r.startsWith(`..${sep}`) && !isAbsolute(r); };
 function assertExternalEvidenceStore(root, store) {
   // Resolve the nearest existing ancestor so a symlink cannot redirect receipts into source.
@@ -145,13 +151,14 @@ function buildGraphHashes(build) {
   return names.sort().map(name => [name, fileHash(join(build, name))]);
 }
 /** A scoped, explicit-dependency CTest proof. Not a certificate of undeclared runtime dependencies. */
-export function snapshotNative({ root, build, store, configuration = 'Release', runtimeFiles = [] }) {
+export function snapshotNative({ root, build, store, configuration = 'Release', runtimeFiles = [], testRegex = null }) {
   root = realpathSync(root); build = realpathSync(build); store = resolve(store);
   assertGitRoot(root);
   assertExternalEvidenceStore(root, store);
   const cache = readFileSync(join(build, 'CMakeCache.txt'), 'utf8');
   if (realpathSync(cacheSource(cache)) !== root) throw new Error('CMake cache belongs to another source tree');
-  const plan = JSON.parse(run('ctest', ['--test-dir', build, '-C', configuration, '--show-only=json-v1'], root));
+  const selection = testRegex ? ['-R', testRegex] : [];
+  const plan = JSON.parse(run('ctest', ['--test-dir', build, '-C', configuration, ...selection, '--show-only=json-v1'], root));
   if (!Array.isArray(plan.tests) || !plan.tests.length) throw new Error('CTest contains no tests');
   // CTest exits 0 even when tests are disabled or skipped. Such a plan cannot certify full execution.
   const potentiallySkippedTests = plan.tests.filter(test => (test.properties || []).some(property =>
@@ -197,7 +204,7 @@ export function snapshotNative({ root, build, store, configuration = 'Release', 
   runtime.sort((a, b) => a.path.localeCompare(b.path));
   const head = run('git', ['rev-parse', 'HEAD'], root).trim();
   const inputs = {
-    root, build, configuration, head,
+    root, build, configuration, testRegex, head,
     source: sourceFingerprint(root, build, store), cache: sha(cache), buildGraph,
     testPlan: digest(plan.tests),
     executables: [...executables].sort(([a], [b]) => a.localeCompare(b)),
@@ -207,7 +214,7 @@ export function snapshotNative({ root, build, store, configuration = 'Release', 
     cmake: run('cmake', ['--version'], root).split('\n')[0],
     ctest: run('ctest', ['--version'], root).split('\n')[0],
     // Digest every inherited variable: arbitrary CTest dependencies must not escape the fingerprint.
-    environmentDigest: digest(Object.entries(process.env).sort(([a], [b]) => a.localeCompare(b))),
+    environmentDigest: digest(proofEnvironment(process.env)),
     environment: Object.fromEntries(['PATH', 'INCLUDE', 'LIB', 'CC', 'CXX', 'CMAKE_GENERATOR', 'CTEST_PARALLEL_LEVEL',
       'LD_LIBRARY_PATH', 'DYLD_LIBRARY_PATH', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'LOCALAPPDATA', 'HOME',
       'XDG_DATA_HOME'].map(k => [k, process.env[k] ?? null])),
@@ -241,7 +248,8 @@ function readReceipt(path) {
     // A self-consistent checksum is not enough: reusable success must agree with the recorded execution.
     if (value.reusable === true) {
       const expectedCommand = ['ctest', '--test-dir', value.snapshot.inputs.build, '-C',
-        value.snapshot.inputs.configuration, '--output-on-failure'];
+        value.snapshot.inputs.configuration,
+        ...(value.snapshot.inputs.testRegex ? ['-R', value.snapshot.inputs.testRegex] : []), '--output-on-failure'];
       if (value.status !== 'PASS' || value.exitCode !== 0 || value.stable !== true ||
         value.snapshot.complete !== true || !Array.isArray(value.snapshot.potentiallySkippedTests) ||
         value.snapshot.potentiallySkippedTests.length !== 0 ||
@@ -256,15 +264,32 @@ function newestReceipt(store) {
   return { filename, receipt: filename ? readReceipt(join(store, filename)) : null };
 }
 
+function retainedTestEvidence(junitPath) {
+  if (!existsSync(junitPath)) return [];
+  const xml = readFileSync(junitPath, 'utf8');
+  const decode = value => value.replaceAll('&quot;', '"').replaceAll('&apos;', "'")
+    .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+  const records = [];
+  for (const match of xml.matchAll(/<system-out>([\s\S]*?)<\/system-out>/g)) {
+    const output = decode(match[1]).replace(/^<!\[CDATA\[|\]\]>$/g, '');
+    for (const line of output.split(/\r?\n/)) {
+      if (!line.startsWith('INDRO_EVIDENCE ')) continue;
+      const record = JSON.parse(line.slice('INDRO_EVIDENCE '.length));
+      records.push(record);
+    }
+  }
+  return records;
+}
+
 /** Reuses only a complete current snapshot; otherwise runs CMake and CTest authority. Receipts are append-only. */
-export function verifyNative({ root, build, store, configuration = 'Release', runtimeFiles = [], runtimeClosureDeclared = false }) {
+export function verifyNative({ root, build, store, configuration = 'Release', runtimeFiles = [], runtimeClosureDeclared = false, testRegex = null }) {
   const started = performance.now();
   root = realpathSync(root); build = realpathSync(build); store = resolve(store);
   assertGitRoot(root);
   assertExternalEvidenceStore(root, store);
   const initialCache = readFileSync(join(build, 'CMakeCache.txt'), 'utf8');
   if (realpathSync(cacheSource(initialCache)) !== root) throw new Error('CMake cache belongs to another source tree');
-  const beforeBuild = snapshotNative({ root, build, store, configuration, runtimeFiles });
+  const beforeBuild = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex });
   const previous = newestReceipt(store);
   if (runtimeClosureDeclared === true && beforeBuild.complete && previous.receipt?.status === 'PASS' &&
       previous.receipt.reusable === true && previous.receipt.snapshot?.fingerprint === beforeBuild.fingerprint &&
@@ -275,7 +300,7 @@ export function verifyNative({ root, build, store, configuration = 'Release', ru
   const buildStarted = performance.now();
   run('cmake', ['--build', build, '--config', configuration], root);
   const buildMs = performance.now() - buildStarted;
-  const before = snapshotNative({ root, build, store, configuration, runtimeFiles });
+  const before = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex });
   const sourceStableDuringBuild = beforeBuild.inputs.source === before.inputs.source;
   const reusable = runtimeClosureDeclared === true && before.complete && sourceStableDuringBuild;
   let reuseDecision = !runtimeClosureDeclared ? 'RUNTIME_CLOSURE_UNDECLARED'
@@ -302,15 +327,24 @@ export function verifyNative({ root, build, store, configuration = 'Release', ru
     }
   }
   const testStarted = performance.now();
-  const result = spawnSync('ctest', ['--test-dir', build, '-C', configuration, '--output-on-failure'], { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, windowsHide: true });
+  const junitDirectory = mkdtempSync(join(nativeTempRoot, 'indro-native-junit-'));
+  const junitPath = join(junitDirectory, 'ctest.xml');
+  let result, testEvidence = [];
+  try {
+    const selection = testRegex ? ['-R', testRegex] : [];
+    result = spawnSync('ctest', ['--test-dir', build, '-C', configuration, ...selection, '--output-on-failure', '--output-junit', junitPath],
+      { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, windowsHide: true });
+    testEvidence = retainedTestEvidence(junitPath);
+  } finally { rmSync(junitDirectory, { recursive: true, force: true }); }
   const testMs = performance.now() - testStarted;
-  const after = snapshotNative({ root, build, store, configuration, runtimeFiles });
+  const after = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex });
   const stable = sourceStableDuringBuild && before.fingerprint === after.fingerprint;
   const pass = !result.error && result.status === 0 && stable;
   const body = { schema: 1, status: pass ? 'PASS' : 'FAIL', reusable: pass && reusable,
-    snapshot: before, command: ['ctest', '--test-dir', build, '-C', configuration, '--output-on-failure'],
+    snapshot: before, command: ['ctest', '--test-dir', build, '-C', configuration,
+      ...(testRegex ? ['-R', testRegex] : []), '--output-on-failure'],
     exitCode: result.status, error: result.error?.message ?? null, stable,
-    stdout: result.stdout ?? '', stderr: result.stderr ?? '', buildMs, testMs, reuseDecision, changedInputs };
+    stdout: result.stdout ?? '', stderr: result.stderr ?? '', testEvidence, buildMs, testMs, reuseDecision, changedInputs };
   const receipt = { ...body, integrity: digest(body) };
   mkdirSync(store, { recursive: true });
   const filename = `${new Date().toISOString().replaceAll(':', '-')}-${randomUUID()}.json`;
@@ -329,7 +363,8 @@ export function nativeOptionsFromArgv(argv) {
   const root = get('--root'), build = get('--build'), store = get('--store');
   if (!root || !build || !store) return null;
   const runtimeFiles = args.flatMap((value, index) => value === '--runtime-file' && args[index + 1] ? [args[index + 1]] : []);
-  return { root, build, store, configuration: get('--configuration') || 'Release', runtimeFiles, runtimeClosureDeclared: args.includes('--declare-runtime-closure') };
+  return { root, build, store, configuration: get('--configuration') || 'Release', runtimeFiles,
+    testRegex: get('--test-regex') || null, runtimeClosureDeclared: args.includes('--declare-runtime-closure') };
 }
 
 export function recognizesNativeVerificationObjective(objective) {
@@ -355,7 +390,8 @@ export function verifyNativeClaims(options, claims) {
   assertExternalEvidenceStore(root, store);
   const initialCache = readFileSync(join(build, 'CMakeCache.txt'), 'utf8');
   if (realpathSync(cacheSource(initialCache)) !== root) throw new Error('CMake cache belongs to another source tree');
-  const snapshot = snapshotNative({ root, build, store, configuration: options.configuration, runtimeFiles: options.runtimeFiles });
+  const snapshot = snapshotNative({ root, build, store, configuration: options.configuration,
+    runtimeFiles: options.runtimeFiles, testRegex: options.testRegex });
   if (!snapshot.complete) throw new Error('Native provenance is incomplete.');
   if (claims.includes('runtime_closure') && options.runtimeClosureDeclared !== true) throw new Error('Native runtime closure is undeclared.');
   return { outcome: 'VALIDATED', reuseDecision: 'CLAIM_VALIDATED', changedInputs: [], changedExecutables: [],
@@ -386,7 +422,7 @@ export function discoverNativeVerificationWorkflow(objective, { projectRoot, rec
 }
 
 export function runNativeCli(args) {
-  const valueFlags = new Set(['--root', '--build', '--store', '--configuration', '--runtime-file']);
+  const valueFlags = new Set(['--root', '--build', '--store', '--configuration', '--runtime-file', '--test-regex']);
   const values = new Map(), runtimeFiles = [];
   try {
     for (let i = 0; i < args.length; i++) {
@@ -401,9 +437,9 @@ export function runNativeCli(args) {
         values.set(flag, value);
       }
     }
-    if (!values.get('--root') || !values.get('--build') || !values.get('--store')) throw new Error('Usage: indro verify-native --root PATH --build PATH --store PATH [--configuration Release] [--runtime-file PATH ...] [--declare-runtime-closure]');
+    if (!values.get('--root') || !values.get('--build') || !values.get('--store')) throw new Error('Usage: indro verify-native --root PATH --build PATH --store PATH [--configuration Release] [--test-regex REGEX] [--runtime-file PATH ...] [--declare-runtime-closure]');
     const result = verifyNative({ root: values.get('--root'), build: values.get('--build'), store: values.get('--store'),
-      configuration: values.get('--configuration') || 'Release', runtimeFiles,
+      configuration: values.get('--configuration') || 'Release', testRegex: values.get('--test-regex') || null, runtimeFiles,
       runtimeClosureDeclared: args.includes('--declare-runtime-closure') });
     console.log(JSON.stringify(result));
     return result.outcome === 'FAILED' ? 1 : 0;

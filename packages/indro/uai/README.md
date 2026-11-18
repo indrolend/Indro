@@ -42,3 +42,19 @@ are not yet serialized into the contract hash; do not reuse these hashes as
 independent proof certificates.
 
 Run `node --test packages/indro/uai/*.test.mjs`.
+
+## Bounded interface control
+
+`indro app ui discover` resolves exactly one native application window and
+captures a hashed observation without sending input. `indro app path validate`
+checks a declarative path locally. `indro app path run` requires explicit write
+authorization and revalidates process creation time, window handle, title, and
+foreground focus before every bounded input.
+
+The generic runner supports normalized-window click, double-click, right-click,
+key, literal text, scroll, and wait steps. It does not execute shell commands,
+Windows/system-key shortcuts, arbitrary scripts, or unbounded loops. Generic
+execution yields `EXECUTED_UNVERIFIED`; an application adapter must independently
+read state before INDRO may emit `STATE_CONFIRMED` or `EFFECT_VERIFIED`.
+
+See `docs/INDRO-UAI-BOUNDED-CONTROL.md` for the protocol and trust boundaries.

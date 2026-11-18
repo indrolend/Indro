@@ -9,19 +9,29 @@ import test from 'node:test';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cli = path.join(here, 'cli.mjs');
 
-test('Indro help exposes language and CommandHUD authority', () => {
+test('Indro help exposes only the verified capability process', () => {
   const result = spawnSync(process.execPath, [cli, 'help'], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /indro plan/);
+  assert.match(result.stdout, /indro do/);
+  assert.match(result.stdout, /indro evidence/);
   assert.match(result.stdout, /indro compile/);
-  assert.match(result.stdout, /CommandHUD compatibility/);
-  assert.match(result.stdout, /indro run --objective/);
+  assert.doesNotMatch(result.stdout, /paint|godot|FL Studio|CommandHUD/);
 });
 
-test('Indro compiles compact source through the canonical CLI', () => {
-  const result = spawnSync(process.execPath, [cli, 'compile', path.join(here, 'examples', 'repair.i'),
-    '--set', 'target=Indro.psm1', '--allow-effect', 'write', '--check'], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /INDRO_CHECK PASS/);
+test('Indro plan fails closed with a transparent escalation packet', () => {
+  const result = spawnSync(process.execPath, [cli, 'plan', 'invent an unsupported capability', '--json'], { encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stderr);
+  const packet = JSON.parse(result.stdout);
+  assert.equal(packet.decision, 'ESCALATE');
+  assert.equal(packet.executed, false);
+  assert.equal(packet.selected, null);
+});
+
+test('Indro compile requires transcript input and an output skill directory', () => {
+  const result = spawnSync(process.execPath, [cli, 'compile'], { encoding: 'utf8' });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /indro compile <transcript/);
 });
 
 test('Indro proof planner produces a cold verified plan', () => {
@@ -57,12 +67,12 @@ test('canonical Indro routes work and UAI fixture commands and rejects unsupport
   const rejected = spawnSync(process.execPath, [cli, 'app', 'unsupported'], { encoding: 'utf8' });
   assert.equal(rejected.status, 2);
   assert.match(rejected.stderr, /INDRO_ERROR/);
+  const diagnosed = spawnSync(process.execPath, [cli, 'app', 'fixture', 'chrome-diagnose', '--authorize-write', '--json'], { encoding: 'utf8' });
+  assert.equal(diagnosed.status, 0, diagnosed.stderr);
+  assert.equal(JSON.parse(diagnosed.stdout).verdict, 'PERSISTENCE_VERIFIED');
 });
 
 test('canonical Indro routes native verification and rejects incomplete requests', () => {
-  const help = spawnSync(process.execPath, [cli, 'help'], { encoding: 'utf8' });
-  assert.equal(help.status, 0, help.stderr);
-  assert.match(help.stdout, /indro verify-native/);
   const rejected = spawnSync(process.execPath, [cli, 'verify-native'], { encoding: 'utf8' });
   assert.equal(rejected.status, 2);
   assert.match(rejected.stderr, /INDRO_NATIVE_VERIFY_ERROR.*Usage:/);
@@ -70,12 +80,6 @@ test('canonical Indro routes native verification and rejects incomplete requests
 
 test('canonical INDRO routes retained capabilities and rejects unverified operations', () => {
   const invoke = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
-  const help = invoke('help');
-  assert.equal(help.status, 0, help.stderr);
-  assert.match(help.stdout, /indro capability list/);
-  assert.match(help.stdout, /indro capability find/);
-  assert.match(help.stdout, /indro paint verify/);
-  assert.match(help.stdout, /indro fl plugin set/);
   const fl = invoke('fl', 'help');
   assert.equal(fl.status, 0, fl.stderr);
   assert.match(fl.stdout, /indro fl plugin set/);
@@ -92,7 +96,6 @@ test('canonical INDRO routes retained capabilities and rejects unverified operat
 
 test('canonical INDRO routes Godot replay and rejects unsupported scenarios and unintegrated commands', () => {
   const invoke = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
-  assert.match(invoke('help').stdout, /indro godot replay/);
   const rejected = invoke('godot', 'replay', '--scenario', 'unknown');
   assert.equal(rejected.status, 1);
   assert.match(rejected.stderr, /Unknown Godot replay scenario/);
@@ -103,7 +106,6 @@ test('canonical INDRO routes Godot replay and rejects unsupported scenarios and 
 
 test('canonical INDRO runs bounded NDRA static self-test and rejects unscoped requests', () => {
   const invoke = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
-  assert.match(invoke('help').stdout, /indro ndra repo --self-test/);
   const positive = invoke('ndra', 'repo', '--self-test');
   assert.equal(positive.status, 0, positive.stderr);
   assert.match(positive.stdout, /PASS: exact proof, real-shape counterexample, unsupported UNKNOWN/);

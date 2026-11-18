@@ -1,11 +1,32 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { gitSnapshot, resolveProject } from './core.mjs';
 import { executeReusableVerification, validateReusableCommandEvidence } from './evidence-reuse.mjs';
+
+function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function forgedEvidenceIdentity(record, descriptor) {
+  const value = canonical({
+    schema: 'commandhud.reusable-command-evidence/v1',
+    runId: record.id,
+    descriptor,
+    exitCode: record.exitCode,
+    stdout: record.evidence?.stdout || null,
+    stderr: record.evidence?.stderr || null,
+  });
+  return `sha256:${createHash('sha256').update(value).digest('hex')}`;
+}
 
 function repository() {
   const root = mkdtempSync(join(tmpdir(), 'commandhud-reuse-repo-'));
@@ -98,4 +119,43 @@ test('domain evidence rejection forces a fresh execution', async (t) => {
   assert.equal(checks, 2);
   assert.ok(rerun.rejected.reasons.includes('CAPTURE_ARTIFACT_CORRUPT'));
   assert.equal(rerun.validation.valid, true);
+});
+
+test('a failed process cannot authorize warm reuse through partial success metadata forgery', async (t) => {
+  const { project, definition } = await fixture(t);
+  const counter = join(mkdtempSync(join(tmpdir(), 'commandhud-reuse-counter-')), 'executions.txt');
+  t.after(() => rmSync(dirname(counter), { recursive: true, force: true }));
+  definition.identity = 'fixture/failing-process';
+  definition.argv = [process.execPath, '-e', [
+    "const fs = require('node:fs')",
+    'const path = process.argv[1]',
+    "fs.appendFileSync(path, 'executed\\n')",
+    "process.stdout.write('original failure output\\n')",
+    'process.exit(17)',
+  ].join(';'), counter];
+
+  const failed = await executeReusableVerification(project, definition);
+  assert.equal(failed.record.status, 'fail');
+  assert.equal(failed.record.exitCode, 17);
+  assert.equal(failed.record.processExitCode, 17);
+  assert.equal(failed.record.operation.status, 'fail');
+  assert.equal(readFileSync(counter, 'utf8').trim().split(/\r?\n/).length, 1);
+
+  const runPath = join(dirname(failed.record.stdoutPath), 'run.json');
+  const forged = JSON.parse(readFileSync(runPath, 'utf8'));
+  forged.status = 'pass';
+  forged.exitCode = 0;
+  forged.operation.status = 'pass';
+  forged.operation.exitCode = 0;
+  forged.operation.reusableEvidence.evidenceIdentity = forgedEvidenceIdentity(
+    forged,
+    forged.operation.reusableEvidence.descriptor,
+  );
+  writeFileSync(runPath, `${JSON.stringify(forged, null, 2)}\n`);
+
+  const retried = await executeReusableVerification(project, definition);
+  assert.equal(retried.executed, true);
+  assert.equal(retried.skipped, false);
+  assert.ok(retried.rejected.reasons.includes('INCONSISTENT_EXECUTION_METADATA'));
+  assert.equal(readFileSync(counter, 'utf8').trim().split(/\r?\n/).length, 2);
 });

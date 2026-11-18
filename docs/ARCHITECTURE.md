@@ -36,6 +36,13 @@ The repository-owned `commandhud-remote` plugin is a stdio MCP projection over t
 
 Repository scripts and files remain the source of discovered commands. Package scripts are discovered mechanically; additional typed commands are declared under `commandHud.commands` in the selected project manifest. Commands may select generic test/audit/smoke reduction and declare literal success markers. Generic CommandHUD code does not copy DATA-specific commands or output markers into another authority.
 
+Available commands, adapter implementations, retained capabilities, verified
+competencies, and runtime-connected operations are distinct categories. The
+current implementation does not expose all five through one registry or state
+machine. See [Capability discovery distinctions](CAPABILITY-DISCOVERY-DISTINCTIONS.md)
+for the implemented authorities, persistence boundaries, non-implications, and
+known dispatch limitation that must be preserved during discovery changes.
+
 ## State boundary
 
 Machine-local evidence lives outside project Git:

@@ -37,7 +37,7 @@ export function discoverSession({ mailbox = defaultMailbox(), now = Date.now(), 
   return { ...session, heartbeat_age_ms: ageMs, mailbox: resolve(mailbox) };
 }
 
-export function createFlTransport({ mailbox = defaultMailbox(), timeoutMs = 5000, pollMs = 20, trigger: suppliedTrigger } = {}) {
+export function createFlTransport({ mailbox = defaultMailbox(), timeoutMs = 5000, pollMs = 20, trigger: suppliedTrigger, maxReadRetries = 1 } = {}) {
   const root = resolve(mailbox);
   const requests = join(root, 'requests');
   const responses = join(root, 'responses');
@@ -49,40 +49,53 @@ export function createFlTransport({ mailbox = defaultMailbox(), timeoutMs = 5000
     if (value.error || value.status !== 0) throw new Error(`FL_TRIGGER_FAILED:${value.error?.message ?? value.stderr?.trim() ?? value.status}`);
   });
 
-  async function request(operation, { arguments: args = {}, target = {}, authorization = 'read-only', transactionId = randomUUID() } = {}) {
-    const session = discoverSession({ mailbox: root });
-    mkdirSync(requests, { recursive: true });
-    mkdirSync(responses, { recursive: true });
-    const body = {
+  async function request(operation, { arguments: args = {}, target = {}, authorization = 'read-only', transactionId } = {}) {
+    const retryable = authorization === 'read-only';
+    let attempt = 0;
+    while (true) {
+      const id = transactionId ?? randomUUID();
+      const session = discoverSession({ mailbox: root });
+      mkdirSync(requests, { recursive: true });
+      mkdirSync(responses, { recursive: true });
+      const body = {
       schema: BRIDGE_SCHEMA,
-      transaction_id: transactionId,
+      transaction_id: id,
       session_id: session.session_id,
       operation,
       target,
       arguments: args,
       authorization,
       submitted_unix_ms: Date.now(),
-    };
-    const destination = join(requests, `${transactionId}.json`);
-    const temporary = `${destination}.tmp-${process.pid}-${randomUUID()}`;
-    writeFileSync(temporary, `${JSON.stringify(body)}\n`, { flag: 'wx' });
-    renameSync(temporary, destination);
-    trigger();
-    const responsePath = join(responses, `${transactionId}.json`);
-    const deadline = Date.now() + timeoutMs;
-    while (Date.now() <= deadline) {
-      if (existsSync(responsePath)) {
-        const response = readJson(responsePath);
-        if (response?.schema !== BRIDGE_SCHEMA || response.transaction_id !== transactionId ||
-            response.session_id !== session.session_id) throw new Error('FL_RESPONSE_IDENTITY_MISMATCH');
-        return { request: body, response, responsePath };
+      };
+      const destination = join(requests, `${id}.json`);
+      const temporary = `${destination}.tmp-${process.pid}-${randomUUID()}`;
+      writeFileSync(temporary, `${JSON.stringify(body)}\n`, { flag: 'wx' });
+      renameSync(temporary, destination);
+      trigger();
+      const responsePath = join(responses, `${id}.json`);
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() <= deadline) {
+        if (existsSync(responsePath)) {
+          const response = readJson(responsePath);
+          if (response?.schema !== BRIDGE_SCHEMA || response.transaction_id !== id) throw new Error('FL_RESPONSE_IDENTITY_MISMATCH');
+          if (response.session_id !== session.session_id) {
+            const current = discoverSession({ mailbox: root });
+            if (retryable && transactionId === undefined && attempt < maxReadRetries && current.session_id !== session.session_id) {
+              attempt += 1;
+              break;
+            }
+            throw new Error('FL_RESPONSE_IDENTITY_MISMATCH');
+          }
+          return { request: body, response, responsePath };
+        }
+        await delay(pollMs);
       }
-      await delay(pollMs);
+      if (attempt > 0 && discoverSession({ mailbox: root }).session_id !== session.session_id) continue;
+      const error = new Error('FL_RESPONSE_TIMEOUT_OUTCOME_UNKNOWN');
+      error.transactionId = id;
+      error.requestPath = destination;
+      throw error;
     }
-    const error = new Error('FL_RESPONSE_TIMEOUT_OUTCOME_UNKNOWN');
-    error.transactionId = transactionId;
-    error.requestPath = destination;
-    throw error;
   }
 
   return { name: 'indro-fl-mailbox', request };

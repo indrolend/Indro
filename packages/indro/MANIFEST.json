@@ -132,13 +132,13 @@
     },
     {
       "path": "cli.mjs",
-      "bytes": 5196,
-      "sha256": "7d13d13448ea607090c1c7edea0c4863e7a06318a9b87e1dd21cd4e2263ebbfc"
+      "bytes": 4487,
+      "sha256": "eeab2140c821125dc525fbb72bf1549b6e0e86a50cf42318765c636cd662bf37"
     },
     {
       "path": "cli.test.mjs",
-      "bytes": 6972,
-      "sha256": "14cdc694789c1e9ad665c7cee9654cef2279622a322129c76aca2c088c725763"
+      "bytes": 7077,
+      "sha256": "c1e64f1285bd2b3df36d064ec56a48e21f29e28880a01bed3b889370be08421d"
     },
     {
       "path": "development/cli.mjs",
@@ -202,28 +202,28 @@
     },
     {
       "path": "fl/adapter.mjs",
-      "bytes": 8938,
-      "sha256": "434bb2ceaae249b12b8ab08ecb549a5d7f2075edf197e893cc9b0fe31759c3d4"
+      "bytes": 9524,
+      "sha256": "9a55e1a3b23aa25b65adf8c0e8fd8cf8ebf6127cd65bf42eb6598f8882be7e1b"
     },
     {
       "path": "fl/adapter.test.mjs",
-      "bytes": 2245,
-      "sha256": "f932851950dbd825adacb41c360a6d03c34a1150f80c445355a0403a6ef736f9"
+      "bytes": 3704,
+      "sha256": "cd5d5ab5895eba926cb5916cb5344ffc06fe08a5bfd7d5dafa360c3521fe3431"
     },
     {
       "path": "fl/bridge/device_INDROFLBridge.py",
-      "bytes": 8225,
-      "sha256": "b1e8168ed0004c9bf4bd9c7c9dbda152800e872883a76ba49d95f3dd611bdc60"
+      "bytes": 14897,
+      "sha256": "e69ae7acb723feded89b1be380b37a2e9f6a4451d2f43d44d4e43e9a84c2d45d"
     },
     {
       "path": "fl/cli.mjs",
-      "bytes": 7449,
-      "sha256": "a6c4dc86a2ca13c0affc9e0f4d88c921e0ddcf95854f4b88b9bee69718a77a4c"
+      "bytes": 14991,
+      "sha256": "70f15431fad6f457a0cad45418e0c666aa6b8b67fffae7287e77983f81abb21b"
     },
     {
       "path": "fl/cli.test.mjs",
-      "bytes": 6080,
-      "sha256": "b3885c1e48f4ff2bc062e5484632635e8c27fdddbbe47231029cbb452dd2ad7e"
+      "bytes": 11046,
+      "sha256": "649514b34643bf86c8250209dbe13c34e7027228b74338ab8098b3cf2a15e051"
     },
     {
       "path": "fl/send-trigger.ps1",
@@ -232,13 +232,13 @@
     },
     {
       "path": "godot-replay.mjs",
-      "bytes": 27545,
-      "sha256": "fad21b08695914e35a6856f50fb1d35809ad118b6c6089a6e95cb412fe052fae"
+      "bytes": 28086,
+      "sha256": "92d056a0956a1d0fff4b5ba4b93ec1bc403b8bdd18d212efe78cb1b11bf2015b"
     },
     {
       "path": "godot-replay.test.mjs",
-      "bytes": 9842,
-      "sha256": "08dfb4a619e5ae87ba89409cb828e58e3352e9cb644d0ce1eed4f71ed8b94541"
+      "bytes": 11256,
+      "sha256": "f8a81814b5e12523a312ee2f8c69afb9d20b8987b81343bb1f69bb27d9da1925"
     },
     {
       "path": "indro_lang.py",
@@ -272,23 +272,43 @@
     },
     {
       "path": "native-verify.mjs",
-      "bytes": 25673,
-      "sha256": "86ec40781cb7bc52207918fe24513f668fa3c0970401c318f61fb3c8508c12f1"
+      "bytes": 27547,
+      "sha256": "64fe05cc0c7c5aecf499b82c905e24beea4acf47c294343aba0ec6c6fca7ce20"
     },
     {
       "path": "native-verify.test.mjs",
-      "bytes": 38824,
-      "sha256": "5c14259d9a5223b9f345b38d29b58aaeaccd1d34d1f64c2a7ac7799848fc9aeb"
+      "bytes": 40605,
+      "sha256": "434440b0ddd14fbba6f2ece80f7fa577d5b88745f2fd019851b9e84a81c015ff"
     },
     {
       "path": "objective-resolution.mjs",
-      "bytes": 4127,
-      "sha256": "cf3532270c361ba77127569a330e40eba596bca753939ae1e0957d601c6ab0bb"
+      "bytes": 6727,
+      "sha256": "d08ac5c59c2cd29c13b9bba17eb855d6bbe8ac57aa12563afde0d98fb81716a7"
     },
     {
       "path": "package.json",
-      "bytes": 632,
-      "sha256": "be6838005a0a913ae416743a5ea9f5d42d43a6a2a9d4ebaccc00e93ab597abe1"
+      "bytes": 767,
+      "sha256": "ac5fbb35b9f81268ae0e2a2c86b24f34b11e65d8ce9721639ea22e9ea68c76fa"
+    },
+    {
+      "path": "recipe-compiler.mjs",
+      "bytes": 8195,
+      "sha256": "00245107cacd652a106febd439d17b861bf67ed31791d0bc285c1a819da35011"
+    },
+    {
+      "path": "recipe-compiler.test.mjs",
+      "bytes": 2964,
+      "sha256": "68241f7273c192ef9639c1637dee6180ad83823357202a98533f1dd1f54d24aa"
+    },
+    {
+      "path": "paint/adapter.mjs",
+      "bytes": 1809,
+      "sha256": "c5d84ea4c36ccdd09e912d4b476e09fde50ada10fab1c3089d0cdbc32233aa4b"
+    },
+    {
+      "path": "paint/adapter.test.mjs",
+      "bytes": 1348,
+      "sha256": "99526eddaf69e8cba54deae99ca4f0fb88203a91247fc32504460d98a8c1507f"
     },
     {
       "path": "paint/artifact.mjs",
@@ -302,8 +322,13 @@
     },
     {
       "path": "paint/cli.mjs",
-      "bytes": 1015,
-      "sha256": "9c7ec4da583675b7dca1fa16c7476cfbdb598a9265dfe2183ab3292005c769ed"
+      "bytes": 2097,
+      "sha256": "20c470e6107c8150fe31bd4411c8cbb8c3dbec0cbbb15a53482f46c4667560bb"
+    },
+    {
+      "path": "paint/cli.test.mjs",
+      "bytes": 1292,
+      "sha256": "5ea879dca8a1da49fdcd04e37d0f936f1ec9d12e6972ab94d7f0724291269649"
     },
     {
       "path": "paint/png-fixture.test-helper.mjs",
@@ -482,18 +507,28 @@
     },
     {
       "path": "uai/authority.mjs",
-      "bytes": 1671,
-      "sha256": "6ef93c9c642efc0d4b29c5ef022aa1850b8b679c751bc0c0c3c39c0279a72373"
+      "bytes": 1723,
+      "sha256": "09ed57809139b58afc6bc2723e9a15c697d3ee42b033bfb74ae71748c10a0279"
     },
     {
       "path": "uai/authority.test.mjs",
-      "bytes": 2498,
-      "sha256": "84a879b8514273b2a4046e043f3c53915fae1c3e505ec5812dd929450650088d"
+      "bytes": 2864,
+      "sha256": "adb48749c519312d213455d771cd284c7533032beeec8c138931050769da578a"
+    },
+    {
+      "path": "uai/chrome-provider-fixture.mjs",
+      "bytes": 9542,
+      "sha256": "26c193f67d51e94d226e330e9d1e21b556e1d4803c275a122ab398a0c54e58bb"
+    },
+    {
+      "path": "uai/chrome-provider-fixture.test.mjs",
+      "bytes": 3108,
+      "sha256": "004100097cc6e559f6ea17ffafa2abcacc8b23523f3da5a26e0f0ebd4f5ec540"
     },
     {
       "path": "uai/cli.mjs",
-      "bytes": 1892,
-      "sha256": "52646700c509c8b9a49e9bed34baa0f20fb1169eb69bfeb7677c02e6ff635233"
+      "bytes": 4832,
+      "sha256": "34ff6b344cb6af385765377ce9034724d5447e9d9a762cd5bcf6a64892430526"
     },
     {
       "path": "uai/process-priority.mjs",
@@ -507,18 +542,28 @@
     },
     {
       "path": "uai/README.md",
-      "bytes": 1912,
-      "sha256": "0ca2042ff9bccec5756c11fcd1b72eac0b064c995633c53241dddce9c2965285"
+      "bytes": 2773,
+      "sha256": "96514a0c3010a6d5c17ff71a796f94a59b7f65b2c4547fbf159c07aefb6fcddf"
     },
     {
       "path": "uai/transaction.mjs",
-      "bytes": 3759,
-      "sha256": "8072d8b630e4787c196542debd03ad4111f6b5c87ba71e1e60b6d34ee559c336"
+      "bytes": 4958,
+      "sha256": "acfba8b9c8dd1ab254670380b2c913f9c6737b14011e71aa2897be92ab6ae1f9"
     },
     {
       "path": "uai/transaction.test.mjs",
-      "bytes": 3113,
-      "sha256": "d77d0a947397ddc38f40b6c666edff0a6fdb1b742d97325715a82e7a2095a7b2"
+      "bytes": 4366,
+      "sha256": "cc48dd0688714fbe378ba2198f32fb3fa59bce4a7fe833919667dcbff463c529"
+    },
+    {
+      "path": "uai/ui-path.mjs",
+      "bytes": 7014,
+      "sha256": "65702a549db9c52b5886067d7577cba99f1ae542cb552da61e4213a6d1f564e7"
+    },
+    {
+      "path": "uai/ui-path.test.mjs",
+      "bytes": 2823,
+      "sha256": "bf9b1a53f76b8f2bad1cfbda7a33f945cb99ed7b71896339f989a5d487f44f81"
     },
     {
       "path": "uai/windows-process-adapter.mjs",
@@ -529,6 +574,16 @@
       "path": "uai/windows-process-adapter.test.mjs",
       "bytes": 2284,
       "sha256": "cf29ea835775bb79c8aabb5cbf23dd0e562bc50a982a5661ecd3e38ed73be7ac"
+    },
+    {
+      "path": "uai/windows-ui-discover.ps1",
+      "bytes": 2281,
+      "sha256": "4d7a346faca2deec63521a259f8e9784bbd1d3a92413d648df9c996ff50a26cb"
+    },
+    {
+      "path": "uai/windows-ui-path.ps1",
+      "bytes": 5370,
+      "sha256": "8201f6f475f5070a8a7dbff8efe1b6730a36219dd7d5bfc665cf7860aab958fc"
     },
     {
       "path": "words.json",

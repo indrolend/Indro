@@ -9,7 +9,19 @@ import { listRuns, resolveProject } from '../commandhud/core.mjs';
 import { verifyPng } from './paint/artifact.mjs';
 
 export const PROTOCOL_SCHEMA = 4;
-export const SCENARIOS = Object.freeze({ smoke: 'observe\nstep frames=1\nassert room=1\n' });
+export const SCENARIOS = Object.freeze({
+  smoke: 'observe\nstep frames=1\nassert room=1\n',
+  'room-review': [
+    'room_inspector', 'assert setting=FIELD form=OPEN clear=1',
+    'room_next', 'assert setting=CITY form=CORRIDOR clear=1',
+    'room_next', 'assert setting=CITY form=COURTYARD clear=1',
+    'room_next', 'assert setting=CITY form=CANYON clear=1',
+    'room_next', 'assert setting=CITY form=SKYLINE clear=1',
+    'room_next', 'assert setting=STERILE form=CORRIDOR clear=1',
+    'room_next', 'assert setting=STERILE form=CHAMBER clear=1',
+    'room_next', 'assert setting=COASTAL form=SHORE clear=1', ''
+  ].join('\n')
+});
 export const GODOT_REPLAY_OBJECTIVE = 'Verify the current Godot gameplay replay.';
 
 const here = path.dirname(fileURLToPath(import.meta.url));

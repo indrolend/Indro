@@ -57,3 +57,26 @@ test('invalid target is rejected', async () => {
   await assert.rejects(run({}), TypeError);
   await assert.rejects(executeTransaction({ target: {}, capability, adapter: {} }), TypeError);
 });
+
+test('effect and persistence require explicit verifier evidence', async () => {
+  let value = 0;
+  const adapter = { observe: async () => ({ value }), invoke: async (_t, _c, args) => {
+    value = args.value; return { milestones: { EXECUTED: true } };
+  } };
+  const tx = await run(adapter, { value: 1 }, {
+    verifyEffect: async () => ({ verified: true, observation: 'clean-new-tab', source: 'behavior-probe' }),
+    verifyPersistence: async () => ({ verified: true, observation: 'clean-after-restart', source: 'restart-probe' }),
+  });
+  assert.equal(tx.verdict, 'PERSISTENCE_VERIFIED');
+  assert.equal(tx.milestones.EFFECT_VERIFIED, true);
+  assert.equal(tx.milestones.PERSISTENCE_VERIFIED, true);
+});
+
+test('readback cannot hide failed effect or persistence', async () => {
+  let value = 0;
+  const adapter = { observe: async () => ({ value }), invoke: async (_t, _c, args) => { value = args.value; return {}; } };
+  assert.equal((await run(adapter, { value: 1 }, { verifyEffect: async () => ({ verified: false }) })).verdict, 'EFFECT_MISMATCH');
+  assert.equal((await run(adapter, { value: 1 }, {
+    verifyEffect: async () => ({ verified: true }), verifyPersistence: async () => ({ verified: false })
+  })).verdict, 'PERSISTENCE_MISMATCH');
+});

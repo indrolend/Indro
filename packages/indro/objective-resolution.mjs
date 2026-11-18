@@ -8,6 +8,19 @@ export function selectWorkflowCandidate(candidates) {
     right.confidence - left.confidence || left.expectedCostMs - right.expectedCostMs || String(right.evidenceId).localeCompare(String(left.evidenceId)))[0] || null;
 }
 
+function routeSummary(candidate, selected) {
+  return {
+    id: candidate.id,
+    controlSurface: 'native-command',
+    eligible: true,
+    selected: candidate === selected,
+    confidence: candidate.confidence,
+    expectedCostMs: Number.isFinite(candidate.expectedCostMs) ? candidate.expectedCostMs : null,
+    evidenceId: candidate.evidenceId,
+    reason: candidate === selected ? 'highest confidence, then lowest observed cost' : 'higher-ranked eligible route selected',
+  };
+}
+
 function historyWindows(limit) {
   return [...new Set([10, 100, limit].map((value) => Math.min(value, limit)).filter((value) => value > 0))].sort((a, b) => a - b);
 }
@@ -45,16 +58,59 @@ async function discoverFromHistory(objective, project, dependencies) {
   return candidates;
 }
 
-export async function resolveObjective(objective, dependencies = {}) {
-  const selectionStarted = performance.now();
+export async function planObjective(objective, dependencies = {}) {
+  const started = performance.now();
   const project = await (dependencies.resolveProject || resolveProject)({ root: dependencies.projectRoot || process.cwd() });
-  const candidates = dependencies.candidates || await discoverFromHistory(objective, project, dependencies);
+  const candidates = (dependencies.candidates || await discoverFromHistory(objective, project, dependencies)).filter(Boolean);
   const selected = selectWorkflowCandidate(candidates);
+  const routes = candidates.map((candidate) => routeSummary(candidate, selected));
+  routes.push({
+    id: 'indro/uai/visual-fallback', controlSurface: 'visual-computer-use', eligible: false, selected: false,
+    confidence: 0, expectedCostMs: null, evidenceId: null,
+    reason: selected ? 'native verified route available' : 'no verified visual recipe retained; reasoning escalation required',
+  });
+  return {
+    objective, projectRoot: project.root, decision: selected ? 'EXECUTE' : 'ESCALATE',
+    selected: selected?.id || null, selectedEvidenceId: selected?.evidenceId || null,
+    selectionMs: performance.now() - started, routes, candidate: selected,
+  };
+}
+
+export async function resolveObjective(objective, dependencies = {}) {
+  const plan = await planObjective(objective, dependencies);
+  const selected = plan.candidate;
   if (!selected) throw new Error(`No eligible verified workflow matches objective: ${objective}`);
-  const selectionMs = performance.now() - selectionStarted;
   const executionStarted = performance.now();
   const result = await selected.execute();
-  return { objective, workflow: selected.id, evidenceId: selected.evidenceId, selectionMs, executionMs: performance.now() - executionStarted, result, render: selected.render };
+  return { objective, workflow: selected.id, evidenceId: selected.evidenceId, selectionMs: plan.selectionMs, executionMs: performance.now() - executionStarted, result, render: selected.render, routes: plan.routes };
+}
+
+export async function runRouteCli(args) {
+  const execute = args.includes('--execute');
+  const json = args.includes('--json');
+  const intentAt = args.indexOf('--intent');
+  if (intentAt < 0 || !args[intentAt + 1]) {
+    console.error('INDRO_ROUTE FAIL --intent is required.');
+    return 2;
+  }
+  try {
+    const plan = await planObjective(args[intentAt + 1]);
+    let result = null;
+    let executionMs = 0;
+    if (execute && plan.candidate) {
+      const started = performance.now();
+      result = await plan.candidate.execute();
+      executionMs = performance.now() - started;
+    }
+    const observed = result?.outcome || result?.cacheDecision?.toUpperCase?.() || null;
+    const packet = { ...plan, candidate: undefined, decision: !plan.candidate ? 'ESCALATE' : observed === 'REUSED' ? 'REUSE' : 'EXECUTE', executed: execute && Boolean(plan.candidate), executionMs, result };
+    if (json) console.log(JSON.stringify(packet));
+    else console.log(`INDRO_ROUTE ${packet.decision} workflow=${packet.selected || 'none'} evidence=${packet.selectedEvidenceId || 'none'} selection_ms=${packet.selectionMs.toFixed(1)} execution_ms=${executionMs.toFixed(1)}`);
+    return plan.candidate ? 0 : 1;
+  } catch (error) {
+    console.error(`INDRO_ROUTE FAIL ${error.message}`);
+    return 1;
+  }
 }
 
 export async function runObjectiveCli(objective) {

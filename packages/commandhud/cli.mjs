@@ -53,7 +53,7 @@ function parse(argv) {
     leadingRoot = args[1];
     args.splice(0, 2);
   }
-  const options = { copy: false, quiet: false, root: leadingRoot, shell: null, animation: true, tui: false, objective: null, request: null, requestB64: null, workflowId: null, workflowName: null, stage: null, stageIndex: null, stageCount: null, json: false, host: '127.0.0.1', port: 8765, agent: 'codex/local', expectedHead: null, detach: false, follow: false };
+  const options = { copy: false, quiet: false, root: leadingRoot, shell: null, animation: true, tui: false, objective: null, request: null, requestB64: null, stdinFile: null, workflowId: null, workflowName: null, stage: null, stageIndex: null, stageCount: null, json: false, host: '127.0.0.1', port: 8765, agent: 'codex/local', expectedHead: null, detach: false, follow: false };
   const command = args.shift() || 'context';
   const positionals = [];
   const usedOptions = new Set(leadingRoot === null ? [] : ['root']);
@@ -78,6 +78,7 @@ function parse(argv) {
     else if (value === '--port') { options.port = Number(optionValue(value, index)); index++; }
     else if (value === '--root' || value === '--shell' || value === '--objective' || value === '--request' || value === '--agent') { options[value.slice(2)] = optionValue(value, index); index++; }
     else if (value === '--expected-head') { options.expectedHead = optionValue(value, index); index++; }
+    else if (value === '--stdin-file') { options.stdinFile = optionValue(value, index); index++; }
     else if (value === '--request-b64') { options.requestB64 = optionValue(value, index); index++; }
     else if (value === '--workflow-id') { options.workflowId = optionValue(value, index); index++; }
     else if (value === '--workflow-name') { options.workflowName = optionValue(value, index); index++; }
@@ -114,7 +115,7 @@ function validateCommandOptions(command, args, options, usedOptions) {
     undo: new Set(['root', 'quiet', 'json']),
     handoff: new Set(['root', 'copy', 'json']),
     workflow: new Set(['root', 'copy', 'json']),
-    run: new Set(['root', 'copy', 'quiet', 'json', 'objective', 'request', 'request-b64', 'workflow-id', 'workflow-name', 'stage', 'stage-index', 'stage-count']),
+    run: new Set(['root', 'copy', 'quiet', 'json', 'objective', 'request', 'request-b64', 'stdin-file', 'workflow-id', 'workflow-name', 'stage', 'stage-index', 'stage-count']),
     packet: new Set(['root', 'copy']),
     open: new Set(['root']),
   };
@@ -605,6 +606,7 @@ async function main() {
       count: Number.isInteger(options.stageCount) ? options.stageCount : null,
     } : null;
     const record = await runCommand(project, args, {
+      stdin: options.stdinFile ? readFileSync(options.stdinFile) : null,
       objective: options.objective, request, workflow,
       stream: !options.quiet && !options.json, origin: 'cli-argv', shell: false,
       operationIdentity: { type: 'argv-command', argv: [...args], cwd: project.root },

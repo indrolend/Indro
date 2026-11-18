@@ -40,7 +40,7 @@ function fixture({ compilerWrapper = false, generator = null, makeProgramWrapper
 test('native objective candidate recovers only a successful reusable historical invocation', () => {
   const root = process.cwd(), build = root, store = join(tmpdir(), 'indro-native-history');
   const argv = ['node', 'cli.mjs', 'verify-native', '--root', root, '--build', build, '--store', store, '--configuration', 'Release', '--runtime-file', join(root, 'runtime.dll'), '--declare-runtime-closure'];
-  assert.deepEqual(nativeOptionsFromArgv(argv), { root, build, store, configuration: 'Release', runtimeFiles: [join(root, 'runtime.dll')], runtimeClosureDeclared: true });
+  assert.deepEqual(nativeOptionsFromArgv(argv), { root, build, store, configuration: 'Release', runtimeFiles: [join(root, 'runtime.dll')], testRegex: null, runtimeClosureDeclared: true });
   const record = { id: 'native-history', status: 'pass', exitCode: 0, durationMs: 123, operation: { argv } };
   const candidate = discoverNativeVerificationWorkflow('Verify the current native test suite.', { projectRoot: root, records: [record] });
   assert.equal(candidate.id, 'indro/native/verify');
@@ -80,6 +80,30 @@ test('real CTest execution and unchanged reuse', () => {
     assert.equal(second.reuseDecision, second.outcome === 'REUSED' ? 'CURRENT' : 'INPUT_CHANGED');
     assert.deepEqual(second.changedInputs.sort(), changed.sort());
     assert.ok(second.elapsedMs >= second.buildMs);
+  } finally { rmSync(f.parent, { recursive: true, force: true }); }
+});
+
+test('passing CTest machine evidence is retained in the native receipt', () => {
+  const f = fixture();
+  try {
+    writeFileSync(join(f.root, 'probe.cpp'),
+      '#include <iostream>\nint main(){std::cout << "INDRO_EVIDENCE {\\\"schema\\\":\\\"fixture/v1\\\",\\\"value\\\":42}\\n"; return 0;}\n');
+    const result = verifyNative(f);
+    assert.equal(result.outcome, 'EXECUTED');
+    const receipt = JSON.parse(readFileSync(join(f.store, result.receipt), 'utf8'));
+    assert.deepEqual(receipt.testEvidence, [{ schema: 'fixture/v1', value: 42 }]);
+  } finally { rmSync(f.parent, { recursive: true, force: true }); }
+});
+
+test('native verification can select one named CTest fixture', () => {
+  const f = fixture();
+  try {
+    const result = verifyNative({ ...f, testRegex: '^probe$' });
+    assert.equal(result.outcome, 'EXECUTED');
+    assert.equal(result.testCount, 1);
+    const receipt = JSON.parse(readFileSync(join(f.store, result.receipt), 'utf8'));
+    assert.equal(receipt.snapshot.inputs.testRegex, '^probe$');
+    assert.deepEqual(receipt.command.slice(-3), ['-R', '^probe$', '--output-on-failure']);
   } finally { rmSync(f.parent, { recursive: true, force: true }); }
 });
 
@@ -295,6 +319,21 @@ test('unlisted runtime environment changes invalidate reuse before CTest executi
   } finally {
     if (previous === undefined) delete process.env[key];
     else process.env[key] = previous;
+    rmSync(f.parent, { recursive: true, force: true });
+  }
+});
+
+test('Codex tool-call tracing does not invalidate reusable native proof', () => {
+  const f = fixture();
+  const previous = process.env.CODEX_TOOL_CALL_ID;
+  try {
+    process.env.CODEX_TOOL_CALL_ID = 'first-call';
+    assert.equal(verifyNative(f).outcome, 'EXECUTED');
+    process.env.CODEX_TOOL_CALL_ID = 'second-call';
+    assert.equal(verifyNative(f).outcome, 'REUSED');
+  } finally {
+    if (previous === undefined) delete process.env.CODEX_TOOL_CALL_ID;
+    else process.env.CODEX_TOOL_CALL_ID = previous;
     rmSync(f.parent, { recursive: true, force: true });
   }
 });

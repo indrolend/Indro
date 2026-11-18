@@ -1,4 +1,6 @@
 import { executeTransaction } from '../uai/transaction.mjs';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   createFlAdapter, createFlTransport, discoverSession, latestFlReceipt,
   persistFlReceipt, validateFlReceipt
@@ -12,6 +14,10 @@ indro fl plugin inspect --channel N --json
 indro fl plugin params --channel N --json
 indro fl plugin get --channel N --param N --json
 indro fl plugin set --channel N --param N --value 0..1 --verify --json
+indro fl beat inspect --file BEAT.json --json
+indro fl beat apply --file BEAT.json --verify --authorize-write --json
+indro fl mix inspect --file MIX.json --json
+indro fl mix apply --file MIX.json --verify --authorize-write --json
 indro fl transport status --json
 indro fl verify --latest --json`;
 
@@ -22,8 +28,8 @@ function parse(argv) {
     const value = argv[index];
     if (!value.startsWith('--')) { positional.push(value); continue; }
     const name = value.slice(2);
-    if (['json', 'verify', 'latest'].includes(name)) { options[name] = true; continue; }
-    if (!['channel', 'param', 'value', 'seconds'].includes(name) || index + 1 >= argv.length) {
+    if (['json', 'verify', 'latest', 'authorize-write'].includes(name)) { options[name] = true; continue; }
+    if (!['channel', 'param', 'value', 'seconds', 'file'].includes(name) || index + 1 >= argv.length) {
       throw new Error(`UNKNOWN_OR_INCOMPLETE_OPTION:${value}`);
     }
     if (Object.hasOwn(options, name)) throw new Error(`DUPLICATE_OPTION:${value}`);
@@ -44,10 +50,77 @@ function normalized(value) {
   return parsed;
 }
 
-async function hostRequest(transport, operation, args = {}, target = {}) {
-  const result = await transport.request(operation, { arguments: args, target });
+async function hostRequest(transport, operation, args = {}, target = {}, authorization = 'read-only') {
+  const result = await transport.request(operation, { arguments: args, target, authorization });
   if (result.response.error) throw new Error(result.response.error);
   return result.response.result;
+}
+
+function beatSpec(path) {
+  if (!path) throw new Error('BEAT_FILE_REQUIRED');
+  let value;
+  try { value = JSON.parse(readFileSync(resolve(path), 'utf8')); } catch { throw new Error('BEAT_FILE_INVALID'); }
+  if (value?.schema !== 'indro.fl.beat.v1' || !Number.isInteger(value.pattern) || value.pattern < 1 ||
+      !Number.isFinite(value.tempo) || value.tempo < 40 || value.tempo > 300 ||
+      !Number.isInteger(value.length) || value.length < 1 || value.length > 256 ||
+      !Array.isArray(value.tracks) || !value.tracks.length || value.tracks.length > 32) throw new Error('BEAT_SPEC_INVALID');
+  const channels = new Set();
+  for (const track of value.tracks) {
+    if (!Number.isInteger(track?.channel) || track.channel < 0 || channels.has(track.channel) ||
+        !Array.isArray(track.steps) || track.steps.some(step => !Number.isInteger(step) || step < 0 || step >= value.length) ||
+        new Set(track.steps).size !== track.steps.length) throw new Error('BEAT_SPEC_INVALID');
+    channels.add(track.channel);
+  }
+  return { pattern: value.pattern, tempo: value.tempo, length: value.length,
+    tracks: value.tracks.map(track => ({ channel: track.channel, role: track.role ?? null, steps: [...track.steps].sort((a, b) => a - b) })) };
+}
+
+function beatMatches(spec, readback) {
+  if (readback?.pattern !== spec.pattern || readback.sequencing_horizon !== spec.length ||
+      !Number.isFinite(readback.tempo) || Math.abs(readback.tempo - spec.tempo) > 0.01) return false;
+  return spec.tracks.every(expected => {
+    const actual = readback.tracks?.find(track => track.channel === expected.channel);
+    return actual && JSON.stringify(actual.steps) === JSON.stringify(expected.steps);
+  });
+}
+
+function mixSpec(path) {
+  if (!path) throw new Error('MIX_FILE_REQUIRED');
+  let value;
+  try { value = JSON.parse(readFileSync(resolve(path), 'utf8')); } catch { throw new Error('MIX_FILE_INVALID'); }
+  if (value?.schema !== 'indro.fl.mix.v1' || (value.tracks !== undefined && !Array.isArray(value.tracks)) ||
+      (value.tracks?.length ?? 0) > 125 || (value.routes !== undefined && !Array.isArray(value.routes)) ||
+      (value.routes?.length ?? 0) > 256) throw new Error('MIX_SPEC_INVALID');
+  if (!(value.tracks?.length ?? 0) && !(value.routes?.length ?? 0)) throw new Error('MIX_SPEC_INVALID');
+  const tracks = new Set();
+  const channels = new Set();
+  for (const item of value.tracks ?? []) {
+    if (!Number.isInteger(item?.track) || item.track < 0 || tracks.has(item.track) ||
+        !Number.isFinite(item.volume) || item.volume < 0 || item.volume > 1 ||
+        !Number.isFinite(item.pan) || item.pan < -1 || item.pan > 1 ||
+        !Number.isFinite(item.stereo_separation) || item.stereo_separation < -1 || item.stereo_separation > 1) {
+      throw new Error('MIX_SPEC_INVALID');
+    }
+    tracks.add(item.track);
+  }
+  for (const route of value.routes ?? []) {
+    if (!Number.isInteger(route?.channel) || route.channel < 0 || channels.has(route.channel) ||
+        !Number.isInteger(route.mixer_track) || route.mixer_track < 0) throw new Error('MIX_SPEC_INVALID');
+    channels.add(route.channel);
+  }
+  return { tracks: (value.tracks ?? []).map(item => ({ track: item.track, volume: item.volume, pan: item.pan,
+    stereo_separation: item.stereo_separation })), routes: (value.routes ?? []).map(route => ({ ...route })) };
+}
+
+const close = (left, right) => Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) <= 0.002;
+
+function mixMatches(spec, readback) {
+  return spec.tracks.every(expected => {
+    const actual = readback?.tracks?.find(item => item.track === expected.track);
+    return actual && close(actual.volume, expected.volume) && close(actual.pan, expected.pan) &&
+      close(actual.stereo_separation, expected.stereo_separation);
+  }) && spec.routes.every(expected => readback?.routes?.some(actual =>
+    actual.channel === expected.channel && actual.mixer_track === expected.mixer_track));
 }
 
 async function pluginIdentity(transport, session, channel) {
@@ -100,6 +173,48 @@ export async function runFlCli(argv, out = console.log, err = console.error, dep
       const path = (dependencies.latestReceipt ?? latestFlReceipt)(dependencies);
       const result = validateFlReceipt(path, { expectedSession: session.session_id });
       out(JSON.stringify({ receipt: path, ...result }, null, 2)); return result.valid ? 0 : 1;
+    }
+    if (words[0] === 'beat' && ['inspect', 'apply'].includes(words[1]) && words.length === 2) {
+      const spec = beatSpec(options.file);
+      const target = { app_id: 'fl-studio', session_id: session.session_id, process_id: session.process_id, pattern: spec.pattern };
+      if (words[1] === 'inspect') {
+        out(JSON.stringify(await hostRequest(transport, 'beat.inspect', spec, target), null, 2)); return 0;
+      }
+      if (!options.verify || !options['authorize-write']) throw new Error('BEAT_WRITE_REQUIRES_VERIFY_AND_AUTHORIZATION');
+      const started = performance.now();
+      const result = await hostRequest(transport, 'beat.apply', spec, target, 'explicit-user-write');
+      const verified = beatMatches(spec, result.readback);
+      const receipt = { schema: 'indro.fl.beat.receipt.v1', target, spec, host: result,
+        milestones: { RECEIVED: true, ACCEPTED: true, EXECUTED: true, STATE_CONFIRMED: verified,
+          EFFECT_VERIFIED: false }, verdict: verified ? 'STATE_CONFIRMED' : 'READBACK_MISMATCH',
+        limitations: [
+          'Audible or rendered effect not verified',
+          ...(result.readback.pattern_length_writable ? [] : [`Host pattern length is ${result.readback.length}; the beat is verified only within the ${spec.length}-step sequencing horizon`])
+        ], elapsed_ms: performance.now() - started };
+      out(JSON.stringify(receipt, null, 2)); return verified ? 0 : 1;
+    }
+    if (words[0] === 'mix' && ['inspect', 'apply'].includes(words[1]) && words.length === 2) {
+      const spec = mixSpec(options.file);
+      const target = { app_id: 'fl-studio', session_id: session.session_id, process_id: session.process_id,
+        project_title: (await hostRequest(transport, 'status')).bridge?.project_title ?? null };
+      if (words[1] === 'inspect') {
+        out(JSON.stringify(await hostRequest(transport, 'mix.inspect', spec, target), null, 2)); return 0;
+      }
+      if (!options.verify || !options['authorize-write']) throw new Error('MIX_WRITE_REQUIRES_VERIFY_AND_AUTHORIZATION');
+      const started = performance.now();
+      const result = await hostRequest(transport, 'mix.apply', spec, target, 'explicit-user-write');
+      const verified = mixMatches(spec, result.readback);
+      const inputLedger = [{ sequence: 1, kind: 'bridge_request', operation: 'mix.apply',
+        authorization: 'explicit-user-write', arguments: spec },
+      { sequence: 2, kind: 'host_readback', operation: 'mix.snapshot', observed: result.readback }];
+      const receipt = { schema: 'indro.action.v1', intent: 'fl.route-and-mix', target, spec,
+        observed: { before: result.before, after: result.readback }, input_ledger: inputLedger,
+        execution: { method: 'fl-studio-scripting-bridge', command_count: 1 },
+        milestones: { RECEIVED: true, ACCEPTED: true, EXECUTED: true, STATE_CONFIRMED: verified,
+          EFFECT_VERIFIED: false }, verdict: verified ? 'STATE_CONFIRMED' : 'READBACK_MISMATCH',
+        limitations: ['Mixer/routing host state verified; audible balance, clipping, and rendered artifact not verified'],
+        elapsed_ms: performance.now() - started };
+      out(JSON.stringify(receipt, null, 2)); return verified ? 0 : 1;
     }
     if (words[0] !== 'plugin' || !['inspect', 'params', 'get', 'set'].includes(words[1]) || words.length !== 2) {
       throw new Error('UNSUPPORTED_FL_COMMAND');

@@ -1,11 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { runFlCli } from './cli.mjs';
 
 const session = { schema: 'indro.fl.bridge.v1', session_id: 'live-session', process_id: 42 };
 
 function fixture({ plugin = 'Fruity Granulizer', initial = 0.5, ignoreWrite = false, timeout = false } = {}) {
   let value = initial;
+  let beat = { project_title: 'fixture.flp', pattern: 2, length: 16, sequencing_horizon: 16,
+    pattern_length_writable: true, tempo: 120, tracks: [] };
+  let mix = { project_title: 'fixture.flp', tracks: [{ track: 1, track_name: 'Drums', volume: 0.8,
+    pan: 0, stereo_separation: 0 }], routes: [{ channel: 3, channel_name: 'Kick', mixer_track: 1 }] };
   const calls = [];
   const transport = {
     name: 'fixture-transport',
@@ -24,12 +31,43 @@ function fixture({ plugin = 'Fruity Granulizer', initial = 0.5, ignoreWrite = fa
         const before = value; if (!ignoreWrite) value = request.arguments.value;
         result = { before: { ...identity, parameter: 2, value: before }, requested: request.arguments.value,
           readback: { ...identity, parameter: 2, value } };
+      } else if (operation === 'beat.inspect') result = beat;
+      else if (operation === 'beat.apply') {
+        beat = { project_title: 'fixture.flp', pattern: request.arguments.pattern, length: request.arguments.length,
+          sequencing_horizon: request.arguments.length, pattern_length_writable: true,
+          tempo: request.arguments.tempo, tracks: request.arguments.tracks.map(track => ({ ...track, channel_name: `Channel ${track.channel}` })) };
+        result = { before: {}, requested: request.arguments, readback: beat };
+      } else if (operation === 'mix.inspect') result = mix;
+      else if (operation === 'mix.apply') {
+        const before = mix;
+        mix = { project_title: 'fixture.flp', tracks: request.arguments.tracks.map(item => ({ ...item, track_name: `Track ${item.track}` })),
+          routes: request.arguments.routes.map(item => ({ ...item, channel_name: `Channel ${item.channel}` })) };
+        result = { before, requested: request.arguments, readback: mix };
       } else result = {};
       return { response: { schema: 'indro.fl.bridge.v1', transaction_id: request.transactionId ?? 'read',
         session_id: 'live-session', received_unix_ms: Date.now(), accepted: true, executed: true, result } };
     }
   };
   return { transport, calls, value: () => value };
+}
+
+function beatFile(overrides = {}) {
+  const path = join(mkdtempSync(join(tmpdir(), 'indro-fl-beat-')), 'beat.json');
+  writeFileSync(path, JSON.stringify({ schema: 'indro.fl.beat.v1', pattern: 2, tempo: 120, length: 16,
+    tracks: [{ channel: 3, role: 'kick', steps: [0, 4, 8, 12] }], ...overrides }));
+  return path;
+}
+
+function mixFile(overrides = {}) {
+  const path = join(mkdtempSync(join(tmpdir(), 'indro-fl-mix-')), 'mix.json');
+  writeFileSync(path, JSON.stringify({ schema: 'indro.fl.mix.v1',
+    tracks: [{ track: 1, volume: 0.8, pan: 0, stereo_separation: 0 }],
+    routes: [{ channel: 3, mixer_track: 1 }], ...overrides }));
+  return path;
+}
+
+function routeFile() {
+  return mixFile({ tracks: [], routes: [{ channel: 5, mixer_track: 1 }, { channel: 6, mixer_track: 1 }] });
 }
 
 async function run(args, dependencies) {
@@ -89,4 +127,49 @@ test('operation-scoped validation snapshot avoids duplicate inspect and rejects 
   assert.equal(stale.code, 1); assert.equal(stale.value.error, 'VALIDATION_SNAPSHOT_STALE');
   const wrong = await run(['plugin', 'set', '--channel', '0', '--param', '2', '--value', '0.25', '--verify', '--json'], { ...fixture(), validationSnapshot: { ...snapshot, channel: 1 } });
   assert.equal(wrong.code, 1); assert.equal(wrong.value.error, 'VALIDATION_SNAPSHOT_SCOPE_MISMATCH');
+});
+
+test('beat apply requires explicit authorization and verifies exact host readback', async () => {
+  const file = beatFile();
+  const denied = await run(['beat', 'apply', '--file', file, '--verify', '--json'], fixture());
+  assert.equal(denied.code, 1);
+  const applied = await run(['beat', 'apply', '--file', file, '--verify', '--authorize-write', '--json'], fixture());
+  assert.equal(applied.code, 0); assert.equal(applied.value.verdict, 'STATE_CONFIRMED');
+  assert.equal(applied.value.milestones.EFFECT_VERIFIED, false);
+});
+
+test('beat specs reject duplicate channels, steps, and unsafe bounds', async () => {
+  for (const file of [
+    beatFile({ tracks: [{ channel: 3, steps: [0] }, { channel: 3, steps: [4] }] }),
+    beatFile({ tracks: [{ channel: 3, steps: [0, 0] }] }),
+    beatFile({ tempo: 500 }),
+  ]) assert.equal((await run(['beat', 'apply', '--file', file, '--verify', '--authorize-write', '--json'], fixture())).code, 1);
+});
+
+test('mix apply requires authorization and verifies routing and mixer readback', async () => {
+  const file = mixFile();
+  assert.equal((await run(['mix', 'inspect', '--file', file, '--json'], fixture())).code, 0);
+  assert.equal((await run(['mix', 'apply', '--file', file, '--verify', '--json'], fixture())).code, 1);
+  const applied = await run(['mix', 'apply', '--file', file, '--verify', '--authorize-write', '--json'], fixture());
+  assert.equal(applied.code, 0); assert.equal(applied.value.verdict, 'STATE_CONFIRMED');
+  assert.equal(applied.value.milestones.EFFECT_VERIFIED, false);
+});
+
+test('route-only mix preserves mixer controls and emits a porcelain input ledger', async () => {
+  const applied = await run(['mix', 'apply', '--file', routeFile(), '--verify', '--authorize-write', '--json'], fixture());
+  assert.equal(applied.code, 0);
+  assert.equal(applied.value.schema, 'indro.action.v1');
+  assert.equal(applied.value.intent, 'fl.route-and-mix');
+  assert.deepEqual(applied.value.spec.tracks, []);
+  assert.equal(applied.value.input_ledger.length, 2);
+  assert.equal(applied.value.milestones.STATE_CONFIRMED, true);
+  assert.equal(applied.value.milestones.EFFECT_VERIFIED, false);
+});
+
+test('mix specs reject duplicate identities and unsafe ranges', async () => {
+  for (const file of [
+    mixFile({ tracks: [{ track: 1, volume: 0.8, pan: 0, stereo_separation: 0 }, { track: 1, volume: 0.5, pan: 0, stereo_separation: 0 }] }),
+    mixFile({ tracks: [{ track: 1, volume: 1.2, pan: 0, stereo_separation: 0 }] }),
+    mixFile({ routes: [{ channel: 3, mixer_track: 1 }, { channel: 3, mixer_track: 2 }] }),
+  ]) assert.equal((await run(['mix', 'apply', '--file', file, '--verify', '--authorize-write', '--json'], fixture())).code, 1);
 });

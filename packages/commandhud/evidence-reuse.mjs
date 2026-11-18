@@ -40,6 +40,16 @@ export function reusableCommandFingerprint(definition) {
   return sha256(canonical({ schema: REUSABLE_EVIDENCE_SCHEMA, definition: normalizedDefinition(definition) }));
 }
 
+function executionMetadata(record) {
+  return {
+    status: record.status,
+    exitCode: record.exitCode,
+    processExitCode: record.processExitCode,
+    operationStatus: record.operation?.status,
+    operationExitCode: record.operation?.exitCode,
+  };
+}
+
 function evidenceIdentity(record, descriptor) {
   return sha256(canonical({
     schema: REUSABLE_EVIDENCE_SCHEMA,
@@ -49,6 +59,15 @@ function evidenceIdentity(record, descriptor) {
     stdout: record.evidence?.stdout || null,
     stderr: record.evidence?.stderr || null,
   }));
+}
+
+function successfulExecutionMetadata(record) {
+  const metadata = executionMetadata(record);
+  return metadata.status === 'pass'
+    && metadata.exitCode === 0
+    && metadata.processExitCode === 0
+    && metadata.operationStatus === 'pass'
+    && metadata.operationExitCode === 0;
 }
 
 export function validateReusableCommandEvidence(project, record, expectedDefinition) {
@@ -62,6 +81,7 @@ export function validateReusableCommandEvidence(project, record, expectedDefinit
     try { integrity = classifyRunEvidenceIntegrity(project, record); }
     catch { integrity = 'CORRUPT'; }
     if (record.status !== 'pass' || record.exitCode !== 0 || record.operation?.status !== 'pass') reasons.push('FAILED_EVIDENCE');
+    if (!successfulExecutionMetadata(record)) reasons.push('INCONSISTENT_EXECUTION_METADATA');
     if (integrity === 'MISSING') reasons.push('MISSING_RAW_EVIDENCE');
     else if (integrity !== 'VERIFIED') reasons.push('TAMPERED_EVIDENCE');
     if (!retained || retained.schema !== REUSABLE_EVIDENCE_SCHEMA) reasons.push('MISSING_REUSE_IDENTITY');

@@ -3,8 +3,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { godotReplayClaims, recognizesGodotReplayObjective, requireConfirmedClipboardResult, retainedReplayOptions, runGodotReplayObjective, resolveExecutable, validateReplay, validateReplayArtifacts } from './godot-replay.mjs';
-import { resolveObjective, selectWorkflowCandidate } from './objective-resolution.mjs';
+import { SCENARIOS, godotReplayClaims, recognizesGodotReplayObjective, requireConfirmedClipboardResult, retainedReplayOptions, runGodotReplayObjective, resolveExecutable, validateReplay, validateReplayArtifacts } from './godot-replay.mjs';
+import { planObjective, resolveObjective, selectWorkflowCandidate } from './objective-resolution.mjs';
 import { png as pngFixture } from './paint/png-fixture.test-helper.mjs';
 
 const png = pngFixture(1, 1);
@@ -28,6 +28,14 @@ function fixture(overrides = {}) {
 }
 
 test('accepts complete schema-4 smoke evidence', () => assert.equal(validateReplay(fixture()).valid, true));
+test('room-review asserts every bounded premise and terminates through canonical EOF', () => {
+  const scenario = SCENARIOS['room-review'];
+  assert.equal((scenario.match(/^assert /gm) ?? []).length, 8);
+  for (const identity of ['FIELD form=OPEN', 'CITY form=CORRIDOR', 'CITY form=COURTYARD',
+    'CITY form=CANYON', 'CITY form=SKYLINE', 'STERILE form=CORRIDOR',
+    'STERILE form=CHAMBER', 'COASTAL form=SHORE']) assert.match(scenario, new RegExp(`setting=${identity}`));
+  assert.doesNotMatch(scenario, /^quit$/m);
+});
 test('rejects missing protocol output despite exit zero', () => assert.deepEqual(validateReplay(fixture({ stdout: '' })).errors, ['MISSING_OR_INVALID_READY', 'MISSING_OBSERVATIONS', 'MISSING_SUCCESSFUL_TERMINATION', 'ASSERTION_RESULTS_INCOMPLETE', 'CAPTURE_COUNT_MISMATCH']));
 test('rejects failed assertion', () => { const value = fixture(); value.stdout = value.stdout.replace('AGENT_ASSERT_PASS frame=1 expectations="room=1"', 'AGENT_PLAYTEST_ERROR reason=assertion_failed'); value.exitCode = 4; assert.match(validateReplay(value).errors.join(), /EXIT_CODE_4.*PROTOCOL_ERROR.*ASSERTION_RESULTS_INCOMPLETE/); });
 test('rejects missing screenshot', () => { const value = fixture(); value.captureDir = path.join(value.captureDir, 'missing'); assert.match(validateReplay(value).errors.join(), /CAPTURE_COUNT_MISMATCH/); });
@@ -108,6 +116,19 @@ test('shared objective selection rejects absent candidates and ranks eligible co
   assert.equal(resolution.workflow, 'fast');
   assert.equal(resolution.result, 'fast');
   await assert.rejects(() => resolveObjective('unknown', { resolveProject: async () => ({ root: process.cwd() }), records: [], candidates: [] }), /No eligible verified workflow/);
+});
+
+test('route planning exposes native preference and fails closed to reasoning escalation', async () => {
+  const native = { id: 'native', evidenceId: 'proof-1', confidence: 100, expectedCostMs: 5, execute: async () => 'ok' };
+  const planned = await planObjective('verify', { resolveProject: async () => ({ root: 'fixture' }), candidates: [native] });
+  assert.equal(planned.decision, 'EXECUTE');
+  assert.equal(planned.selected, 'native');
+  assert.equal(planned.routes.at(-1).controlSurface, 'visual-computer-use');
+  assert.match(planned.routes.at(-1).reason, /native verified route/);
+  const unknown = await planObjective('unknown', { resolveProject: async () => ({ root: 'fixture' }), candidates: [] });
+  assert.equal(unknown.decision, 'ESCALATE');
+  assert.equal(unknown.selected, null);
+  assert.match(unknown.routes[0].reason, /reasoning escalation/);
 });
 
 test('objective history recovery starts bounded and expands only when required', async () => {

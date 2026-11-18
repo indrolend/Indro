@@ -67,3 +67,10 @@ test('unconfirmed transaction cannot be corroborated', () => {
     observation: observation('reader', 0.75), graph: graph('adapter', 'reader')
   }).verdict, 'UNKNOWN');
 });
+
+test('effect and persistence verdicts retain their underlying state confirmation', () => {
+  for (const verdict of ['EFFECT_VERIFIED', 'PERSISTENCE_VERIFIED']) {
+    assert.equal(evaluateAuthority({ transaction: { ...tx, verdict }, observation: observation('reader', 0.75),
+      graph: graph('adapter', 'reader') }).verdict, 'PROVISIONALLY_CORROBORATED');
+  }
+});

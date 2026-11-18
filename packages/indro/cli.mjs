@@ -6,45 +6,15 @@ import path from 'node:path';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const [command, ...args] = process.argv.slice(2);
 
-const HELP = `Indro · semantic software-development language
+const HELP = `Indro · verified capability router
 
-Language:
-  indro compile <program.indro|program.i> [compiler options]
-  indro proof-plan <proof...> --state <state.json> [--cache <cache.json>] [--graph <graph.json>]
-  indro language-test
-  indro work inspect <path>
-  indro work compare <left> <right>
-  indro work evidence <id>
-  indro app help
-  indro app fixture set <number> --json  # offline fixture
-  indro app process priority --spawn --set BelowNormal --json  # owned Windows child
-  indro capability list --json
-  indro capability find [--application APP] [--goal TEXT] [--precondition TEXT] --json
-  indro capability retain-ledger --ledger <capability-ledger.json> --json
-  indro capability retain-paint --artifact PATH --width N --height N --app-version VERSION --json
-  indro capability validate <id> --json
-  indro capability invoke <id> --value 0..1 --verify --authorize-write --json
-  indro development validate --receipt <receipt.json> --json
-  indro paint verify --file PATH --width N --height N --json
-  indro fl doctor --json
-  indro fl plugin set --channel N --param N --value 0..1 --verify --json
-  indro verify-native --root PATH --build PATH --store PATH [--declare-runtime-closure]
-  indro godot replay --scenario smoke [--capture]
-  indro ndra repo --self-test
-  indro ndra repo --workspace PATH --output PATH [--repos toolz boltons ...]
+  indro plan "<objective>" [--json]  explain the cheapest verified route
+  indro do "<objective>" [--json]    execute or safely reuse that route
+  indro compile <transcripts...> --output <skill-directory>
+  indro evidence <id>                inspect retained local evidence
 
-Execution and evidence (CommandHUD compatibility):
-  indro shell | tui | desktop
-  indro run -- <command>
-  indro run --objective "Verify the current Godot gameplay replay."
-  indro run --objective "Verify the current native test suite."
-  indro run --objective "Verify current repository state."
-  indro state --json
-  indro search <query> [scope]
-  indro history [count]
-
-Short alias: i
-Compatibility aliases: hud, commandhud`;
+Indro uses native commands first, verifies their observations, reuses only
+current evidence, and escalates when no retained capability proves the claim.`;
 
 function python(script, forwarded) {
   const candidates = process.platform === 'win32'
@@ -60,13 +30,17 @@ function python(script, forwarded) {
 
 if (command === 'help' || command === '--help' || command === '-h') {
   console.log(HELP);
+} else if ((command === 'plan' || command === 'do') && args.length >= 1) {
+  const { runRouteCli } = await import('./objective-resolution.mjs');
+  const json = args.includes('--json');
+  const objective = args.find((value) => value !== '--json');
+  process.exitCode = await runRouteCli(['--intent', objective, ...(command === 'do' ? ['--execute'] : []), ...(json ? ['--json'] : [])]);
+} else if (command === 'evidence' && args.length === 1) {
+  const { runWorkbench } = await import('./workbench.mjs');
+  process.exitCode = await runWorkbench(['evidence', args[0]]);
 } else if (command === 'compile') {
-  if (!args.length) {
-    console.error('INDRO_ERROR compile requires a .indro or .i source file.');
-    process.exitCode = 2;
-  } else {
-    process.exitCode = python(path.join(here, 'indro_lang.py'), args);
-  }
+  const { runCompileCli } = await import('./recipe-compiler.mjs');
+  process.exitCode = await runCompileCli(args);
 } else if (command === 'proof-plan') {
   process.exitCode = python(path.join(here, 'indro_proof.py'), args);
 } else if (command === 'work') {
@@ -110,6 +84,9 @@ if (command === 'help' || command === '--help' || command === '-h') {
 } else if (command === 'run' && args[0] === '--objective' && args.length === 2) {
   const { runObjectiveCli } = await import('./objective-resolution.mjs');
   process.exitCode = await runObjectiveCli(args[1]);
+} else if (command === 'route') {
+  const { runRouteCli } = await import('./objective-resolution.mjs');
+  process.exitCode = await runRouteCli(args);
 } else if (command === 'language-test') {
   process.exitCode = python(path.join(here, 'tools', 'test-all.py'), args);
 } else {
