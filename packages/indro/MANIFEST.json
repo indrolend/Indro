@@ -292,13 +292,13 @@
     },
     {
       "path": "recipe-compiler.mjs",
-      "bytes": 8195,
-      "sha256": "00245107cacd652a106febd439d17b861bf67ed31791d0bc285c1a819da35011"
+      "bytes": 8589,
+      "sha256": "f8ecbbac74af549691e765a05799005c403435cfed67cbcad4c5a7776155ad31"
     },
     {
       "path": "recipe-compiler.test.mjs",
-      "bytes": 2964,
-      "sha256": "68241f7273c192ef9639c1637dee6180ad83823357202a98533f1dd1f54d24aa"
+      "bytes": 5043,
+      "sha256": "3e841b5025cf796029d4d860cd4abd861658840ddec4ceae5c74e3ea752bd0eb"
     },
     {
       "path": "paint/adapter.mjs",
