@@ -7,14 +7,14 @@ const OMIT = /^(?:yield_time_ms|max_(?:output_)?tokens|timeout_ms|session_id|cel
 const SECRET = /(?:password|secret|authorization|cookie|api[_-]?key|access[_-]?token|bearer)/i;
 const NOISE = /^(?:wait|write_stdin|functions\.wait)$/i;
 const sha = value => createHash('sha256').update(value).digest('hex');
-const stable = value => JSON.stringify(value, Object.keys(value || {}).sort());
+const INDEX_SCHEMA = 'indro.recipe-index/v2';
 
 function clean(value, key = '') {
   if (SECRET.test(key)) return '<redacted>';
   if (typeof value === 'string') return value.replace(/\bsk-[A-Za-z0-9_-]{12,}\b/g, '<redacted>');
   if (Array.isArray(value)) return value.map(item => clean(item));
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value)
-    .filter(([name]) => !OMIT.test(name)).sort(([a], [b]) => a.localeCompare(b))
+    .filter(([name]) => !OMIT.test(name)).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
     .map(([name, item]) => [name, clean(item, name)]));
   return value;
 }
@@ -71,7 +71,7 @@ function parse(text, filename) {
   return [JSON.parse(text)];
 }
 
-function recipeKey(call) { return sha(`${call.tool}\0${stable(call.arguments)}`); }
+function recipeKey(call) { return sha(`${call.tool}\0${JSON.stringify(call.arguments)}`); }
 function leverage(recipe) {
   const native = /(?:exec_command|shell|terminal|command)/i.test(recipe.tool) ? 2 : 0;
   return recipe.successes * 3 + recipe.uses + native - recipe.failures * 4;
@@ -93,8 +93,11 @@ function skill(recipes) {
 
 export async function compileRecipes(inputs, output) {
   const directory = path.resolve(output), indexFile = path.join(directory, 'references', 'recipes.json');
-  const previous = existsSync(indexFile) ? JSON.parse(await readFile(indexFile, 'utf8')) : { schema: 'indro.recipe-index/v1', sources: {}, recipes: [] };
-  const recipes = new Map(previous.recipes.map(recipe => [recipe.id, recipe]));
+  const previous = existsSync(indexFile) ? JSON.parse(await readFile(indexFile, 'utf8')) : { schema: INDEX_SCHEMA, sources: {}, recipes: [], candidates: [] };
+  if (previous.schema !== INDEX_SCHEMA) {
+    throw new Error('Recipe index identity changed; replay the original transcripts into a new output directory.');
+  }
+  const recipes = new Map([...previous.recipes, ...previous.candidates].map(recipe => [recipe.id, recipe]));
   const sources = { ...previous.sources };
   let files = 0, calls = 0, addedSources = 0;
   for (const input of inputs) for (const filename of await filesAt(path.resolve(input))) {
@@ -113,10 +116,14 @@ export async function compileRecipes(inputs, output) {
     sources[digest] = { bytes: Buffer.byteLength(text), calls: extracted.length };
     addedSources += 1;
   }
-  const retained = [...recipes.values()].filter(recipe => recipe.uses > 1 && recipe.successes > recipe.failures)
+  const qualifies = recipe => recipe.uses > 1 && recipe.successes > recipe.failures;
+  const retained = [...recipes.values()].filter(qualifies)
     .map(recipe => ({ ...recipe, leverage: leverage(recipe) }))
     .sort((a, b) => b.leverage - a.leverage || b.uses - a.uses || a.id.localeCompare(b.id));
-  const index = { schema: 'indro.recipe-index/v1', sources, recipes: retained };
+  const candidates = [...recipes.values()].filter(recipe => !qualifies(recipe))
+    .map(({ leverage: _leverage, ...recipe }) => recipe)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const index = { schema: INDEX_SCHEMA, sources, recipes: retained, candidates };
   await mkdir(path.join(directory, 'references'), { recursive: true });
   await atomic(indexFile, JSON.stringify(index, null, 2) + '\n');
   await atomic(path.join(directory, 'references', 'tools.json'), JSON.stringify([...new Set(retained.map(row => row.tool))].sort(), null, 2) + '\n');

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -36,4 +36,45 @@ test('extracts native commands from Codex custom calls and rejects polling noise
   assert.equal(result.calls, 2);
   assert.equal(index.recipes[0].tool, 'exec_command');
   assert.equal(index.recipes[0].arguments.cmd, 'db status');
+});
+
+test('retains candidates across incremental imports with exact nested identity', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'indro-incremental-'));
+  const files = [];
+  for (const [id, target, reverse] of [
+    ['1', { tile: 'Field', settings: [1, 2] }, false],
+    ['2', { settings: [1, 2], tile: 'Field' }, true],
+    ['3', { tile: 'City', settings: [1, 2] }, false],
+    ['4', { tile: 'Field', settings: [2, 1] }, false]
+  ]) {
+    const file = path.join(root, id + '.json');
+    const params = reverse ? { target, action: 'capture' } : { action: 'capture', target };
+    await writeFile(file, JSON.stringify([
+      { type: 'function_call', name: 'fixture', call_id: id, arguments: params },
+      { type: 'function_call_output', call_id: id, output: 'PASS' }
+    ]));
+    files.push(file);
+  }
+  const incremental = path.join(root, 'incremental'), batch = path.join(root, 'batch');
+  assert.equal((await compileRecipes([files[0]], incremental)).retained, 0);
+  assert.equal((await compileRecipes([files[1]], incremental)).retained, 1);
+  assert.equal((await compileRecipes(files, incremental)).calls, 2);
+  await compileRecipes(files, batch);
+  const readIndex = async directory => JSON.parse(await readFile(path.join(directory, 'references', 'recipes.json'), 'utf8'));
+  const index = await readIndex(incremental);
+  assert.deepEqual(index, await readIndex(batch));
+  assert.equal(index.recipes.length, 1);
+  assert.equal(index.recipes[0].uses, 2);
+  assert.equal(index.candidates.length, 2);
+});
+
+test('rejects an old index without overwriting its retained evidence', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'indro-old-index-'));
+  const references = path.join(root, 'references');
+  await mkdir(references);
+  const file = path.join(references, 'recipes.json');
+  const legacy = '{"schema":"indro.recipe-index/v1","sources":{},"recipes":[]}';
+  await writeFile(file, legacy);
+  await assert.rejects(compileRecipes([], root), /replay the original transcripts/);
+  assert.equal(await readFile(file, 'utf8'), legacy);
 });
