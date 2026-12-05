@@ -4,7 +4,7 @@ import { basename, relative } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { PassThrough } from 'node:stream';
 import {
-  buildCurrentOperationContext, buildOperationContext, MAX_TERMINAL_INPUT_CHARACTERS,
+  buildOperationContext, gitSnapshot, MAX_TERMINAL_INPUT_CHARACTERS,
 } from './core.mjs';
 export { parseShellEvidenceCommand, renderShellEvidenceProjection } from './shell-builtins.mjs';
 export { shellInputIncomplete } from './execution-provider.mjs';
@@ -194,15 +194,18 @@ export function renderShellResult(project, record, suppliedContext = null) {
   if (operation?.summary?.length) lines.push(operation.summary.join(' · '));
   if (record.delta?.paths?.length) lines.push(`CHANGED ${record.delta.paths.length} · ${record.delta.paths.join(', ')}`);
   const metrics = context.metrics;
-  lines.push(`RAW ${metrics.rawBytes} B → CONTEXT ${metrics.contextBytes} B · ${metrics.reductionPercent}% shorter`);
+  const ratio = metrics.reductionPercent === null ? 'no command output'
+    : metrics.savedBytes < 0 ? `${Math.abs(metrics.reductionPercent)}% longer`
+      : metrics.savedBytes > 0 ? `${metrics.reductionPercent}% shorter` : 'same size';
+  lines.push(`RAW ${metrics.rawBytes} B → CONTEXT ${metrics.contextBytes} B · ${ratio}`);
   lines.push(`RUN ${record.id} · /copy · /raw · /undo`);
   return lines.join('\n');
 }
 
 export async function deliverShellResult(project, record, output, clipboardWriter = clipboard) {
-  const currentContext = await buildCurrentOperationContext(project, record);
+  const currentContext = buildOperationContext(project, record, { atCompletion: true });
   const context = currentContext.handoff;
-  output.write(`${renderShellResult(project, record, currentContext)}\n\nSHORTENED OUTPUT\n${context}\n`);
+  output.write(`${renderShellResult(project, record, currentContext)}\n\nCOMMAND CONTEXT\n${context}\n`);
   try {
     const delivery = clipboardWriter(context);
     output.write(`\n${successfulClipboardDelivery(delivery, `· run:${record.id}`)}\n\n`);
@@ -211,6 +214,20 @@ export async function deliverShellResult(project, record, output, clipboardWrite
     output.write(`\nNOT COPIED · ${error.message}\nUse /copy to try again.\n\n`);
     return { context, copied: false };
   }
+}
+
+const promptClock = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+});
+
+export function formatShellPrompt(project, cwd, git, previous, now = new Date()) {
+  const folder = displayCwd(project, cwd);
+  const directory = folder === '.' ? basename(project.root) : `${basename(project.root)}/${folder}`;
+  const branch = git?.branch === '(detached)' ? 'HEAD' : git?.branch;
+  const state = [git?.dirty ? '*' : '', git?.ahead > 0 ? `↑${git.ahead}` : '',
+    git?.behind > 0 ? `↓${git.behind}` : ''].filter(Boolean).join(' ');
+  const elapsed = Number.isFinite(previous?.durationMs) ? ` · ${previous.durationMs}ms` : '';
+  return `◈ ${promptClock.format(now)} ${directory}${branch ? ` ⌁ ${branch}` : ''}${state ? ` [${state}]` : ''}${elapsed}`;
 }
 
 export async function startHudShell(project, {
@@ -243,6 +260,8 @@ export async function startHudShell(project, {
 
   const session = await createShellSession(project, { shell: requestedShell });
   const interactive = Boolean(input.isTTY && output.isTTY);
+  let promptGit = interactive ? await gitSnapshot(project.root) : null;
+  let previousRun = null;
   const motion = visualMotionEnabled({ interactive, requested: visual && tui });
   const layout = createShellLayout(output, { enabled: interactive && tui });
   const filteredInput = interactive && tui ? new PassThrough() : input;
@@ -265,11 +284,15 @@ export async function startHudShell(project, {
 
   const presentBuiltin = (result) => {
     if (result.provider) layout.updateShell(result.provider.label);
-    if (result.record) show(`${renderShellResult(project, result.record)}\n\n`);
+    if (result.record) {
+      previousRun = result.record;
+      promptGit = result.record.gitAfter || promptGit;
+      show(`${renderShellResult(project, result.record)}\n\n`);
+    }
     else if (result.name === 'copy') {
       try {
         const delivery = clipboardWriter(result.clipboard);
-        show(`${successfulClipboardDelivery(delivery, result.clipboardSource)}\n\n${result.text}`);
+        show(`${successfulClipboardDelivery(delivery, result.clipboardSource)}\n\n${result.text}\n\n`);
       }
       catch (error) { show(`NOT COPIED · ${error.message}\nContext remains available with /context ${result.clipboardSource.slice(4)}.\n\n`); }
     }
@@ -278,14 +301,23 @@ export async function startHudShell(project, {
     return result;
   };
 
+  const showPrompt = () => {
+    const context = formatShellPrompt(project, session.cwd, promptGit, previousRun);
+    if (layout.active) {
+      layout.placePrompt(context);
+      terminal.setPrompt('❯ ');
+    } else {
+      terminal.setPrompt(`${context}\n❯ `);
+    }
+    terminal.prompt(true);
+  };
+
   const routeInput = createTuiInputRouter({
       layout,
       dispatch: (action) => actions.push(action),
       writeText: (text) => filteredInput.write(text),
       restoreEditor: () => {
-        layout.placePrompt();
-        terminal.setPrompt('> ');
-        terminal.prompt(true);
+        showPrompt();
       },
   });
   const inputHandler = (chunk) => {
@@ -302,11 +334,7 @@ export async function startHudShell(project, {
     while (true) {
       let command;
       try {
-        if (interactive && !layout.focusedAction) {
-          if (layout.active) layout.placePrompt();
-          terminal.setPrompt('> ');
-          terminal.prompt(true);
-        }
+        if (interactive && !layout.focusedAction) showPrompt();
         pendingLine ||= commandLines.next().then((value) => ({ kind: 'line', value }));
         const interaction = layout.active
           ? await Promise.race([pendingLine, actions.next().then((action) => ({ kind: 'action', action }))])
@@ -381,10 +409,12 @@ export async function startHudShell(project, {
       try {
         visualStatus.start(command);
         const record = await session.execute(command, { stream: false, source: 'terminal-ui' });
+        previousRun = record;
+        promptGit = record.gitAfter || promptGit;
         await visualStatus.finish(record.status);
         if (layout.active) layout.setFace(record.status);
         if (layout.active) {
-          const currentContext = await buildCurrentOperationContext(project, record);
+          const currentContext = buildOperationContext(project, record, { atCompletion: true });
           const context = currentContext.handoff;
           let copyState;
           try { copyState = successfulClipboardDelivery(clipboardWriter(context), `· run:${record.id}`); }

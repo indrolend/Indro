@@ -12,7 +12,7 @@ test('process provider translates a canonical request into existing terminal exe
   const signal = new AbortController().signal;
   const actual = await provider.execute({ input: 'git status', cwd: project.root, signal, source: 'terminal-ui', options: { stream: false } });
   assert.equal(actual, expected);
-  assert.deepEqual(call, [project, 'git status', { stream: false, shell: 'powershell', cwd: project.root, signal, origin: 'terminal-ui' }]);
+  assert.deepEqual(call, [project, 'git status', { stream: false, shell: 'powershell', selectedShell: provider.shell, cwd: project.root, signal, origin: 'terminal-ui' }]);
 });
 
 test('input completeness is provider-owned and remains shell-specific', () => {

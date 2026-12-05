@@ -5,8 +5,8 @@ import { existsSync, mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { PassThrough } from 'node:stream';
-import { createTuiInputRouter, decodeComposerText, deliverShellProjection, deliverShellResult, encodeClipboardInput, parseShellEvidenceCommand, renderShellEvidenceProjection, renderShellResult, routeTuiInput, shellInputIncomplete, startHudShell } from './shell.mjs';
-import { listRuns, resolveProject, runRepositoryCommand } from './core.mjs';
+import { createTuiInputRouter, decodeComposerText, deliverShellProjection, deliverShellResult, encodeClipboardInput, formatShellPrompt, parseShellEvidenceCommand, renderShellEvidenceProjection, renderShellResult, routeTuiInput, shellInputIncomplete, startHudShell } from './shell.mjs';
+import { localExecutionTimestamp, listRuns, resolveProject, runRepositoryCommand } from './core.mjs';
 
 async function shellProject() {
   const root = mkdtempSync(join(tmpdir(), 'commandhud-shell-project-'));
@@ -277,7 +277,7 @@ test('terminal shell displays and copies the same shortened command context', as
   const result = await deliverShellResult(project, record, { write: (value) => { displayed += value; } }, (value) => { copied = value; });
   assert.equal(result.copied, true);
   assert.equal(copied, result.context);
-  assert.match(displayed, /SHORTENED OUTPUT\nREPO commandhud-shell-project-/);
+  assert.match(displayed, /COMMAND CONTEXT\nREPO commandhud-shell-project-/);
   assert.match(displayed, /EVIDENCE UNKNOWN/);
   assert.match(displayed, /COMMAND echo OK/);
   assert.match(displayed, /COPIED · run:20260825010101-copy/);
@@ -295,7 +295,7 @@ test('clipboard failure is visible without discarding shortened output', async (
   let displayed = '';
   const result = await deliverShellResult(project, record, { write: (value) => { displayed += value; } }, () => { throw new Error('clipboard unavailable'); });
   assert.equal(result.copied, false);
-  assert.match(displayed, /SHORTENED OUTPUT/);
+  assert.match(displayed, /COMMAND CONTEXT/);
   assert.match(displayed, /NOT COPIED · clipboard unavailable/);
 });
 
@@ -413,4 +413,20 @@ test('non-TUI readline output remains unchanged', async () => {
 
   readlineOutput.write('\x1b[0J');
   assert.deepEqual(writes, ['\x1b[0J']);
+});
+
+test('prompt describes an observed branch and duration without querying Git', () => {
+  const root = resolve('repo');
+  const prompt = formatShellPrompt({ root }, join(root, 'desktop'), {
+    branch: '(detached)', dirty: true, ahead: 2, behind: 1,
+  }, { durationMs: 490 }, new Date('2026-12-04T14:41:08Z'));
+  assert.match(prompt, /^◈ .* repo\/desktop ⌁ HEAD \[\* ↑2 ↓1\] · 490ms$/);
+});
+
+test('execution time renders an explicit offset and keeps the retained instant', () => {
+  const startedAt = '2026-12-04T14:41:08.000Z';
+  const timestamp = localExecutionTimestamp(startedAt);
+  assert.match(timestamp, /[+-]\d{2}:\d{2}$/);
+  assert.equal(Date.parse(timestamp), Date.parse(startedAt));
+  assert.equal(localExecutionTimestamp(null), 'unknown');
 });

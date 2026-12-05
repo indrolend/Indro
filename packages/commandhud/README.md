@@ -108,6 +108,12 @@ On Windows, `hud service <name>` performs a validated read-only service probe an
 
 ## Terminal-only HUD
 
+The prompt shows local time, the current repository path, the last observed Git branch and status, and the previous command duration. The shell retains the working directory and uses the provider selected at startup. Commands still launch child processes, so PowerShell variables and functions are scoped to a command.
+
+Automatic receipts show the recorded execution start with its local UTC offset. AT_COMPLETION refers to the repository fingerprint captured when the run finished. Historical /copy and /context check current currency separately. Small output is included directly and may expand once provenance is added. Large terminal output keeps a bounded head and tail. Use /find or /raw for the omitted part.
+
+On Windows, run node packages/commandhud/bench-terminal.mjs packages/commandhud <game-root> <game-build> 8 from Indro to compare warmed PowerShell, fresh PowerShell, the recorded shell session, receipt delivery, and historical retrieval. Set HUD_BENCH_CLIPBOARD=1 only when the benchmark should use the actual system clipboard. The game build needs MenuNavigationTest. The benchmark uses a temporary evidence store and excludes physical terminal rendering from its delivery timer.
+
 Run `hud shell` for a persistent terminal interface over the same immutable evidence and reduction system as the desktop command bar. Paste ordinary commands directly; CommandHUD executes them in the selected shell, displays the shortened result, and automatically copies that identical ChatGPT-ready context to the clipboard while retaining complete stdout and stderr.
 
 On Windows, `CommandHUD-TUI.cmd` provides the fixed terminal UI and `CommandHUD-Desktop.cmd` provides the Repository Map desktop client. `CommandHUD.cmd` forwards the complete CLI and therefore behaves like the installed `commandhud` compatibility alias, including context output when no command is supplied. The historical spaced filename `CommandHUD Shell.cmd` remains a compatibility alias for `CommandHUD.cmd shell` and forwards all arguments. Quote that legacy path in PowerShell. Desktop `.lnk` files are intentionally machine-specific; point one at an explicit repository-owned launcher in each clone.

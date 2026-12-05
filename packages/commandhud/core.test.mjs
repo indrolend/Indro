@@ -1688,7 +1688,8 @@ test('terminal context export is truthful, bounded, and benchmarked against raw 
   assert.match(context.handoff, /EVIDENCE CURRENT/);
   assert.match(context.handoff, /OPERATION TERMINAL-COMMAND/);
   assert.match(context.handoff, new RegExp(`COMMAND ${command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
-  assert.match(context.handoff, /STDOUT_EXCERPT \(tail, bounded\)/);
+  assert.match(context.handoff, /STDOUT_EXCERPT \(head and tail, bounded\)/);
+  assert.match(context.handoff, /output omitted/);
   assert.match(context.handoff, /line 120/);
   assert.doesNotMatch(context.handoff, /line 1 x/);
   assert.match(context.handoff, /STDERR_EXCERPT\nTERMINAL_ERROR_EVIDENCE/);

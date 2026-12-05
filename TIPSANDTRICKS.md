@@ -707,7 +707,7 @@ The sequences below consolidate observed user sessions, retained INDRO source co
 4. Use /copy for the current compact projection, /context for context, /cwd to inspect working directory, /shell to inspect/select shell, and /exit to leave. Use /undo only after reviewing its preview; undo is evidence-backed and preview-first.
 5. Prefer bounded /head, /tail, /find, /around, and /diff over copying the full raw transcript. Request /raw only when the complete stream is genuinely needed.
 6. Use hud proof <repository-command> or /proof <repository-command> to look up a retained successful proof against current repository bytes. Proof lookup does not execute the command and does not itself authorize skipping work.
-7. Use Copy handoff / hud packet --copy when moving the result into a normal chat-to-terminal loop. The bounded handoff contains repository/branch/cwd, explicit shell, exact command, truthful status/exit code, changed paths, bounded output tails, and the immutable raw-run reference.
+7. Use Copy handoff / hud packet --copy when moving the result into a normal chat-to-terminal loop. The bounded handoff contains repository/branch/cwd, explicit shell, exact command, truthful status/exit code, changed paths, bounded output, and the immutable raw-run reference. Terminal receipts report execution time with an offset and show both ends of long output. AutoCopy describes the repository at completion. Historical context verifies current currency.
 
 **Important:** the ordinary shell is the simplest default. Use the TUI only when its fixed layout/focus controls materially help. The standalone browser renderer is a secondary client and cannot claim repository state without its live local runtime.
 

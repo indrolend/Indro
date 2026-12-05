@@ -1453,13 +1453,13 @@ function interruptedJournalProblem(project, runDirectory, id, value) {
   return null;
 }
 
-function readEvidenceTail(path, limitBytes = 1024 * 1024) {
+function readEvidenceTail(path, limitBytes = 1024 * 1024, fromStart = false) {
   if (!existsSync(path)) return { text: '', bytes: 0, truncated: false };
   const bytes = statSync(path).size;
   const length = Math.min(bytes, limitBytes);
   const buffer = Buffer.alloc(length);
   const descriptor = openSync(path, 'r');
-  try { readSync(descriptor, buffer, 0, length, bytes - length); }
+  try { readSync(descriptor, buffer, 0, length, fromStart ? 0 : bytes - length); }
   finally { closeSync(descriptor); }
   return { text: buffer.toString('utf8'), bytes, truncated: bytes > length };
 }
@@ -1794,15 +1794,15 @@ export function repositoryDirectory(root, requested) {
 }
 
 export async function runTerminalCommand(project, command, {
-  shell = process.platform === 'win32' ? 'powershell' : 'bash', cwd = project.root,
+  shell = process.platform === 'win32' ? 'powershell' : 'bash', selectedShell = null, cwd = project.root,
   stream = false, signal = null, onStart = null, onOutput = null, origin = 'core-api',
 } = {}) {
   const text = String(command || '');
   if (!text.trim()) throw new Error('Terminal command must not be empty.');
   if (text.length > MAX_TERMINAL_INPUT_CHARACTERS) throw new Error('Terminal command exceeds 1 MiB.');
   const selectedCwd = repositoryDirectory(project.root, cwd);
-  const available = await discoverShells(project.root);
-  const selected = available.find((entry) => entry.id === shell);
+  const selected = selectedShell?.id === shell ? selectedShell
+    : (await discoverShells(project.root)).find((entry) => entry.id === shell);
   if (!selected) throw new Error(`Unsupported terminal shell: ${shell}`);
   if (!selected.available) throw new Error(`Terminal shell is unavailable: ${shell}`);
   const temporary = mkdtempSync(join(tmpdir(), 'commandhud-terminal-'));
@@ -2640,11 +2640,33 @@ function compactContextEvidenceFile(path, options = {}) {
   return { ...compact, omitted: compact.omitted || evidence.truncated };
 }
 
+function terminalExcerpt(path) {
+  if (!path) return { text: '', omitted: false };
+  const sample = readEvidenceTail(path, 64 * 1024);
+  const tail = compactContextEvidence(sample.text, { maxLines: 24, maxChars: 4400 });
+  if (!sample.truncated && !tail.omitted) return tail;
+  const leading = sample.truncated
+    ? normalizeTerminalText(readEvidenceTail(path, 1200, true).text).trim()
+    : normalizeTerminalText(sample.text).trim();
+  const headLimit = sample.truncated ? 1200 : Math.min(1200, leading.length - tail.text.length);
+  const head = leading.slice(0, headLimit).trimEnd().split('\n').slice(0, 8).join('\n');
+  return { text: `${head}\n[… output omitted · /raw for complete evidence …]\n${tail.text}`, omitted: true };
+}
 function evidenceSize(path) {
   try { return path && existsSync(path) ? statSync(path).size : 0; } catch { return 0; }
 }
 
-export function buildOperationContext(project, record, { currentCurrency = null } = {}) {
+export function localExecutionTimestamp(value) {
+  const date = new Date(value || NaN);
+  if (!Number.isFinite(date.getTime())) return 'unknown';
+  const pad = (number) => String(number).padStart(2, '0');
+  const offset = -date.getTimezoneOffset();
+  const hours = Math.floor(Math.abs(offset) / 60);
+  const minutes = Math.abs(offset) % 60;
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}${offset < 0 ? '-' : '+'}${pad(hours)}:${pad(minutes)}`;
+}
+
+export function buildOperationContext(project, record, { currentCurrency = null, atCompletion = false } = {}) {
   if (!record?.operation) throw new Error('The last run has no structured operation to hand off.');
   const operation = record.operation;
   const operationCwd = operation.cwdAfter || operation.cwdBefore || record.cwd || project.root;
@@ -2653,6 +2675,7 @@ export function buildOperationContext(project, record, { currentCurrency = null 
     `REPO ${basename(project.root)}`,
     `BRANCH ${record.gitAfter?.branch || record.branch}`,
     `CWD ${operation.scope || (!cwdInside || cwdInside.startsWith('..') ? '.' : cwdInside)}`,
+    `TIME ${localExecutionTimestamp(record.startedAt)}`,
   ];
   lines.push(`ORIGIN ${record.provenance?.origin || 'legacy-unknown'}`);
   if (currentCurrency) {
@@ -2663,6 +2686,7 @@ export function buildOperationContext(project, record, { currentCurrency = null 
       lines.push(`CURRENT_HEAD ${currentCurrency.head}`);
     }
   }
+  if (!currentCurrency && atCompletion) lines.push(record.currencyAfter?.worktreeFingerprint ? 'EVIDENCE AT_COMPLETION' : 'EVIDENCE UNKNOWN');
   lines.push('', `OPERATION ${operation.type.toUpperCase()}`);
   if (operation.type === 'search') {
     lines.push(`QUERY ${operation.query}`);
@@ -2717,13 +2741,12 @@ export function buildOperationContext(project, record, { currentCurrency = null 
     lines.push(operation.status === 'interrupted'
       ? `RESULT INTERRUPTED completion-not-observed duration=${operation.durationMs}ms`
       : `RESULT ${operation.status.toUpperCase()} exit=${operation.exitCode} duration=${operation.durationMs}ms`);
-    if (operation.status !== 'interrupted' && operation.summary?.length) lines.push(`SUMMARY ${operation.summary.join('; ')}`);
     if (operation.cwdPersistence === 'outside-repository') lines.push('CWD_RESULT NOT_ADOPTED outside-repository');
     if (record.delta?.paths?.length) lines.push('', 'CHANGED_FILES', ...record.delta.paths);
-    const stdout = compactContextEvidenceFile(record.stdoutPath, { maxLines: operation.summary?.length ? 12 : 40, maxChars: 6000 });
-    const stderr = compactContextEvidenceFile(record.stderrPath);
-    if (stdout.text) lines.push('', `STDOUT_EXCERPT${stdout.omitted ? ' (tail, bounded)' : ''}`, stdout.text);
-    if (stderr.text) lines.push('', `STDERR_EXCERPT${stderr.omitted ? ' (tail, bounded)' : ''}`, stderr.text);
+    const stdout = terminalExcerpt(record.stdoutPath);
+    const stderr = terminalExcerpt(record.stderrPath);
+    if (stdout.text) lines.push('', `STDOUT_EXCERPT${stdout.omitted ? ' (head and tail, bounded)' : ''}`, stdout.text);
+    if (stderr.text) lines.push('', `STDERR_EXCERPT${stderr.omitted ? ' (head and tail, bounded)' : ''}`, stderr.text);
   } else if (operation.type === 'undo') {
     lines.push(`TARGET run:${operation.targetRunId}`);
     lines.push(`COMMAND ${operation.command}`);
@@ -2777,8 +2800,8 @@ export function buildOperationContext(project, record, { currentCurrency = null 
     handoff,
     metrics: {
       rawBytes, contextBytes,
-      savedBytes: Math.max(0, rawBytes - contextBytes),
-      reductionPercent: rawBytes > 0 ? Math.max(0, Math.round((1 - contextBytes / rawBytes) * 1000) / 10) : 0,
+      savedBytes: rawBytes - contextBytes,
+      reductionPercent: rawBytes > 0 ? Math.round((1 - contextBytes / rawBytes) * 1000) / 10 : null,
     },
   };
 }
@@ -2926,8 +2949,8 @@ export function buildWorkflowPacket(value) {
   return lines.join('\n');
 }
 
-export async function currentState(project, { cwd = process.cwd() } = {}) {
-  const [git, repository] = await Promise.all([gitSnapshot(project.root), repositoryTree(project.root)]);
+export async function currentState(project, { cwd = process.cwd(), compact = false } = {}) {
+  const [git, repository] = await Promise.all([gitSnapshot(project.root), compact ? null : repositoryTree(project.root)]);
   const runs = listRuns(project, 100);
   const last = runs[0] || null;
   const workflowRun = runs.find((run) => run.workflow?.id) || null;
@@ -2944,7 +2967,7 @@ export async function currentState(project, { cwd = process.cwd() } = {}) {
     cwd: { absolute: absoluteCwd, display: relativeCwd || '.' },
     git,
     repository,
-    commands: discoverCommands(project.root),
+    commands: compact ? null : discoverCommands(project.root),
     workflow: workflow ? {
       id: workflow.id,
       name: workflow.name,

@@ -52,7 +52,7 @@ export class ProcessExecutionProvider {
 
   execute(request) {
     return this.executeTerminal(this.project, request.input, {
-      ...request.options, shell: this.id, cwd: request.cwd, signal: request.signal, origin: request.source,
+      ...request.options, shell: this.id, selectedShell: this.shell, cwd: request.cwd, signal: request.signal, origin: request.source,
     });
   }
 

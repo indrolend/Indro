@@ -69,7 +69,7 @@ function stylePanel(text) {
     .replace(/^(PASS.*)$/gm, '\x1b[1;32m$1\x1b[0m')
     .replace(/^(FAIL.*|ERROR.*)$/gm, '\x1b[1;31m$1\x1b[0m')
     .replace(/^(BLOCKED.*|TIMEOUT.*|INTERRUPTED.*|CANCELLED.*)$/gm, '\x1b[1;33m$1\x1b[0m')
-    .replace(/^(COMPACT EVIDENCE|SHORTENED OUTPUT|CHANGED FILES|STDOUT_EXCERPT|STDERR_EXCERPT)$/gm, '\x1b[1;36m$1\x1b[0m')
+    .replace(/^(COMPACT EVIDENCE|COMMAND CONTEXT|SHORTENED OUTPUT|CHANGED FILES|STDOUT_EXCERPT|STDERR_EXCERPT)$/gm, '\x1b[1;36m$1\x1b[0m')
     .replace(/^(DETAILS HIDDEN.*|RAW \d+ B.*|RUN \S+.*)$/gm, '\x1b[2m$1\x1b[0m');
 }
 
@@ -85,6 +85,7 @@ export function fitPanelLines(text, width, height) {
 export function createShellLayout(output, { enabled = true } = {}) {
   let active = false;
   let face = '(._.)';
+  let promptContext = '';
   let lastPanel = '';
   let disclosure = null;
   let detailsExpanded = false;
@@ -155,8 +156,11 @@ export function createShellLayout(output, { enabled = true } = {}) {
     paintOutput(lastPanel);
   }
 
-  function placePrompt() {
+  function placePrompt(context = promptContext) {
     if (!active) return;
+    promptContext = context;
+    const { columns } = terminalSize(output);
+    writeAt(1, clipAnsi(promptContext, columns), true);
     writeAt(4, '', false);
   }
 
