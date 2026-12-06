@@ -12,6 +12,20 @@ INDRO currently demonstrates two bounded instances: Godot replay evidence and
 native CMake/CTest verification. This document defines the proposed general
 problem and the experiments required before claiming a new contribution.
 
+## Discovery transfer
+
+A separate hypothesis asks whether earlier verified experience can reduce the
+cost of establishing unfamiliar knowledge. Retained experience may be a concrete
+executable probe or a rule that constructs new probes from current observations.
+Evaluate both against local learning and a fixed diagnostic policy on identical
+held-out tasks. Freeze the training artifact first and keep the behavioral oracle
+independent of all selection policies. Include a case where a retained probe stops
+distinguishing behavior and report genuine historical cases separately from
+controlled faults. Charge acquisition, failed probes, retrieval, fallback,
+verification, and maintenance. A smaller modeled comparison cost establishes
+savings only for that comparison model. End-to-end discovery savings need a
+measurement that includes producing the observations.
+
 ## Problem model
 
 Let:

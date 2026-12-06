@@ -37,3 +37,5 @@ Consult `TIPSANDTRICKS.md` before broad reconnaissance or new tooling; it contai
 ## Current scope
 
 Maintain one Indro language authority, one generic CommandHUD execution/evidence authority, and thin project integrations. DATA is an integration fixture whose game code, scripts, adapters, and build policy remain DATA-owned. New frontends must consume the existing runtime state and immutable evidence rather than create parallel execution or history models.
+
+[Claim-Directed Amortized Verification](docs/CLAIM-DIRECTED-AMORTIZED-VERIFICATION.md) defines the research hypotheses and what evidence can support them. The executable checker for each experiment owns its behavioral verdict.

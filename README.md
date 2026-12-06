@@ -2,7 +2,9 @@
 
 An evidence-native, semantically compressed programming language for human-directed and agent-assisted software development.
 
-Indro compiles typed development intent into deterministic, effect-checked plans. Its integrated CommandHUD runtime runs real commands inside verified Git repositories, preserves complete evidence, and produces compact context for humans and language models. Git, the filesystem, the selected shell, and repository-owned scripts remain authoritative.
+Indro compiles typed development intent into deterministic, effect-checked plans. Its integrated CommandHUD runtime runs real commands inside verified Git repositories, retains execution evidence, and produces compact context for humans and language models. Git, the filesystem, the selected shell, and repository-owned scripts remain authoritative.
+
+The research program asks two questions. Can applicable evidence make the next verification cheaper? Can a verified procedure learned on one task make discovery on a new task cheaper? The second question requires held-out tasks and an independent oracle. The [research specification](docs/CLAIM-DIRECTED-AMORTIZED-VERIFICATION.md) defines the costs, baselines, and evidence required for both claims.
 
 ## The language
 
@@ -22,11 +24,13 @@ $target:path
 ```
 
 ```powershell
-indro compile packages/indro/examples/repair.i --set target=src/audio.cpp --allow-effect write
-indro proof-plan verified --state packages/indro/examples/proof-state.json
+python packages/indro/indro_lang.py packages/indro/examples/repair.indro --set target=src/audio.cpp --allow-effect write
+node packages/indro/cli.mjs proof-plan verified --state packages/indro/examples/proof-state.json
 ```
 
 Indro provides typed parameters, intent declarations, nested semantic words, parallel and recovery plans, assertions, evidence events, deterministic compact IR, static effect inference, two-layer authority checks, and content-addressed proof planning. Consequential actions cannot be hidden inside abstractions.
+
+`indro compile <transcripts...> --output <skill-directory>` is the transcript recipe compiler. See the [language specification](packages/indro/SPEC.md) for the source formats and effect model.
 
 ## Current authority
 
@@ -44,6 +48,7 @@ Earlier Windows Forms, DataFactory/VS Code, and portable distribution prototypes
 ## Requirements
 
 - Node.js 20 or newer
+- Python 3 for language compilation, proof planning, and language self-tests
 - Git
 - at least one supported shell
 - optional: `rg` for repository Search
