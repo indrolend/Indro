@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indro / Field</title>
+<link rel="stylesheet" href="/field.css">
+<script type="module" src="/field.mjs"></script>
+</head>
+<body>
+<main>
+  <header><div class="brand"><i></i> INDRO<span> / </span>FIELD</div><div id="source"><b></b><span>Ambient</span></div></header>
+  <canvas id="field" aria-label="Three-dimensional mathematical particle field"></canvas>
+  <section class="caption"><p>COMPUTATIONAL VISUALIZER</p><h1>Field<span>.</span></h1><p id="activity" role="status">Ambient orbit</p></section>
+  <footer>
+    <nav aria-label="Formation"><button data-shape="0">Sphere</button><button data-shape="1">Torus</button><button data-shape="2">Attractor</button><button data-shape="auto" aria-pressed="true">Auto</button></nav>
+    <div class="settings"><button id="eco" aria-pressed="false">Eco</button><button id="pause" aria-pressed="false">Pause</button><button id="record">Record</button></div>
+  </footer>
+</main>
+</body>
+</html>

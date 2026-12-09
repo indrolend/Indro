@@ -104,6 +104,36 @@ indro search currentState tools
 
 `indro` is canonical and `i` is its short form. `hud` and `commandhud` remain compatibility aliases for the integrated execution/evidence subsystem.
 
+## Experimental visualizer
+
+From the Indro checkout, run `node experiments/visualizer/server.mjs` and open
+`http://127.0.0.1:8787/`. Auto cycles the Fibonacci sphere, torus, and Lorenz
+attractor. Eco caps the motion at 20 FPS and the canvas at 650 × 380. Regular
+mode caps at 30 FPS and 1,050 × 660. Hidden tabs suspend the draw loop. Record
+captures the live field to a local video file and adds work only while recording.
+
+Use the opt-in wrapper to send real Indro activity to the viewer:
+
+```powershell
+node experiments/visualizer/live.mjs -- proof-plan verified --state packages/indro/examples/proof-state.json
+```
+
+The wrapper forwards the command and exit status. The local viewer receives
+only compile, execute, complete, or failure signals. Commands and results stay
+in the terminal. The same command runs when the viewer is unavailable.
+
+The renderer keeps one static WebGL point buffer and one animation clock.
+Spring-damped formation weights move each persistent point between three
+mathematical positions. Perspective, orbital rotation, delayed points, and
+soft additive sprites supply depth and trails in one draw without a bloom pass.
+Add `?measure=1` to enable frame and GPU-timer sampling when supported.
+
+For a terminal bitmap, split a Windows Terminal pane beside Indro or Codex CLI
+and run `node experiments/visualizer/terminal.mjs`. It paints two color pixels
+per character cell at up to 15 FPS. The field runs on its own and uses the same
+local event server and opt-in wrapper for Indro activity. Press 1–3 for a
+formation, A for Auto, Space to pause, or Q to close the pane's visualizer.
+
 ## Project identity
 
 A Git root is the minimum verified boundary. CommandHUD derives identity from, in order:
