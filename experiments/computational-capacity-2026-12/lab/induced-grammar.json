@@ -1,0 +1,86 @@
+{
+  "rules": [
+    [
+      "reachable",
+      "Find\\ nodes\\ reachable\\ from\\ (\\w+),\\ including\\ itself\\.\\ Directed\\ edges:\\ (\\[.*\\])\\.",
+      [
+        "str",
+        "json"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      "swap",
+      "Swap\\ the\\ values\\ (-?\\d+)\\ and\\ (-?\\d+)\\.",
+      [
+        "int",
+        "int"
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      "gram",
+      "Multiply\\ (\\[.*\\])\\ by\\ its\\ transpose\\.",
+      [
+        "whole"
+      ],
+      [
+        0
+      ]
+    ],
+    [
+      "encode",
+      "Minimize\\ tokens\\ encoding\\ (\\w+)\\ with\\ dictionary\\ (\\[.*\\])\\ and\\ literal\\ characters\\.",
+      [
+        "str",
+        "json"
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      "linear",
+      "Starting\\ at\\ zero,\\ add\\ (-?\\d+)\\ to\\ x\\ and\\ (-?\\d+)\\ to\\ y\\ (-?\\d+)\\ times\\.\\ Return\\ x,y,3\\*x\\-2\\*y\\.",
+      [
+        "int",
+        "int",
+        "int"
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      "arithmetic",
+      "Compute\\ \\((-?\\d+)\\*(-?\\d+)\\-(-?\\d+)\\)/(-?\\d+)\\.",
+      [
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  ],
+  "training_examples": 60,
+  "discovery_ms": 3.2090829918161035,
+  "held_out": {
+    "correct": 60
+  },
+  "evaluation_ms": 0.26887498097494245
+}

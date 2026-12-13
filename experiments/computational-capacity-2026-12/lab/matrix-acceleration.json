@@ -1,0 +1,7 @@
+{
+  "dimension": 64,
+  "field": "GF(2)",
+  "verified_iterations": 50000000,
+  "seconds": 0.006247499986784533,
+  "speedup": 15.796425322890054
+}

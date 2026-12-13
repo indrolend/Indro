@@ -1,0 +1,157 @@
+=== LOADED RESOURCES ===
+/
+/examples/indrolend/assets/icons/Applemusiclogospin.gif
+/examples/indrolend/assets/icons/Githublogospin.gif
+/examples/indrolend/assets/icons/Instagramlogospin.gif
+/examples/indrolend/assets/icons/Spotifylogospin.gif
+/examples/indrolend/assets/icons/Tiktoklogospin.gif
+/examples/indrolend/assets/icons/Youtubelogospin.gif
+/examples/indrolend/assets/icons/bandcamplogospin.gif
+/examples/indrolend/assets/icons/soundcloudlogospin.gif
+/examples/indrolend/asymptote/asymptoteApp.js
+/examples/indrolend/asymptote/gamesView.js
+/examples/indrolend/content.js
+/favicon.ico
+/js/spa/adapterLoader.js
+/js/spa/contentModel.js
+/js/spa/overlayManager.js
+/js/spa/particleTransitionEngine.js
+/js/spa/rasterizeHero.js
+/js/spa/sharedEconomy.js
+/js/spa/slingshotGesture.js
+/js/vendor/gifler.min.js
+/main.js
+/style.css
+
+=== UNLOADED SOURCE FILES ===
+data/index.html
+data/play/assets/embedded-assets.js
+data/play/index.html
+data/play/index_module.mjs
+data/store.css
+data/store.js
+drift/assets/index-CjELVRgX.css
+drift/assets/index-D2HR7Xip.js
+drift/index.html
+drift/service-worker.js
+examples/indrolend/index.html
+js/content.js
+js/spa.html
+js/spa/engines/particle-clusters.js
+js/spa/gestures.js
+js/spa/router.js
+js/spa/routes.js
+js/spa/transitionEngine.js
+js/spa/typography/importantWords.js
+js/spa/views/aboutView.js
+js/spa/views/homeView.js
+js/spa/views/musicView.js
+js/spa/views/socialView.js
+
+=== UNEXECUTED FUNCTIONS ===
+/js/spa/overlayManager.js: 11/15 unexecuted
+  escapeHtml @1019
+  normalizeExternalUrl @1251
+  soundcloudArchiveMenu @1564
+  getRoot @2639
+  createOverlayElement @3133
+  bindOverlayControls @3607
+  buildProbe @5040
+  open @5622
+  openInline @6221
+  onBackdropClick @6740
+  close @7026
+/main.js: 28/111 unexecuted
+  closeOverlayWithTransition @4564
+  window.__SPA_GoHome @7580
+  window.__SPA_RestoreCurrentItemHero @8033
+  window.__SPA_CloseCurrentOverlayWithTransition @8293
+  window.__SPA_CancelSlingshot @8514
+  (anonymous) @9058
+  openOverlayWithTransition @11992
+  script.onerror @19598
+  (anonymous) @20456
+  (anonymous) @21181
+  stop @22140
+  trackFrame @25113
+  (anonymous) @25885
+  (anonymous) @30247
+  (anonymous) @33013
+  (anonymous) @33467
+  (anonymous) @41419
+  getDesktopNavOptions @47492
+  prevItem @47876
+  gameNavigateWithTransition @48593
+  (anonymous) @50734
+  runWeakPullTapFallbackIfNeeded @51488
+  (anonymous) @58035
+  (anonymous) @58287
+  (anonymous) @60370
+  (anonymous) @60885
+  onSlingshotCancel @68945
+  cancelSlingshot @69170
+/js/spa/adapterLoader.js: 0/5 unexecuted
+/js/spa/rasterizeHero.js: 8/25 unexecuted
+  getFallbackTextCanvas @1013
+  parsePixelValue @1483
+  drawTextWithLetterSpacing @1637
+  wrapTextLines @2102
+  img.onerror @6366
+  drawTextElement @6514
+  img.onerror @12197
+  (anonymous) @14593
+/js/spa/sharedEconomy.js: 7/17 unexecuted
+  emptyLedger @122
+  commit @618
+  getSnapshot @1411
+  spend @1563
+  handler @1725
+  (anonymous) @1847
+  IndrolendEconomy.subscribe.balance.balance @2213
+/js/spa/particleTransitionEngine.js: 0/13 unexecuted
+/js/spa/slingshotGesture.js: 2/12 unexecuted
+  handlePointerCancel @5857
+  destroy @6137
+/examples/indrolend/content.js: 0/1 unexecuted
+/js/spa/contentModel.js: 0/5 unexecuted
+/js/vendor/gifler.min.js: 8/45 unexecuted
+  n @532
+  i @2662
+  decodeAndBlitFrameBGRA @4747
+  get @6674
+  frames @6837
+  e.stop @8371
+  e.reset @8430
+  t.disposeFrame @9874
+/examples/indrolend/asymptote/asymptoteApp.js: 30/77 unexecuted
+  apply @2381
+  apply @2624
+  apply @2898
+  apply @3164
+  canDo @3406
+  execute @3471
+  canDo @3728
+  execute @3800
+  canDo @4093
+  execute @4208
+  getGeneratorCost @6032
+  getNextGameTarget @8351
+  getPrevGameTarget @8721
+  navigateTo @9166
+  onVisibilityChange @10394
+  getItemHeroText @13177
+  (anonymous) @13964
+  (anonymous) @17785
+  (anonymous) @19500
+  (anonymous) @21460
+  cleanup @24943
+  navigateInDir @25133
+  drawItemMotifCanvas @32230
+  (anonymous) @42156
+  getFromTarget @43974
+  getToTarget @44202
+  buildHeroProbe @44421
+  commitTo @44593
+  navigateNext @44763
+  navigatePrev @44823
+/examples/indrolend/asymptote/gamesView.js: 0/7 unexecuted

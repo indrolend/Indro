@@ -1,0 +1,79 @@
+[
+  {
+    "producer": "20261209062822-f41a",
+    "consumer": "20261209062823-8fda",
+    "artifact": "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.TphDFl8LhI/brace",
+    "producerArgv": [
+      "clang++",
+      "-std=c++17",
+      "-O3",
+      "-Igame",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.TphDFl8LhI/brace.cpp",
+      "-o",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.TphDFl8LhI/brace"
+    ],
+    "consumerArgv": [
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.TphDFl8LhI/brace"
+    ],
+    "durationMs": 520,
+    "status": "pass"
+  },
+  {
+    "producer": "20261209062845-33ca",
+    "consumer": "20261209062845-e6c6",
+    "artifact": "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.aHEGsw4lR9/probe",
+    "producerArgv": [
+      "clang++",
+      "-std=c++17",
+      "-O3",
+      "-Igame",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.aHEGsw4lR9/probe.cpp",
+      "-o",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.aHEGsw4lR9/probe"
+    ],
+    "consumerArgv": [
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.aHEGsw4lR9/probe"
+    ],
+    "durationMs": 459,
+    "status": "pass"
+  },
+  {
+    "producer": "20261209062906-8475",
+    "consumer": "20261209062907-ece5",
+    "artifact": "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.deCf6dW7Ou/support",
+    "producerArgv": [
+      "clang++",
+      "-std=c++17",
+      "-O3",
+      "-Igame",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.deCf6dW7Ou/support.cpp",
+      "-o",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.deCf6dW7Ou/support"
+    ],
+    "consumerArgv": [
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.deCf6dW7Ou/support"
+    ],
+    "durationMs": 459,
+    "status": "pass"
+  },
+  {
+    "producer": "20261209063122-c9dd",
+    "consumer": "20261209063126-88b8",
+    "artifact": "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.MfWc541W9M/miss",
+    "producerArgv": [
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "-I/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.MfWc541W9M/game",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.MfWc541W9M/miss.cpp",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.MfWc541W9M/game/Game.cpp",
+      "-o",
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.MfWc541W9M/miss"
+    ],
+    "consumerArgv": [
+      "/var/folders/qk/69zh9blj0rl24gfg887cqjs80000gn/T/tmp.MfWc541W9M/miss"
+    ],
+    "durationMs": 3578,
+    "status": "pass"
+  }
+]

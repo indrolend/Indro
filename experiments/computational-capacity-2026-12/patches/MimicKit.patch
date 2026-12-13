@@ -1,0 +1,18 @@
+diff --git a/mimickit/engines/newton_recorder.py b/mimickit/engines/newton_recorder.py
+index 40b9858..9f14707 100644
+--- a/mimickit/engines/newton_recorder.py
++++ b/mimickit/engines/newton_recorder.py
+@@ -78,4 +78,12 @@ class NewtonVideoRecorder(video_recorder.VideoRecorder):
+             frame = self._viewer.get_frame(render_ui=False).numpy()
+         except Exception as e:
+             frame = np.zeros((self._resolution[1], self._resolution[0], 3), dtype=np.uint8)
++        expected = (self._resolution[1], self._resolution[0])
++        if frame.shape[:2] != expected:
++            from PIL import Image
++            if not getattr(self, "_resize_reported", False):
++                print("FRAME_RESIZE:", frame.shape, "->", expected)
++                self._resize_reported = True
++            frame = np.array(Image.fromarray(frame).resize(
++                self._resolution, Image.Resampling.LANCZOS))
+         return frame
+\ No newline at end of file

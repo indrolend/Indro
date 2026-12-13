@@ -1,0 +1,93 @@
+[
+  {
+    "flags": [],
+    "contracts": {
+      "basic": true,
+      "cpp17": false,
+      "include": false
+    },
+    "seconds": 1.2114340840198565
+  },
+  {
+    "flags": [
+      "-Igame"
+    ],
+    "contracts": {
+      "basic": true,
+      "cpp17": false,
+      "include": true
+    },
+    "seconds": 1.4970902500208467
+  },
+  {
+    "flags": [
+      "-O3"
+    ],
+    "contracts": {
+      "basic": true,
+      "cpp17": false,
+      "include": false
+    },
+    "seconds": 1.0630738330073655
+  },
+  {
+    "flags": [
+      "-Igame",
+      "-O3"
+    ],
+    "contracts": {
+      "basic": true,
+      "cpp17": false,
+      "include": true
+    },
+    "seconds": 1.2998901670216583
+  },
+  {
+    "flags": [
+      "-std=c++17"
+    ],
+    "contracts": {
+      "basic": true,
+      "cpp17": true,
+      "include": false
+    },
+    "seconds": 1.3810667090292554
+  },
+  {
+    "flags": [
+      "-Igame",
+      "-std=c++17"
+    ],
+    "contracts": {
+      "basic": true,
+      "cpp17": true,
+      "include": true
+    },
+    "seconds": 1.5895404590119142
+  },
+  {
+    "flags": [
+      "-O3",
+      "-std=c++17"
+    ],
+    "contracts": {
+      "basic": true,
+      "cpp17": true,
+      "include": false
+    },
+    "seconds": 1.3869546669593547
+  },
+  {
+    "flags": [
+      "-Igame",
+      "-O3",
+      "-std=c++17"
+    ],
+    "contracts": {
+      "basic": true,
+      "cpp17": true,
+      "include": true
+    },
+    "seconds": 1.5943642090132926
+  }
+]

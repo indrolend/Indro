@@ -1,0 +1,101 @@
+{
+  "models": [
+    "deepseek-coder:6.7b",
+    "llama3:latest"
+  ],
+  "tasks": [
+    "Compute (37*19-11)/4.",
+    "Swap the values 2 and 5.",
+    "Multiply [[1,0,1],[0,1,1]] by its transpose.",
+    "Find nodes reachable from B. Edges: A->B,B->C,C->B,C->D,E->A.",
+    "Minimize tokens encoding ABCDE with dictionary ABC,AB,CDE.",
+    "Starting at zero, add 2 to x and 3 to y 17 times. Return x,y,3*x-2*y."
+  ],
+  "correctness": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  ],
+  "latency": [
+    [
+      3.6764996249985415,
+      0.6791286249936093,
+      1.583239625004353,
+      2.112224500015145,
+      0.9929593749984633,
+      0.9884448749944568
+    ],
+    [
+      3.4126600839954335,
+      0.6466909170267172,
+      0.8305786660057493,
+      1.1117220410087612,
+      0.8268060840200633,
+      0.7714214169827756
+    ]
+  ],
+  "tokens": [
+    [
+      33,
+      23,
+      55,
+      73,
+      34,
+      30
+    ],
+    [
+      23,
+      18,
+      24,
+      31,
+      24,
+      19
+    ]
+  ],
+  "policy": [
+    {
+      "task": "Compute (37*19-11)/4.",
+      "model": "llama3:latest",
+      "seconds": 3.4126600839954335
+    },
+    {
+      "task": "Swap the values 2 and 5.",
+      "model": "llama3:latest",
+      "seconds": 0.6466909170267172
+    },
+    {
+      "task": "Multiply [[1,0,1],[0,1,1]] by its transpose.",
+      "model": "llama3:latest",
+      "seconds": 0.8305786660057493
+    },
+    {
+      "task": "Find nodes reachable from B. Edges: A->B,B->C,C->B,C->D,E->A.",
+      "model": "deepseek-coder:6.7b",
+      "seconds": 2.112224500015145
+    },
+    {
+      "task": "Minimize tokens encoding ABCDE with dictionary ABC,AB,CDE.",
+      "model": "deepseek-coder:6.7b",
+      "seconds": 0.9929593749984633
+    },
+    {
+      "task": "Starting at zero, add 2 to x and 3 to y 17 times. Return x,y,3*x-2*y.",
+      "model": "llama3:latest",
+      "seconds": 0.7714214169827756
+    }
+  ],
+  "total": 8.766534959024284
+}

@@ -1,0 +1,9 @@
+{
+  "source": "desktop/DesktopAudio.cpp",
+  "expression": "noise=noise*1664525u+1013904223u",
+  "coefficients": [
+    1664525,
+    1013904223
+  ],
+  "output": "Equivalence tests: 16384\nOutput: 3689944746\nSequential ms: 69.4989\nAccelerated ms: 0\nSpeedup: inf\n"
+}

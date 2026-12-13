@@ -1,0 +1,15 @@
+{
+  "correct": 120,
+  "total": 120,
+  "seconds": 0.0015233340091072023,
+  "policy": {
+    "arithmetic": "llama3:latest",
+    "swap": "llama3:latest",
+    "gram": "deepseek-coder:6.7b",
+    "reachable": "deepseek-coder:6.7b",
+    "encode": "deepseek-coder:6.7b",
+    "linear": "llama3:latest"
+  },
+  "routed_correct": 115,
+  "routed_seconds": 150.17739966796944
+}

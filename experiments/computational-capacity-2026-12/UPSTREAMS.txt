@@ -1,0 +1,4 @@
+MimicKit a2c41528c2a34b638611f6c618e4a59f0e151179 https://github.com/xbpeng/MimicKit.git
+PHC 846988d433ce1f341e85ac6fbd2cd51911bb3341 https://github.com/ZhengyiLuo/PHC.git
+PHC_MJX 81e29439c8ecec2cb2b8f123ba898dc427602e3f https://github.com/ZhengyiLuo/PHC_MJX.git
+SMPLSim b5c08720503ad5fff64050c4d289c42d947fcf8d https://github.com/ZhengyiLuo/SMPLSim.git

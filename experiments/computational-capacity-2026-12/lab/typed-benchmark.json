@@ -1,0 +1,243 @@
+[
+  {
+    "model": "deepseek-coder:6.7b",
+    "task": "Compute (37*19-11)/4.",
+    "correct": true,
+    "seconds": 3.6764996249985415,
+    "tokens": 33,
+    "answer": {
+      "operation": "arithmetic",
+      "arguments": [
+        37,
+        19,
+        11,
+        4
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "deepseek-coder:6.7b",
+    "task": "Swap the values 2 and 5.",
+    "correct": true,
+    "seconds": 0.6791286249936093,
+    "tokens": 23,
+    "answer": {
+      "operation": "swap",
+      "arguments": [
+        2,
+        5
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "deepseek-coder:6.7b",
+    "task": "Multiply [[1,0,1],[0,1,1]] by its transpose.",
+    "correct": true,
+    "seconds": 1.583239625004353,
+    "tokens": 55,
+    "answer": {
+      "operation": "gram",
+      "arguments": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "deepseek-coder:6.7b",
+    "task": "Find nodes reachable from B. Edges: A->B,B->C,C->B,C->D,E->A.",
+    "correct": true,
+    "seconds": 2.112224500015145,
+    "tokens": 73,
+    "answer": {
+      "operation": "reachable",
+      "arguments": [
+        [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "E",
+            "A"
+          ]
+        ],
+        "B"
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "deepseek-coder:6.7b",
+    "task": "Minimize tokens encoding ABCDE with dictionary ABC,AB,CDE.",
+    "correct": true,
+    "seconds": 0.9929593749984633,
+    "tokens": 34,
+    "answer": {
+      "operation": "encode",
+      "arguments": [
+        "ABCDE",
+        [
+          "ABC",
+          "AB",
+          "CDE"
+        ]
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "deepseek-coder:6.7b",
+    "task": "Starting at zero, add 2 to x and 3 to y 17 times. Return x,y,3*x-2*y.",
+    "correct": false,
+    "seconds": 0.9884448749944568,
+    "tokens": 30,
+    "answer": {
+      "operation": "arithmetic",
+      "arguments": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "llama3:latest",
+    "task": "Compute (37*19-11)/4.",
+    "correct": true,
+    "seconds": 3.4126600839954335,
+    "tokens": 23,
+    "answer": {
+      "operation": "arithmetic",
+      "arguments": [
+        37,
+        19,
+        11,
+        4
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "llama3:latest",
+    "task": "Swap the values 2 and 5.",
+    "correct": true,
+    "seconds": 0.6466909170267172,
+    "tokens": 18,
+    "answer": {
+      "operation": "swap",
+      "arguments": [
+        2,
+        5
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "llama3:latest",
+    "task": "Multiply [[1,0,1],[0,1,1]] by its transpose.",
+    "correct": true,
+    "seconds": 0.8305786660057493,
+    "tokens": 24,
+    "answer": {
+      "operation": "gram",
+      "arguments": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "llama3:latest",
+    "task": "Find nodes reachable from B. Edges: A->B,B->C,C->B,C->D,E->A.",
+    "correct": false,
+    "seconds": 1.1117220410087612,
+    "tokens": 31,
+    "answer": {
+      "operation": "reachable",
+      "arguments": [
+        [
+          [
+            "A->B",
+            "B->C"
+          ],
+          [
+            "B",
+            "start"
+          ]
+        ],
+        "nodes"
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "llama3:latest",
+    "task": "Minimize tokens encoding ABCDE with dictionary ABC,AB,CDE.",
+    "correct": false,
+    "seconds": 0.8268060840200633,
+    "tokens": 24,
+    "answer": {
+      "operation": "encode",
+      "arguments": [
+        "ABCDE",
+        [
+          "A",
+          "BC",
+          "CDE"
+        ]
+      ]
+    },
+    "error": null
+  },
+  {
+    "model": "llama3:latest",
+    "task": "Starting at zero, add 2 to x and 3 to y 17 times. Return x,y,3*x-2*y.",
+    "correct": true,
+    "seconds": 0.7714214169827756,
+    "tokens": 19,
+    "answer": {
+      "operation": "linear",
+      "arguments": [
+        2,
+        3,
+        17
+      ]
+    },
+    "error": null
+  }
+]

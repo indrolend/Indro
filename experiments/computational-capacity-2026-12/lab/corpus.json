@@ -1,0 +1,786 @@
+{
+  "root": "/Users/joelgutierrez/Library/Application Support/CommandHud",
+  "runs": 59,
+  "projects": 13,
+  "malformed": 0,
+  "payloadBytes": 391350,
+  "bytesRead": 391350,
+  "status": {
+    "pass": 56,
+    "fail": 3
+  },
+  "tools": [
+    [
+      "node",
+      20
+    ],
+    [
+      "npm",
+      13
+    ],
+    [
+      "clang++",
+      8
+    ],
+    [
+      "python3",
+      8
+    ],
+    [
+      "zsh",
+      5
+    ],
+    [
+      "printf",
+      1
+    ],
+    [
+      "support",
+      1
+    ],
+    [
+      "miss",
+      1
+    ],
+    [
+      "probe",
+      1
+    ],
+    [
+      "brace",
+      1
+    ]
+  ],
+  "families": [
+    [
+      "node",
+      19
+    ],
+    [
+      "test",
+      14
+    ],
+    [
+      "clang++",
+      8
+    ],
+    [
+      "python3",
+      8
+    ],
+    [
+      "zsh",
+      5
+    ],
+    [
+      "printf",
+      1
+    ],
+    [
+      "support",
+      1
+    ],
+    [
+      "miss",
+      1
+    ],
+    [
+      "probe",
+      1
+    ],
+    [
+      "brace",
+      1
+    ]
+  ],
+  "sessionGapSeconds": 600,
+  "sessions": 16,
+  "multiRunSessions": 5,
+  "medianSessionLength": 1.0,
+  "maxSessionLength": 25,
+  "pairs": [
+    {
+      "sequence": [
+        "test",
+        "test"
+      ],
+      "count": 12
+    },
+    {
+      "sequence": [
+        "node",
+        "node"
+      ],
+      "count": 6
+    },
+    {
+      "sequence": [
+        "python3",
+        "python3"
+      ],
+      "count": 5
+    },
+    {
+      "sequence": [
+        "clang++",
+        "clang++"
+      ],
+      "count": 3
+    },
+    {
+      "sequence": [
+        "zsh",
+        "zsh"
+      ],
+      "count": 2
+    },
+    {
+      "sequence": [
+        "python3",
+        "clang++"
+      ],
+      "count": 2
+    },
+    {
+      "sequence": [
+        "printf",
+        "node"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "brace"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "brace",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "probe"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "probe",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "support"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "support",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "miss"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "miss",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "zsh"
+      ],
+      "count": 1
+    }
+  ],
+  "triples": [
+    {
+      "sequence": [
+        "test",
+        "test",
+        "test"
+      ],
+      "count": 11
+    },
+    {
+      "sequence": [
+        "node",
+        "node",
+        "node"
+      ],
+      "count": 3
+    },
+    {
+      "sequence": [
+        "python3",
+        "python3",
+        "python3"
+      ],
+      "count": 3
+    },
+    {
+      "sequence": [
+        "python3",
+        "clang++",
+        "clang++"
+      ],
+      "count": 2
+    },
+    {
+      "sequence": [
+        "printf",
+        "node",
+        "node"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "clang++",
+        "brace"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "brace",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "brace",
+        "clang++",
+        "probe"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "probe",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "probe",
+        "clang++",
+        "support"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "support",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "support",
+        "zsh",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "zsh",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "python3",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "python3",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "clang++",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "clang++",
+        "miss"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "miss",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "miss",
+        "python3",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "clang++",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "python3",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "python3",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "zsh",
+        "zsh"
+      ],
+      "count": 1
+    }
+  ],
+  "workflowPairs": [
+    {
+      "sequence": [
+        "python3",
+        "clang++"
+      ],
+      "count": 2
+    },
+    {
+      "sequence": [
+        "printf",
+        "node"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "brace"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "brace",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "probe"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "probe",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "support"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "support",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "miss"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "miss",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "zsh"
+      ],
+      "count": 1
+    }
+  ],
+  "workflowTriples": [
+    {
+      "sequence": [
+        "python3",
+        "clang++",
+        "clang++"
+      ],
+      "count": 2
+    },
+    {
+      "sequence": [
+        "printf",
+        "node",
+        "node"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "clang++",
+        "brace"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "brace",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "brace",
+        "clang++",
+        "probe"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "probe",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "probe",
+        "clang++",
+        "support"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "support",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "support",
+        "zsh",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "zsh",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "zsh",
+        "python3",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "python3",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "clang++",
+        "miss"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "miss",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "miss",
+        "python3",
+        "clang++"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "clang++",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "clang++",
+        "python3",
+        "python3"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "python3",
+        "zsh"
+      ],
+      "count": 1
+    },
+    {
+      "sequence": [
+        "python3",
+        "zsh",
+        "zsh"
+      ],
+      "count": 1
+    }
+  ],
+  "semanticMotifs": [],
+  "afterFailure": [
+    [
+      "node",
+      1
+    ],
+    [
+      "python3",
+      1
+    ]
+  ],
+  "recoveryActions": [
+    [
+      "node",
+      1
+    ],
+    [
+      "python3",
+      1
+    ]
+  ],
+  "firstPassAfterFailure": [
+    [
+      "node",
+      1
+    ],
+    [
+      "python3",
+      1
+    ]
+  ],
+  "failureClassifications": [
+    [
+      "command",
+      3
+    ]
+  ],
+  "failureKinds": [],
+  "intentSignal": {
+    "meaningful": 13,
+    "generic": 0,
+    "missing": 46,
+    "meaningfulFraction": 0.22033898305084745
+  },
+  "afterFailureByClass": {
+    "command": [
+      [
+        "node",
+        1
+      ],
+      [
+        "python3",
+        1
+      ]
+    ]
+  },
+  "projectRuns": [
+    [
+      "indrolend/data-game",
+      25
+    ],
+    [
+      "indrolend/basic-browser-spa",
+      15
+    ],
+    [
+      "indrolend/Indro",
+      9
+    ],
+    [
+      "local/commandhud-argv-75Y1l6",
+      1
+    ],
+    [
+      "local/commandhud-argv-cnDXnO",
+      1
+    ],
+    [
+      "local/commandhud-argv-03Sgjt",
+      1
+    ],
+    [
+      "local/commandhud-argv-DW0Rzp",
+      1
+    ],
+    [
+      "local/commandhud-argv-o8mSm8",
+      1
+    ],
+    [
+      "local/commandhud-argv-lb33z5",
+      1
+    ],
+    [
+      "local/commandhud-argv-gB1npk",
+      1
+    ],
+    [
+      "local/commandhud-argv-JQ1acc",
+      1
+    ],
+    [
+      "local/commandhud-argv-y9x5c5",
+      1
+    ],
+    [
+      "local/commandhud-argv-IDb6bv",
+      1
+    ]
+  ]
+}

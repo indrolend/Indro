@@ -1,0 +1,192 @@
+[
+  {
+    "mode": "unfiltered",
+    "observations": 120,
+    "candidates": 10,
+    "rules": [
+      [
+        "swap",
+        "Swap\\ the\\ values\\ (-?\\d+)\\ and\\ (-?\\d+)\\.",
+        [
+          "int",
+          "int"
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "arithmetic",
+        "Compute\\ \\((-?\\d+)\\*(-?\\d+)\\-(-?\\d+)\\)/(-?\\d+)\\.",
+        [
+          "int",
+          "int",
+          "int",
+          "int"
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "discovery_ms": 4.676250013289973,
+    "held_out": {
+      "miss": 40,
+      "correct": 20
+    }
+  },
+  {
+    "mode": "agreement",
+    "observations": 33,
+    "candidates": 5,
+    "rules": [
+      [
+        "swap",
+        "Swap\\ the\\ values\\ (-?\\d+)\\ and\\ (-?\\d+)\\.",
+        [
+          "int",
+          "int"
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "gram",
+        "Multiply\\ (\\[.*\\])\\ by\\ its\\ transpose\\.",
+        [
+          "whole"
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        "reachable",
+        "Find\\ nodes\\ reachable\\ from\\ (\\w+),\\ including\\ itself\\.\\ Directed\\ edges:\\ (\\[.*\\])\\.",
+        [
+          "str",
+          "json"
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        "arithmetic",
+        "Compute\\ \\((-?\\d+)\\*(-?\\d+)\\-(-?\\d+)\\)/(-?\\d+)\\.",
+        [
+          "int",
+          "int",
+          "int",
+          "int"
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "encode",
+        "Minimize\\ tokens\\ encoding\\ (\\w+)\\ with\\ dictionary\\ (\\[.*\\])\\ and\\ literal\\ characters\\.",
+        [
+          "str",
+          "json"
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "discovery_ms": 0.5169590003788471,
+    "held_out": {
+      "correct": 50,
+      "miss": 10
+    }
+  },
+  {
+    "mode": "verified",
+    "observations": 92,
+    "candidates": 6,
+    "rules": [
+      [
+        "swap",
+        "Swap\\ the\\ values\\ (-?\\d+)\\ and\\ (-?\\d+)\\.",
+        [
+          "int",
+          "int"
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "gram",
+        "Multiply\\ (\\[.*\\])\\ by\\ its\\ transpose\\.",
+        [
+          "whole"
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        "encode",
+        "Minimize\\ tokens\\ encoding\\ (\\w+)\\ with\\ dictionary\\ (\\[.*\\])\\ and\\ literal\\ characters\\.",
+        [
+          "str",
+          "json"
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "linear",
+        "Starting\\ at\\ zero,\\ add\\ (-?\\d+)\\ to\\ x\\ and\\ (-?\\d+)\\ to\\ y\\ (-?\\d+)\\ times\\.\\ Return\\ x,y,3\\*x\\-2\\*y\\.",
+        [
+          "int",
+          "int",
+          "int"
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        "arithmetic",
+        "Compute\\ \\((-?\\d+)\\*(-?\\d+)\\-(-?\\d+)\\)/(-?\\d+)\\.",
+        [
+          "int",
+          "int",
+          "int",
+          "int"
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "discovery_ms": 1.353333005681634,
+    "held_out": {
+      "miss": 10,
+      "correct": 50
+    }
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "xorshift": {
+    "equivalenceTests": 128,
+    "resolved": 0,
+    "trials": 128,
+    "maxSteps": null,
+    "periods": []
+  },
+  "rotate": {
+    "equivalenceTests": 128,
+    "resolved": 128,
+    "trials": 128,
+    "maxSteps": 64,
+    "periods": [
+      64
+    ]
+  },
+  "xor_constant": {
+    "equivalenceTests": 128,
+    "resolved": 128,
+    "trials": 128,
+    "maxSteps": 2,
+    "periods": [
+      2
+    ]
+  },
+  "affine_shift": {
+    "equivalenceTests": 128,
+    "resolved": 0,
+    "trials": 128,
+    "maxSteps": null,
+    "periods": []
+  },
+  "addition": {
+    "equivalenceTests": 128,
+    "resolved": 0,
+    "trials": 128,
+    "maxSteps": null,
+    "periods": []
+  },
+  "multiplication": {
+    "equivalenceTests": 128,
+    "resolved": 0,
+    "trials": 128,
+    "maxSteps": null,
+    "periods": []
+  },
+  "quadratic": {
+    "equivalenceTests": 128,
+    "resolved": 128,
+    "trials": 128,
+    "maxSteps": 63,
+    "periods": [
+      1
+    ]
+  },
+  "and_shift": {
+    "equivalenceTests": 128,
+    "resolved": 128,
+    "trials": 128,
+    "maxSteps": 12,
+    "periods": [
+      1
+    ]
+  }
+}

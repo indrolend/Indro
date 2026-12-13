@@ -1,0 +1,26 @@
+diff --git a/smpl_sim/envs/controllers.py b/smpl_sim/envs/controllers.py
+index c6c4d36..ee1c359 100755
+--- a/smpl_sim/envs/controllers.py
++++ b/smpl_sim/envs/controllers.py
+@@ -175,7 +175,7 @@ class StablePDController:
+         nv = mj_model.nv
+ 
+         M = np.zeros((nv, nv))
+-        mujoco.mj_fullM(mj_model, M, mj_data.qM)
++        mujoco.mj_fullM(mj_model, mj_data, M)
+         M.resize(nv, nv)
+         M = M[: self.qvel_lim, : self.qvel_lim]
+         C = mj_data.qfrc_bias.copy()[: self.qvel_lim]
+diff --git a/smpl_sim/smpllib/motion_lib_base.py b/smpl_sim/smpllib/motion_lib_base.py
+index a901eff..1f738ae 100755
+--- a/smpl_sim/smpllib/motion_lib_base.py
++++ b/smpl_sim/smpllib/motion_lib_base.py
+@@ -122,7 +122,7 @@ class MotionLibBase():
+ 
+ 
+         motion_data_list = self._motion_data_list[sample_idxes]
+-        mp.set_sharing_strategy('file_descriptor')
++        mp.set_sharing_strategy('file_descriptor' if 'file_descriptor' in mp.get_all_sharing_strategies() else 'file_system')
+ 
+         manager = mp.Manager()
+         queue = manager.Queue()

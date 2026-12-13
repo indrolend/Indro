@@ -1,0 +1,83 @@
+{
+  "rules": [
+    [
+      "gram",
+      "Multiply\\ (\\[.*\\])\\ by\\ its\\ transpose\\.",
+      [
+        "whole"
+      ],
+      [
+        0
+      ]
+    ],
+    [
+      "arithmetic",
+      "Compute\\ \\((-?\\d+)\\*(-?\\d+)\\-(-?\\d+)\\)/(-?\\d+)\\.",
+      [
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    [
+      "encode",
+      "Minimize\\ tokens\\ encoding\\ (\\w+)\\ with\\ dictionary\\ (\\[.*\\])\\ and\\ literal\\ characters\\.",
+      [
+        "str",
+        "json"
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      "reachable",
+      "Find\\ nodes\\ reachable\\ from\\ (\\w+),\\ including\\ itself\\.\\ Directed\\ edges:\\ (\\[.*\\])\\.",
+      [
+        "str",
+        "json"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      "linear",
+      "Starting\\ at\\ zero,\\ add\\ (-?\\d+)\\ to\\ x\\ and\\ (-?\\d+)\\ to\\ y\\ (-?\\d+)\\ times\\.\\ Return\\ x,y,3\\*x\\-2\\*y\\.",
+      [
+        "int",
+        "int",
+        "int"
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      "swap",
+      "Swap\\ the\\ values\\ (-?\\d+)\\ and\\ (-?\\d+)\\.",
+      [
+        "int",
+        "int"
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "held_out": {
+    "correct": 60
+  }
+}

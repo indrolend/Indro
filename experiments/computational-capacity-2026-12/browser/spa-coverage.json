@@ -1,0 +1,7070 @@
+{
+  "resources": [
+    "/",
+    "/examples/indrolend/assets/icons/Applemusiclogospin.gif",
+    "/examples/indrolend/assets/icons/Githublogospin.gif",
+    "/examples/indrolend/assets/icons/Instagramlogospin.gif",
+    "/examples/indrolend/assets/icons/Spotifylogospin.gif",
+    "/examples/indrolend/assets/icons/Tiktoklogospin.gif",
+    "/examples/indrolend/assets/icons/Youtubelogospin.gif",
+    "/examples/indrolend/assets/icons/bandcamplogospin.gif",
+    "/examples/indrolend/assets/icons/soundcloudlogospin.gif",
+    "/examples/indrolend/asymptote/asymptoteApp.js",
+    "/examples/indrolend/asymptote/gamesView.js",
+    "/examples/indrolend/content.js",
+    "/favicon.ico",
+    "/js/spa/adapterLoader.js",
+    "/js/spa/contentModel.js",
+    "/js/spa/overlayManager.js",
+    "/js/spa/particleTransitionEngine.js",
+    "/js/spa/rasterizeHero.js",
+    "/js/spa/sharedEconomy.js",
+    "/js/spa/slingshotGesture.js",
+    "/js/vendor/gifler.min.js",
+    "/main.js",
+    "/style.css"
+  ],
+  "scripts": [
+    {
+      "scriptId": "15",
+      "url": "http://localhost:8766/js/spa/overlayManager.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 8125,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 354,
+              "endOffset": 8120,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "escapeHtml",
+          "ranges": [
+            {
+              "startOffset": 1019,
+              "endOffset": 1247,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "normalizeExternalUrl",
+          "ranges": [
+            {
+              "startOffset": 1251,
+              "endOffset": 1509,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "soundcloudArchiveMenu",
+          "ranges": [
+            {
+              "startOffset": 1564,
+              "endOffset": 2630,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "getRoot",
+          "ranges": [
+            {
+              "startOffset": 2639,
+              "endOffset": 3129,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "createOverlayElement",
+          "ranges": [
+            {
+              "startOffset": 3133,
+              "endOffset": 3603,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "bindOverlayControls",
+          "ranges": [
+            {
+              "startOffset": 3607,
+              "endOffset": 5036,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "buildProbe",
+          "ranges": [
+            {
+              "startOffset": 5040,
+              "endOffset": 5618,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "open",
+          "ranges": [
+            {
+              "startOffset": 5622,
+              "endOffset": 6217,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "openInline",
+          "ranges": [
+            {
+              "startOffset": 6221,
+              "endOffset": 6736,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "onBackdropClick",
+          "ranges": [
+            {
+              "startOffset": 6740,
+              "endOffset": 7022,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "close",
+          "ranges": [
+            {
+              "startOffset": 7026,
+              "endOffset": 7804,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "isOpen",
+          "ranges": [
+            {
+              "startOffset": 7808,
+              "endOffset": 7851,
+              "count": 28
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "shouldSuppressTap",
+          "ranges": [
+            {
+              "startOffset": 7855,
+              "endOffset": 7934,
+              "count": 3
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "16",
+      "url": "http://localhost:8766/main.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 71321,
+              "count": 1
+            },
+            {
+              "startOffset": 373,
+              "endOffset": 440,
+              "count": 0
+            },
+            {
+              "startOffset": 70944,
+              "endOffset": 70979,
+              "count": 0
+            },
+            {
+              "startOffset": 70983,
+              "endOffset": 70995,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "ensureItemAdapter",
+          "ranges": [
+            {
+              "startOffset": 619,
+              "endOffset": 984,
+              "count": 25
+            },
+            {
+              "startOffset": 754,
+              "endOffset": 766,
+              "count": 23
+            },
+            {
+              "startOffset": 766,
+              "endOffset": 840,
+              "count": 2
+            },
+            {
+              "startOffset": 840,
+              "endOffset": 982,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "exitGameToCurrentItem",
+          "ranges": [
+            {
+              "startOffset": 2333,
+              "endOffset": 4422,
+              "count": 1
+            },
+            {
+              "startOffset": 2410,
+              "endOffset": 2417,
+              "count": 0
+            },
+            {
+              "startOffset": 2584,
+              "endOffset": 2823,
+              "count": 0
+            },
+            {
+              "startOffset": 3771,
+              "endOffset": 3810,
+              "count": 0
+            },
+            {
+              "startOffset": 3815,
+              "endOffset": 4305,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "restoreEntryHero",
+          "ranges": [
+            {
+              "startOffset": 3122,
+              "endOffset": 3545,
+              "count": 1
+            },
+            {
+              "startOffset": 3253,
+              "endOffset": 3313,
+              "count": 0
+            },
+            {
+              "startOffset": 3322,
+              "endOffset": 3382,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onBeforeReveal",
+          "ranges": [
+            {
+              "startOffset": 3702,
+              "endOffset": 3755,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "closeOverlayForNavigation",
+          "ranges": [
+            {
+              "startOffset": 4424,
+              "endOffset": 4562,
+              "count": 25
+            },
+            {
+              "startOffset": 4503,
+              "endOffset": 4560,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "closeOverlayWithTransition",
+          "ranges": [
+            {
+              "startOffset": 4564,
+              "endOffset": 6865,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "spaDebug",
+          "ranges": [
+            {
+              "startOffset": 7072,
+              "endOffset": 7143,
+              "count": 250
+            },
+            {
+              "startOffset": 7118,
+              "endOffset": 7141,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "window.__SPA_SetGameMode",
+          "ranges": [
+            {
+              "startOffset": 7460,
+              "endOffset": 7509,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "window.__SPA_GoHome",
+          "ranges": [
+            {
+              "startOffset": 7580,
+              "endOffset": 7596,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "window.__SPA_ExitGameToCurrentItem",
+          "ranges": [
+            {
+              "startOffset": 7715,
+              "endOffset": 7754,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "window.__SPA_EnterCurrentGame",
+          "ranges": [
+            {
+              "startOffset": 7870,
+              "endOffset": 7918,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "window.__SPA_RestoreCurrentItemHero",
+          "ranges": [
+            {
+              "startOffset": 8033,
+              "endOffset": 8164,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "window.__SPA_CloseCurrentOverlayWithTransition",
+          "ranges": [
+            {
+              "startOffset": 8293,
+              "endOffset": 8337,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "window.__SPA_CancelSlingshot",
+          "ranges": [
+            {
+              "startOffset": 8514,
+              "endOffset": 8542,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "addActivationHandler",
+          "ranges": [
+            {
+              "startOffset": 8969,
+              "endOffset": 9132,
+              "count": 190
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 9058,
+              "endOffset": 9099,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "isSameTarget",
+          "ranges": [
+            {
+              "startOffset": 9134,
+              "endOffset": 9246,
+              "count": 26
+            },
+            {
+              "startOffset": 9217,
+              "endOffset": 9243,
+              "count": 18
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getHeroSpec",
+          "ranges": [
+            {
+              "startOffset": 9248,
+              "endOffset": 9699,
+              "count": 242
+            },
+            {
+              "startOffset": 9389,
+              "endOffset": 9401,
+              "count": 0
+            },
+            {
+              "startOffset": 9437,
+              "endOffset": 9453,
+              "count": 211
+            },
+            {
+              "startOffset": 9455,
+              "endOffset": 9542,
+              "count": 211
+            },
+            {
+              "startOffset": 9542,
+              "endOffset": 9564,
+              "count": 31
+            },
+            {
+              "startOffset": 9576,
+              "endOffset": 9593,
+              "count": 31
+            },
+            {
+              "startOffset": 9595,
+              "endOffset": 9651,
+              "count": 31
+            },
+            {
+              "startOffset": 9651,
+              "endOffset": 9698,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getItemClickAction",
+          "ranges": [
+            {
+              "startOffset": 9701,
+              "endOffset": 9959,
+              "count": 26
+            },
+            {
+              "startOffset": 9861,
+              "endOffset": 9873,
+              "count": 0
+            },
+            {
+              "startOffset": 9900,
+              "endOffset": 9930,
+              "count": 25
+            },
+            {
+              "startOffset": 9931,
+              "endOffset": 9949,
+              "count": 25
+            },
+            {
+              "startOffset": 9950,
+              "endOffset": 9956,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getSafeExternalUrl",
+          "ranges": [
+            {
+              "startOffset": 9961,
+              "endOffset": 10288,
+              "count": 49
+            },
+            {
+              "startOffset": 10033,
+              "endOffset": 10045,
+              "count": 1
+            },
+            {
+              "startOffset": 10045,
+              "endOffset": 10214,
+              "count": 48
+            },
+            {
+              "startOffset": 10214,
+              "endOffset": 10229,
+              "count": 4
+            },
+            {
+              "startOffset": 10231,
+              "endOffset": 10241,
+              "count": 44
+            },
+            {
+              "startOffset": 10242,
+              "endOffset": 10248,
+              "count": 4
+            },
+            {
+              "startOffset": 10254,
+              "endOffset": 10286,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "isExternalLink",
+          "ranges": [
+            {
+              "startOffset": 10290,
+              "endOffset": 10364,
+              "count": 47
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "isOverlayAction",
+          "ranges": [
+            {
+              "startOffset": 10366,
+              "endOffset": 10472,
+              "count": 28
+            },
+            {
+              "startOffset": 10437,
+              "endOffset": 10469,
+              "count": 27
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "enterCurrentGameWithTransition",
+          "ranges": [
+            {
+              "startOffset": 10474,
+              "endOffset": 11990,
+              "count": 1
+            },
+            {
+              "startOffset": 10585,
+              "endOffset": 10592,
+              "count": 0
+            },
+            {
+              "startOffset": 10751,
+              "endOffset": 10816,
+              "count": 0
+            },
+            {
+              "startOffset": 11067,
+              "endOffset": 11138,
+              "count": 0
+            },
+            {
+              "startOffset": 11658,
+              "endOffset": 11721,
+              "count": 0
+            },
+            {
+              "startOffset": 11726,
+              "endOffset": 11873,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onBeforeReveal",
+          "ranges": [
+            {
+              "startOffset": 11565,
+              "endOffset": 11642,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "openOverlayWithTransition",
+          "ranges": [
+            {
+              "startOffset": 11992,
+              "endOffset": 14398,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "runItemClickAction",
+          "ranges": [
+            {
+              "startOffset": 14400,
+              "endOffset": 14881,
+              "count": 2
+            },
+            {
+              "startOffset": 14562,
+              "endOffset": 14622,
+              "count": 0
+            },
+            {
+              "startOffset": 14719,
+              "endOffset": 14757,
+              "count": 0
+            },
+            {
+              "startOffset": 14773,
+              "endOffset": 14828,
+              "count": 0
+            },
+            {
+              "startOffset": 14830,
+              "endOffset": 14879,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getNextTarget",
+          "ranges": [
+            {
+              "startOffset": 14883,
+              "endOffset": 15377,
+              "count": 16
+            },
+            {
+              "startOffset": 15015,
+              "endOffset": 15069,
+              "count": 12
+            },
+            {
+              "startOffset": 15069,
+              "endOffset": 15376,
+              "count": 4
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 15115,
+              "endOffset": 15130,
+              "count": 20
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 15144,
+              "endOffset": 15184,
+              "count": 20
+            },
+            {
+              "startOffset": 15172,
+              "endOffset": 15184,
+              "count": 15
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getPrevTarget",
+          "ranges": [
+            {
+              "startOffset": 15379,
+              "endOffset": 15871,
+              "count": 3
+            },
+            {
+              "startOffset": 15444,
+              "endOffset": 15498,
+              "count": 2
+            },
+            {
+              "startOffset": 15498,
+              "endOffset": 15870,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 15544,
+              "endOffset": 15559,
+              "count": 5
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 15573,
+              "endOffset": 15613,
+              "count": 5
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "createTextProbe",
+          "ranges": [
+            {
+              "startOffset": 15873,
+              "endOffset": 17028,
+              "count": 1
+            },
+            {
+              "startOffset": 15991,
+              "endOffset": 16003,
+              "count": 0
+            },
+            {
+              "startOffset": 16580,
+              "endOffset": 16727,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "cleanup",
+          "ranges": [
+            {
+              "startOffset": 16999,
+              "endOffset": 17023,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "rasterizeWithCleanup",
+          "ranges": [
+            {
+              "startOffset": 17030,
+              "endOffset": 17218,
+              "count": 53
+            },
+            {
+              "startOffset": 17182,
+              "endOffset": 17212,
+              "count": 4
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getHeroSurfaceKey",
+          "ranges": [
+            {
+              "startOffset": 17220,
+              "endOffset": 17308,
+              "count": 193
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "isGifHeroSpec",
+          "ranges": [
+            {
+              "startOffset": 17310,
+              "endOffset": 17418,
+              "count": 132
+            },
+            {
+              "startOffset": 17373,
+              "endOffset": 17415,
+              "count": 121
+            },
+            {
+              "startOffset": 17409,
+              "endOffset": 17414,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "isProceduralCanvasHero",
+          "ranges": [
+            {
+              "startOffset": 17854,
+              "endOffset": 18244,
+              "count": 34
+            },
+            {
+              "startOffset": 18021,
+              "endOffset": 18034,
+              "count": 0
+            },
+            {
+              "startOffset": 18066,
+              "endOffset": 18080,
+              "count": 24
+            },
+            {
+              "startOffset": 18080,
+              "endOffset": 18096,
+              "count": 9
+            },
+            {
+              "startOffset": 18113,
+              "endOffset": 18126,
+              "count": 25
+            },
+            {
+              "startOffset": 18126,
+              "endOffset": 18230,
+              "count": 9
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "findHeroSeedCanvas",
+          "ranges": [
+            {
+              "startOffset": 18471,
+              "endOffset": 18821,
+              "count": 16
+            },
+            {
+              "startOffset": 18643,
+              "endOffset": 18660,
+              "count": 15
+            },
+            {
+              "startOffset": 18660,
+              "endOffset": 18710,
+              "count": 1
+            },
+            {
+              "startOffset": 18786,
+              "endOffset": 18804,
+              "count": 1
+            },
+            {
+              "startOffset": 18804,
+              "endOffset": 18820,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "stopActiveGifHeroPlayback",
+          "ranges": [
+            {
+              "startOffset": 18823,
+              "endOffset": 19013,
+              "count": 98
+            },
+            {
+              "startOffset": 18888,
+              "endOffset": 18895,
+              "count": 53
+            },
+            {
+              "startOffset": 18895,
+              "endOffset": 19012,
+              "count": 45
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "loadGifler",
+          "ranges": [
+            {
+              "startOffset": 19015,
+              "endOffset": 19731,
+              "count": 46
+            },
+            {
+              "startOffset": 19082,
+              "endOffset": 19120,
+              "count": 45
+            },
+            {
+              "startOffset": 19120,
+              "endOffset": 19148,
+              "count": 1
+            },
+            {
+              "startOffset": 19148,
+              "endOffset": 19175,
+              "count": 0
+            },
+            {
+              "startOffset": 19175,
+              "endOffset": 19730,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 19213,
+              "endOffset": 19696,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "script.onload",
+          "ranges": [
+            {
+              "startOffset": 19411,
+              "endOffset": 19575,
+              "count": 1
+            },
+            {
+              "startOffset": 19489,
+              "endOffset": 19569,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "script.onerror",
+          "ranges": [
+            {
+              "startOffset": 19598,
+              "endOffset": 19652,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "startGifHeroPlayback",
+          "ranges": [
+            {
+              "startOffset": 19733,
+              "endOffset": 22279,
+              "count": 46
+            },
+            {
+              "startOffset": 19908,
+              "endOffset": 19939,
+              "count": 0
+            },
+            {
+              "startOffset": 19972,
+              "endOffset": 20005,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "stop",
+          "ranges": [
+            {
+              "startOffset": 20060,
+              "endOffset": 20207,
+              "count": 45
+            },
+            {
+              "startOffset": 20153,
+              "endOffset": 20201,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 20324,
+              "endOffset": 21168,
+              "count": 46
+            },
+            {
+              "startOffset": 20397,
+              "endOffset": 20404,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 20456,
+              "endOffset": 21031,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 21181,
+              "endOffset": 22115,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "stop",
+          "ranges": [
+            {
+              "startOffset": 22140,
+              "endOffset": 22272,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "getPreparedToGifCanvas",
+          "ranges": [
+            {
+              "startOffset": 22281,
+              "endOffset": 22535,
+              "count": 38
+            },
+            {
+              "startOffset": 22421,
+              "endOffset": 22479,
+              "count": 15
+            },
+            {
+              "startOffset": 22481,
+              "endOffset": 22518,
+              "count": 15
+            },
+            {
+              "startOffset": 22518,
+              "endOffset": 22534,
+              "count": 23
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "prepareToGifCanvas",
+          "ranges": [
+            {
+              "startOffset": 22537,
+              "endOffset": 23094,
+              "count": 23
+            },
+            {
+              "startOffset": 22754,
+              "endOffset": 22770,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "refreshCurrentHeroSurface",
+          "ranges": [
+            {
+              "startOffset": 23096,
+              "endOffset": 23722,
+              "count": 1
+            },
+            {
+              "startOffset": 23315,
+              "endOffset": 23410,
+              "count": 0
+            },
+            {
+              "startOffset": 23558,
+              "endOffset": 23720,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "stopCurrentHeroSurfaceTracking",
+          "ranges": [
+            {
+              "startOffset": 23724,
+              "endOffset": 23955,
+              "count": 55
+            },
+            {
+              "startOffset": 23810,
+              "endOffset": 23913,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "startCurrentHeroSurfaceTracking",
+          "ranges": [
+            {
+              "startOffset": 23957,
+              "endOffset": 26058,
+              "count": 28
+            },
+            {
+              "startOffset": 24120,
+              "endOffset": 24202,
+              "count": 0
+            },
+            {
+              "startOffset": 24340,
+              "endOffset": 24890,
+              "count": 5
+            },
+            {
+              "startOffset": 24634,
+              "endOffset": 24817,
+              "count": 4
+            },
+            {
+              "startOffset": 24817,
+              "endOffset": 24890,
+              "count": 1
+            },
+            {
+              "startOffset": 24890,
+              "endOffset": 25090,
+              "count": 23
+            },
+            {
+              "startOffset": 25090,
+              "endOffset": 26057,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "trackFrame",
+          "ranges": [
+            {
+              "startOffset": 25113,
+              "endOffset": 25820,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 25885,
+              "endOffset": 26054,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "buildHeroRenderInput",
+          "ranges": [
+            {
+              "startOffset": 26240,
+              "endOffset": 28535,
+              "count": 75
+            },
+            {
+              "startOffset": 26362,
+              "endOffset": 26374,
+              "count": 0
+            },
+            {
+              "startOffset": 26639,
+              "endOffset": 26691,
+              "count": 27
+            },
+            {
+              "startOffset": 26693,
+              "endOffset": 26764,
+              "count": 0
+            },
+            {
+              "startOffset": 26794,
+              "endOffset": 27682,
+              "count": 8
+            },
+            {
+              "startOffset": 26902,
+              "endOffset": 26945,
+              "count": 5
+            },
+            {
+              "startOffset": 26947,
+              "endOffset": 27013,
+              "count": 5
+            },
+            {
+              "startOffset": 27013,
+              "endOffset": 27148,
+              "count": 3
+            },
+            {
+              "startOffset": 27196,
+              "endOffset": 27203,
+              "count": 3
+            },
+            {
+              "startOffset": 27212,
+              "endOffset": 27216,
+              "count": 3
+            },
+            {
+              "startOffset": 27236,
+              "endOffset": 27245,
+              "count": 3
+            },
+            {
+              "startOffset": 27247,
+              "endOffset": 27475,
+              "count": 3
+            },
+            {
+              "startOffset": 27291,
+              "endOffset": 27341,
+              "count": 2
+            },
+            {
+              "startOffset": 27364,
+              "endOffset": 27469,
+              "count": 2
+            },
+            {
+              "startOffset": 27475,
+              "endOffset": 27631,
+              "count": 1
+            },
+            {
+              "startOffset": 27631,
+              "endOffset": 27682,
+              "count": 0
+            },
+            {
+              "startOffset": 27682,
+              "endOffset": 27708,
+              "count": 67
+            },
+            {
+              "startOffset": 27708,
+              "endOffset": 28393,
+              "count": 22
+            },
+            {
+              "startOffset": 28052,
+              "endOffset": 28099,
+              "count": 0
+            },
+            {
+              "startOffset": 28174,
+              "endOffset": 28389,
+              "count": 0
+            },
+            {
+              "startOffset": 28393,
+              "endOffset": 28534,
+              "count": 45
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "buildHeroSurface",
+          "ranges": [
+            {
+              "startOffset": 28760,
+              "endOffset": 30492,
+              "count": 53
+            },
+            {
+              "startOffset": 28928,
+              "endOffset": 28950,
+              "count": 27
+            },
+            {
+              "startOffset": 29009,
+              "endOffset": 29055,
+              "count": 27
+            },
+            {
+              "startOffset": 29082,
+              "endOffset": 29880,
+              "count": 27
+            },
+            {
+              "startOffset": 29288,
+              "endOffset": 29326,
+              "count": 5
+            },
+            {
+              "startOffset": 29327,
+              "endOffset": 29379,
+              "count": 1
+            },
+            {
+              "startOffset": 29380,
+              "endOffset": 29407,
+              "count": 1
+            },
+            {
+              "startOffset": 29408,
+              "endOffset": 29462,
+              "count": 1
+            },
+            {
+              "startOffset": 29469,
+              "endOffset": 29597,
+              "count": 1
+            },
+            {
+              "startOffset": 29597,
+              "endOffset": 29638,
+              "count": 26
+            },
+            {
+              "startOffset": 29638,
+              "endOffset": 29736,
+              "count": 22
+            },
+            {
+              "startOffset": 29736,
+              "endOffset": 29775,
+              "count": 26
+            },
+            {
+              "startOffset": 29775,
+              "endOffset": 29876,
+              "count": 4
+            },
+            {
+              "startOffset": 29880,
+              "endOffset": 29962,
+              "count": 52
+            },
+            {
+              "startOffset": 29962,
+              "endOffset": 30028,
+              "count": 0
+            },
+            {
+              "startOffset": 30028,
+              "endOffset": 30053,
+              "count": 52
+            },
+            {
+              "startOffset": 30053,
+              "endOffset": 30080,
+              "count": 26
+            },
+            {
+              "startOffset": 30082,
+              "endOffset": 30451,
+              "count": 22
+            },
+            {
+              "startOffset": 30451,
+              "endOffset": 30491,
+              "count": 30
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 30247,
+              "endOffset": 30439,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "updateSectionNav",
+          "ranges": [
+            {
+              "startOffset": 30494,
+              "endOffset": 31305,
+              "count": 27
+            },
+            {
+              "startOffset": 30616,
+              "endOffset": 30747,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 30801,
+              "endOffset": 31301,
+              "count": 135
+            },
+            {
+              "startOffset": 30843,
+              "endOffset": 30855,
+              "count": 130
+            },
+            {
+              "startOffset": 30857,
+              "endOffset": 30864,
+              "count": 26
+            },
+            {
+              "startOffset": 30864,
+              "endOffset": 31055,
+              "count": 109
+            },
+            {
+              "startOffset": 31055,
+              "endOffset": 31063,
+              "count": 27
+            },
+            {
+              "startOffset": 31064,
+              "endOffset": 31074,
+              "count": 82
+            },
+            {
+              "startOffset": 31122,
+              "endOffset": 31130,
+              "count": 27
+            },
+            {
+              "startOffset": 31131,
+              "endOffset": 31135,
+              "count": 82
+            },
+            {
+              "startOffset": 31193,
+              "endOffset": 31201,
+              "count": 27
+            },
+            {
+              "startOffset": 31202,
+              "endOffset": 31211,
+              "count": 82
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 31244,
+              "endOffset": 31262,
+              "count": 3
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "updateItemDots",
+          "ranges": [
+            {
+              "startOffset": 31307,
+              "endOffset": 31943,
+              "count": 27
+            },
+            {
+              "startOffset": 31425,
+              "endOffset": 31432,
+              "count": 0
+            },
+            {
+              "startOffset": 31481,
+              "endOffset": 31486,
+              "count": 0
+            },
+            {
+              "startOffset": 31539,
+              "endOffset": 31546,
+              "count": 5
+            },
+            {
+              "startOffset": 31546,
+              "endOffset": 31942,
+              "count": 22
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 31563,
+              "endOffset": 31939,
+              "count": 79
+            },
+            {
+              "startOffset": 31825,
+              "endOffset": 31833,
+              "count": 22
+            },
+            {
+              "startOffset": 31834,
+              "endOffset": 31843,
+              "count": 57
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 31876,
+              "endOffset": 31903,
+              "count": 4
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "renderHeroDOM",
+          "ranges": [
+            {
+              "startOffset": 31945,
+              "endOffset": 35893,
+              "count": 27
+            },
+            {
+              "startOffset": 32539,
+              "endOffset": 32552,
+              "count": 19
+            },
+            {
+              "startOffset": 32552,
+              "endOffset": 32559,
+              "count": 3
+            },
+            {
+              "startOffset": 32561,
+              "endOffset": 32854,
+              "count": 3
+            },
+            {
+              "startOffset": 32700,
+              "endOffset": 32850,
+              "count": 0
+            },
+            {
+              "startOffset": 32854,
+              "endOffset": 33139,
+              "count": 24
+            },
+            {
+              "startOffset": 33139,
+              "endOffset": 33170,
+              "count": 3
+            },
+            {
+              "startOffset": 33172,
+              "endOffset": 33670,
+              "count": 23
+            },
+            {
+              "startOffset": 33330,
+              "endOffset": 33357,
+              "count": 2
+            },
+            {
+              "startOffset": 33364,
+              "endOffset": 33386,
+              "count": 21
+            },
+            {
+              "startOffset": 33670,
+              "endOffset": 33692,
+              "count": 24
+            },
+            {
+              "startOffset": 33706,
+              "endOffset": 35623,
+              "count": 23
+            },
+            {
+              "startOffset": 33837,
+              "endOffset": 33864,
+              "count": 0
+            },
+            {
+              "startOffset": 34469,
+              "endOffset": 34536,
+              "count": 0
+            },
+            {
+              "startOffset": 34538,
+              "endOffset": 34884,
+              "count": 0
+            },
+            {
+              "startOffset": 34923,
+              "endOffset": 34954,
+              "count": 2
+            },
+            {
+              "startOffset": 35354,
+              "endOffset": 35619,
+              "count": 0
+            },
+            {
+              "startOffset": 35623,
+              "endOffset": 35855,
+              "count": 1
+            },
+            {
+              "startOffset": 35806,
+              "endOffset": 35819,
+              "count": 0
+            },
+            {
+              "startOffset": 35855,
+              "endOffset": 35892,
+              "count": 24
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 33013,
+              "endOffset": 33038,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 33467,
+              "endOffset": 33664,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "render",
+          "ranges": [
+            {
+              "startOffset": 35895,
+              "endOffset": 36060,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "setupItemNav",
+          "ranges": [
+            {
+              "startOffset": 36062,
+              "endOffset": 36963,
+              "count": 1
+            },
+            {
+              "startOffset": 36161,
+              "endOffset": 36168,
+              "count": 0
+            },
+            {
+              "startOffset": 36243,
+              "endOffset": 36523,
+              "count": 0
+            },
+            {
+              "startOffset": 36598,
+              "endOffset": 36874,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "alignTransitionCanvas",
+          "ranges": [
+            {
+              "startOffset": 36995,
+              "endOffset": 38055,
+              "count": 44
+            },
+            {
+              "startOffset": 37296,
+              "endOffset": 37303,
+              "count": 0
+            },
+            {
+              "startOffset": 37358,
+              "endOffset": 37362,
+              "count": 0
+            },
+            {
+              "startOffset": 37381,
+              "endOffset": 37385,
+              "count": 0
+            },
+            {
+              "startOffset": 37446,
+              "endOffset": 37450,
+              "count": 0
+            },
+            {
+              "startOffset": 37470,
+              "endOffset": 37474,
+              "count": 0
+            },
+            {
+              "startOffset": 37764,
+              "endOffset": 37780,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "revealHero",
+          "ranges": [
+            {
+              "startOffset": 38266,
+              "endOffset": 38942,
+              "count": 27
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "heroContainer.style.opacity",
+          "ranges": [
+            {
+              "startOffset": 38561,
+              "endOffset": 38611,
+              "count": 27
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "transitionCanvas.style.display",
+          "ranges": [
+            {
+              "startOffset": 38711,
+              "endOffset": 38774,
+              "count": 27
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "beginPullPreview",
+          "ranges": [
+            {
+              "startOffset": 38944,
+              "endOffset": 40302,
+              "count": 17
+            },
+            {
+              "startOffset": 39261,
+              "endOffset": 39276,
+              "count": 16
+            },
+            {
+              "startOffset": 39397,
+              "endOffset": 39993,
+              "count": 16
+            },
+            {
+              "startOffset": 39685,
+              "endOffset": 39704,
+              "count": 0
+            },
+            {
+              "startOffset": 39750,
+              "endOffset": 39770,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "animatePullRelease",
+          "ranges": [
+            {
+              "startOffset": 40304,
+              "endOffset": 41567,
+              "count": 17
+            },
+            {
+              "startOffset": 40574,
+              "endOffset": 40620,
+              "count": 0
+            },
+            {
+              "startOffset": 40659,
+              "endOffset": 40705,
+              "count": 0
+            },
+            {
+              "startOffset": 40822,
+              "endOffset": 40837,
+              "count": 14
+            },
+            {
+              "startOffset": 40845,
+              "endOffset": 40867,
+              "count": 14
+            },
+            {
+              "startOffset": 40874,
+              "endOffset": 40961,
+              "count": 3
+            },
+            {
+              "startOffset": 41014,
+              "endOffset": 41020,
+              "count": 0
+            },
+            {
+              "startOffset": 41043,
+              "endOffset": 41058,
+              "count": 14
+            },
+            {
+              "startOffset": 41068,
+              "endOffset": 41141,
+              "count": 14
+            },
+            {
+              "startOffset": 41150,
+              "endOffset": 41241,
+              "count": 3
+            },
+            {
+              "startOffset": 41389,
+              "endOffset": 41565,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 40901,
+              "endOffset": 40960,
+              "count": 2658
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 41099,
+              "endOffset": 41140,
+              "count": 14728
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 41181,
+              "endOffset": 41240,
+              "count": 2658
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "transition.ctx.ctx",
+          "ranges": [
+            {
+              "startOffset": 41265,
+              "endOffset": 41383,
+              "count": 17
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 41419,
+              "endOffset": 41559,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "runHeroTransition",
+          "ranges": [
+            {
+              "startOffset": 41569,
+              "endOffset": 42742,
+              "count": 10
+            },
+            {
+              "startOffset": 41861,
+              "endOffset": 41866,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 42335,
+              "endOffset": 42581,
+              "count": 10
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "goTo",
+          "ranges": [
+            {
+              "startOffset": 42744,
+              "endOffset": 47490,
+              "count": 9
+            },
+            {
+              "startOffset": 42860,
+              "endOffset": 42886,
+              "count": 0
+            },
+            {
+              "startOffset": 42888,
+              "endOffset": 42895,
+              "count": 0
+            },
+            {
+              "startOffset": 43115,
+              "endOffset": 43141,
+              "count": 0
+            },
+            {
+              "startOffset": 43142,
+              "endOffset": 43165,
+              "count": 0
+            },
+            {
+              "startOffset": 43316,
+              "endOffset": 43323,
+              "count": 1
+            },
+            {
+              "startOffset": 43323,
+              "endOffset": 43348,
+              "count": 8
+            },
+            {
+              "startOffset": 43348,
+              "endOffset": 43549,
+              "count": 0
+            },
+            {
+              "startOffset": 43549,
+              "endOffset": 44062,
+              "count": 8
+            },
+            {
+              "startOffset": 44118,
+              "endOffset": 44125,
+              "count": 8
+            },
+            {
+              "startOffset": 44141,
+              "endOffset": 44145,
+              "count": 8
+            },
+            {
+              "startOffset": 44169,
+              "endOffset": 44182,
+              "count": 8
+            },
+            {
+              "startOffset": 44184,
+              "endOffset": 44283,
+              "count": 8
+            },
+            {
+              "startOffset": 44216,
+              "endOffset": 44233,
+              "count": 7
+            },
+            {
+              "startOffset": 44233,
+              "endOffset": 44261,
+              "count": 1
+            },
+            {
+              "startOffset": 44265,
+              "endOffset": 44277,
+              "count": 0
+            },
+            {
+              "startOffset": 44287,
+              "endOffset": 44584,
+              "count": 8
+            },
+            {
+              "startOffset": 44591,
+              "endOffset": 44597,
+              "count": 0
+            },
+            {
+              "startOffset": 45049,
+              "endOffset": 45085,
+              "count": 8
+            },
+            {
+              "startOffset": 45087,
+              "endOffset": 46118,
+              "count": 8
+            },
+            {
+              "startOffset": 46125,
+              "endOffset": 46197,
+              "count": 0
+            },
+            {
+              "startOffset": 46197,
+              "endOffset": 46432,
+              "count": 8
+            },
+            {
+              "startOffset": 46488,
+              "endOffset": 46495,
+              "count": 8
+            },
+            {
+              "startOffset": 46511,
+              "endOffset": 46515,
+              "count": 8
+            },
+            {
+              "startOffset": 46539,
+              "endOffset": 46550,
+              "count": 8
+            },
+            {
+              "startOffset": 46552,
+              "endOffset": 46649,
+              "count": 8
+            },
+            {
+              "startOffset": 46586,
+              "endOffset": 46601,
+              "count": 7
+            },
+            {
+              "startOffset": 46601,
+              "endOffset": 46625,
+              "count": 0
+            },
+            {
+              "startOffset": 46629,
+              "endOffset": 46641,
+              "count": 0
+            },
+            {
+              "startOffset": 46655,
+              "endOffset": 46704,
+              "count": 8
+            },
+            {
+              "startOffset": 46706,
+              "endOffset": 46869,
+              "count": 0
+            },
+            {
+              "startOffset": 46869,
+              "endOffset": 47031,
+              "count": 8
+            },
+            {
+              "startOffset": 46895,
+              "endOffset": 47031,
+              "count": 0
+            },
+            {
+              "startOffset": 47037,
+              "endOffset": 47488,
+              "count": 8
+            },
+            {
+              "startOffset": 47196,
+              "endOffset": 47484,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onBeforeReveal",
+          "ranges": [
+            {
+              "startOffset": 45205,
+              "endOffset": 46068,
+              "count": 8
+            },
+            {
+              "startOffset": 45300,
+              "endOffset": 45355,
+              "count": 0
+            },
+            {
+              "startOffset": 45804,
+              "endOffset": 45826,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getDesktopNavOptions",
+          "ranges": [
+            {
+              "startOffset": 47492,
+              "endOffset": 47874,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "prevItem",
+          "ranges": [
+            {
+              "startOffset": 47876,
+              "endOffset": 48130,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "nextItem",
+          "ranges": [
+            {
+              "startOffset": 48132,
+              "endOffset": 48386,
+              "count": 2
+            },
+            {
+              "startOffset": 48198,
+              "endOffset": 48262,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "gameNavigateWithTransition",
+          "ranges": [
+            {
+              "startOffset": 48593,
+              "endOffset": 50697,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 50734,
+              "endOffset": 51282,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "runWeakPullTapFallbackIfNeeded",
+          "ranges": [
+            {
+              "startOffset": 51488,
+              "endOffset": 51674,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "samplePullParticles",
+          "ranges": [
+            {
+              "startOffset": 51676,
+              "endOffset": 52907,
+              "count": 17
+            },
+            {
+              "startOffset": 52330,
+              "endOffset": 52891,
+              "count": 1972
+            },
+            {
+              "startOffset": 52395,
+              "endOffset": 52887,
+              "count": 228752
+            },
+            {
+              "startOffset": 52552,
+              "endOffset": 52881,
+              "count": 17386
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "renderPullPreview",
+          "ranges": [
+            {
+              "startOffset": 52909,
+              "endOffset": 56582,
+              "count": 280
+            },
+            {
+              "startOffset": 52990,
+              "endOffset": 52997,
+              "count": 16
+            },
+            {
+              "startOffset": 52997,
+              "endOffset": 53448,
+              "count": 264
+            },
+            {
+              "startOffset": 53448,
+              "endOffset": 53722,
+              "count": 17
+            },
+            {
+              "startOffset": 53722,
+              "endOffset": 53810,
+              "count": 247
+            },
+            {
+              "startOffset": 53810,
+              "endOffset": 53950,
+              "count": 17
+            },
+            {
+              "startOffset": 53950,
+              "endOffset": 54130,
+              "count": 247
+            },
+            {
+              "startOffset": 54130,
+              "endOffset": 54162,
+              "count": 52
+            },
+            {
+              "startOffset": 54163,
+              "endOffset": 54168,
+              "count": 195
+            },
+            {
+              "startOffset": 54210,
+              "endOffset": 54242,
+              "count": 195
+            },
+            {
+              "startOffset": 54243,
+              "endOffset": 54248,
+              "count": 52
+            },
+            {
+              "startOffset": 54477,
+              "endOffset": 54481,
+              "count": 0
+            },
+            {
+              "startOffset": 54671,
+              "endOffset": 54919,
+              "count": 50
+            },
+            {
+              "startOffset": 54919,
+              "endOffset": 55429,
+              "count": 247
+            },
+            {
+              "startOffset": 55429,
+              "endOffset": 56546,
+              "count": 206905
+            },
+            {
+              "startOffset": 55715,
+              "endOffset": 55720,
+              "count": 102585
+            },
+            {
+              "startOffset": 55721,
+              "endOffset": 55726,
+              "count": 104320
+            },
+            {
+              "startOffset": 56546,
+              "endOffset": 56581,
+              "count": 247
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onSlingshotTap",
+          "ranges": [
+            {
+              "startOffset": 56667,
+              "endOffset": 57515,
+              "count": 3
+            },
+            {
+              "startOffset": 56731,
+              "endOffset": 56738,
+              "count": 0
+            },
+            {
+              "startOffset": 56790,
+              "endOffset": 56797,
+              "count": 0
+            },
+            {
+              "startOffset": 56891,
+              "endOffset": 56945,
+              "count": 0
+            },
+            {
+              "startOffset": 56987,
+              "endOffset": 57004,
+              "count": 0
+            },
+            {
+              "startOffset": 57193,
+              "endOffset": 57220,
+              "count": 1
+            },
+            {
+              "startOffset": 57222,
+              "endOffset": 57410,
+              "count": 1
+            },
+            {
+              "startOffset": 57331,
+              "endOffset": 57394,
+              "count": 0
+            },
+            {
+              "startOffset": 57410,
+              "endOffset": 57514,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onSlingshotArm",
+          "ranges": [
+            {
+              "startOffset": 57517,
+              "endOffset": 57655,
+              "count": 21
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "assignPullFromPromise",
+          "ranges": [
+            {
+              "startOffset": 57823,
+              "endOffset": 58079,
+              "count": 17
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 57912,
+              "endOffset": 58022,
+              "count": 17
+            },
+            {
+              "startOffset": 57961,
+              "endOffset": 57973,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 58035,
+              "endOffset": 58045,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "assignPullToPromise",
+          "ranges": [
+            {
+              "startOffset": 58081,
+              "endOffset": 58329,
+              "count": 17
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 58168,
+              "endOffset": 58274,
+              "count": 17
+            },
+            {
+              "startOffset": 58215,
+              "endOffset": 58227,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 58287,
+              "endOffset": 58297,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "onSlingshotLock",
+          "ranges": [
+            {
+              "startOffset": 58331,
+              "endOffset": 63681,
+              "count": 17
+            },
+            {
+              "startOffset": 58437,
+              "endOffset": 59262,
+              "count": 0
+            },
+            {
+              "startOffset": 59385,
+              "endOffset": 61305,
+              "count": 0
+            },
+            {
+              "startOffset": 61426,
+              "endOffset": 61472,
+              "count": 14
+            },
+            {
+              "startOffset": 61477,
+              "endOffset": 61523,
+              "count": 3
+            },
+            {
+              "startOffset": 61560,
+              "endOffset": 61573,
+              "count": 0
+            },
+            {
+              "startOffset": 62423,
+              "endOffset": 62440,
+              "count": 10
+            },
+            {
+              "startOffset": 62440,
+              "endOffset": 62468,
+              "count": 1
+            },
+            {
+              "startOffset": 62472,
+              "endOffset": 62484,
+              "count": 0
+            },
+            {
+              "startOffset": 62743,
+              "endOffset": 62804,
+              "count": 2
+            },
+            {
+              "startOffset": 62805,
+              "endOffset": 62830,
+              "count": 1
+            },
+            {
+              "startOffset": 62831,
+              "endOffset": 62912,
+              "count": 1
+            },
+            {
+              "startOffset": 62917,
+              "endOffset": 62964,
+              "count": 1
+            },
+            {
+              "startOffset": 63205,
+              "endOffset": 63287,
+              "count": 15
+            },
+            {
+              "startOffset": 63564,
+              "endOffset": 63679,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 60370,
+              "endOffset": 60790,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 60885,
+              "endOffset": 61163,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onSlingshotPull",
+          "ranges": [
+            {
+              "startOffset": 63683,
+              "endOffset": 63818,
+              "count": 263
+            },
+            {
+              "startOffset": 63760,
+              "endOffset": 63767,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onSlingshotRelease",
+          "ranges": [
+            {
+              "startOffset": 63820,
+              "endOffset": 68943,
+              "count": 17
+            },
+            {
+              "startOffset": 63894,
+              "endOffset": 63901,
+              "count": 0
+            },
+            {
+              "startOffset": 64015,
+              "endOffset": 65458,
+              "count": 0
+            },
+            {
+              "startOffset": 65506,
+              "endOffset": 65584,
+              "count": 0
+            },
+            {
+              "startOffset": 65806,
+              "endOffset": 65856,
+              "count": 0
+            },
+            {
+              "startOffset": 65891,
+              "endOffset": 65931,
+              "count": 0
+            },
+            {
+              "startOffset": 66080,
+              "endOffset": 66106,
+              "count": 1
+            },
+            {
+              "startOffset": 66107,
+              "endOffset": 66132,
+              "count": 1
+            },
+            {
+              "startOffset": 66730,
+              "endOffset": 66780,
+              "count": 0
+            },
+            {
+              "startOffset": 67190,
+              "endOffset": 67247,
+              "count": 15
+            },
+            {
+              "startOffset": 67254,
+              "endOffset": 67260,
+              "count": 2
+            },
+            {
+              "startOffset": 67357,
+              "endOffset": 67420,
+              "count": 15
+            },
+            {
+              "startOffset": 67421,
+              "endOffset": 67464,
+              "count": 15
+            },
+            {
+              "startOffset": 67533,
+              "endOffset": 67572,
+              "count": 1
+            },
+            {
+              "startOffset": 67679,
+              "endOffset": 67701,
+              "count": 0
+            },
+            {
+              "startOffset": 68353,
+              "endOffset": 68368,
+              "count": 11
+            },
+            {
+              "startOffset": 68368,
+              "endOffset": 68392,
+              "count": 2
+            },
+            {
+              "startOffset": 68396,
+              "endOffset": 68408,
+              "count": 0
+            },
+            {
+              "startOffset": 68547,
+              "endOffset": 68835,
+              "count": 0
+            },
+            {
+              "startOffset": 68840,
+              "endOffset": 68941,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onSlingshotCancel",
+          "ranges": [
+            {
+              "startOffset": 68945,
+              "endOffset": 69168,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "cancelSlingshot",
+          "ranges": [
+            {
+              "startOffset": 69170,
+              "endOffset": 70017,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "cleanupSlingshotPull",
+          "ranges": [
+            {
+              "startOffset": 70019,
+              "endOffset": 70574,
+              "count": 17
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "17",
+      "url": "http://localhost:8766/js/spa/adapterLoader.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 689,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "createAdapterLoader",
+          "ranges": [
+            {
+              "startOffset": 7,
+              "endOffset": 688,
+              "count": 1
+            },
+            {
+              "startOffset": 114,
+              "endOffset": 172,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "loadModule",
+          "ranges": [
+            {
+              "startOffset": 60,
+              "endOffset": 92,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "load",
+          "ranges": [
+            {
+              "startOffset": 203,
+              "endOffset": 666,
+              "count": 2
+            },
+            {
+              "startOffset": 252,
+              "endOffset": 264,
+              "count": 0
+            },
+            {
+              "startOffset": 296,
+              "endOffset": 590,
+              "count": 1
+            },
+            {
+              "startOffset": 590,
+              "endOffset": 662,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 350,
+              "endOffset": 501,
+              "count": 1
+            },
+            {
+              "startOffset": 406,
+              "endOffset": 470,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "18",
+      "url": "http://localhost:8766/js/spa/rasterizeHero.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 15592,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "spaDebug",
+          "ranges": [
+            {
+              "startOffset": 387,
+              "endOffset": 458,
+              "count": 108
+            },
+            {
+              "startOffset": 433,
+              "endOffset": 456,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getSizedTextCanvas",
+          "ranges": [
+            {
+              "startOffset": 563,
+              "endOffset": 1011,
+              "count": 9
+            },
+            {
+              "startOffset": 722,
+              "endOffset": 726,
+              "count": 0
+            },
+            {
+              "startOffset": 845,
+              "endOffset": 849,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getFallbackTextCanvas",
+          "ranges": [
+            {
+              "startOffset": 1013,
+              "endOffset": 1481,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "parsePixelValue",
+          "ranges": [
+            {
+              "startOffset": 1483,
+              "endOffset": 1635,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "drawTextWithLetterSpacing",
+          "ranges": [
+            {
+              "startOffset": 1637,
+              "endOffset": 2100,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "wrapTextLines",
+          "ranges": [
+            {
+              "startOffset": 2102,
+              "endOffset": 2752,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "copyComputedStyle",
+          "ranges": [
+            {
+              "startOffset": 2754,
+              "endOffset": 3048,
+              "count": 27
+            },
+            {
+              "startOffset": 2904,
+              "endOffset": 3046,
+              "count": 13095
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "inlineComputedStyles",
+          "ranges": [
+            {
+              "startOffset": 3050,
+              "endOffset": 3592,
+              "count": 27
+            },
+            {
+              "startOffset": 3345,
+              "endOffset": 3590,
+              "count": 18
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "heroElementHasCanvas",
+          "ranges": [
+            {
+              "startOffset": 3594,
+              "endOffset": 3724,
+              "count": 9
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "compositeCanvasChildren",
+          "ranges": [
+            {
+              "startOffset": 3726,
+              "endOffset": 4513,
+              "count": 9
+            },
+            {
+              "startOffset": 3868,
+              "endOffset": 3875,
+              "count": 2
+            },
+            {
+              "startOffset": 3875,
+              "endOffset": 4512,
+              "count": 7
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 4076,
+              "endOffset": 4509,
+              "count": 7
+            },
+            {
+              "startOffset": 4140,
+              "endOffset": 4147,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "drawTextElementViaSvg",
+          "ranges": [
+            {
+              "startOffset": 4515,
+              "endOffset": 6512,
+              "count": 9
+            },
+            {
+              "startOffset": 4826,
+              "endOffset": 4899,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "img.onload",
+          "ranges": [
+            {
+              "startOffset": 5827,
+              "endOffset": 6348,
+              "count": 9
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "img.onerror",
+          "ranges": [
+            {
+              "startOffset": 6366,
+              "endOffset": 6434,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "drawTextElement",
+          "ranges": [
+            {
+              "startOffset": 6514,
+              "endOffset": 7756,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "cropToContent",
+          "ranges": [
+            {
+              "startOffset": 7820,
+              "endOffset": 9265,
+              "count": 2
+            },
+            {
+              "startOffset": 8138,
+              "endOffset": 8430,
+              "count": 704
+            },
+            {
+              "startOffset": 8176,
+              "endOffset": 8426,
+              "count": 473088
+            },
+            {
+              "startOffset": 8247,
+              "endOffset": 8420,
+              "count": 6658
+            },
+            {
+              "startOffset": 8307,
+              "endOffset": 8316,
+              "count": 17
+            },
+            {
+              "startOffset": 8339,
+              "endOffset": 8348,
+              "count": 120
+            },
+            {
+              "startOffset": 8371,
+              "endOffset": 8380,
+              "count": 2
+            },
+            {
+              "startOffset": 8403,
+              "endOffset": 8412,
+              "count": 64
+            },
+            {
+              "startOffset": 8445,
+              "endOffset": 8581,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "rasterizeHero",
+          "ranges": [
+            {
+              "startOffset": 9724,
+              "endOffset": 15591,
+              "count": 54
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 9776,
+              "endOffset": 15587,
+              "count": 54
+            },
+            {
+              "startOffset": 9846,
+              "endOffset": 9891,
+              "count": 9
+            },
+            {
+              "startOffset": 9898,
+              "endOffset": 9932,
+              "count": 9
+            },
+            {
+              "startOffset": 9939,
+              "endOffset": 10047,
+              "count": 45
+            },
+            {
+              "startOffset": 9970,
+              "endOffset": 10004,
+              "count": 0
+            },
+            {
+              "startOffset": 10091,
+              "endOffset": 10124,
+              "count": 45
+            },
+            {
+              "startOffset": 10169,
+              "endOffset": 10204,
+              "count": 45
+            },
+            {
+              "startOffset": 11815,
+              "endOffset": 12299,
+              "count": 23
+            },
+            {
+              "startOffset": 12299,
+              "endOffset": 15583,
+              "count": 31
+            },
+            {
+              "startOffset": 12334,
+              "endOffset": 13986,
+              "count": 22
+            },
+            {
+              "startOffset": 12534,
+              "endOffset": 12620,
+              "count": 0
+            },
+            {
+              "startOffset": 13276,
+              "endOffset": 13488,
+              "count": 0
+            },
+            {
+              "startOffset": 13489,
+              "endOffset": 13494,
+              "count": 0
+            },
+            {
+              "startOffset": 13753,
+              "endOffset": 13775,
+              "count": 0
+            },
+            {
+              "startOffset": 13776,
+              "endOffset": 13799,
+              "count": 0
+            },
+            {
+              "startOffset": 13801,
+              "endOffset": 13986,
+              "count": 0
+            },
+            {
+              "startOffset": 13986,
+              "endOffset": 15583,
+              "count": 9
+            },
+            {
+              "startOffset": 14113,
+              "endOffset": 14189,
+              "count": 0
+            },
+            {
+              "startOffset": 15172,
+              "endOffset": 15583,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "finish",
+          "ranges": [
+            {
+              "startOffset": 10251,
+              "endOffset": 11337,
+              "count": 54
+            },
+            {
+              "startOffset": 10600,
+              "endOffset": 11011,
+              "count": 52
+            },
+            {
+              "startOffset": 11011,
+              "endOffset": 11336,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "drawCenteredImage",
+          "ranges": [
+            {
+              "startOffset": 11344,
+              "endOffset": 11784,
+              "count": 45
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "img.onload",
+          "ranges": [
+            {
+              "startOffset": 11936,
+              "endOffset": 12175,
+              "count": 23
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "img.onerror",
+          "ranges": [
+            {
+              "startOffset": 12197,
+              "endOffset": 12266,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 14340,
+              "endOffset": 14583,
+              "count": 9
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 14593,
+              "endOffset": 15157,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        }
+      ]
+    },
+    {
+      "scriptId": "19",
+      "url": "http://localhost:8766/js/spa/sharedEconomy.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 2404,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "emptyLedger",
+          "ranges": [
+            {
+              "startOffset": 122,
+              "endOffset": 203,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "readLedger",
+          "ranges": [
+            {
+              "startOffset": 205,
+              "endOffset": 492,
+              "count": 28
+            },
+            {
+              "startOffset": 405,
+              "endOffset": 426,
+              "count": 0
+            },
+            {
+              "startOffset": 449,
+              "endOffset": 490,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "snapshot",
+          "ranges": [
+            {
+              "startOffset": 494,
+              "endOffset": 616,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "commit",
+          "ranges": [
+            {
+              "startOffset": 618,
+              "endOffset": 789,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "record",
+          "ranges": [
+            {
+              "startOffset": 791,
+              "endOffset": 1346,
+              "count": 27
+            },
+            {
+              "startOffset": 927,
+              "endOffset": 940,
+              "count": 0
+            },
+            {
+              "startOffset": 1031,
+              "endOffset": 1061,
+              "count": 0
+            },
+            {
+              "startOffset": 1076,
+              "endOffset": 1345,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 1003,
+              "endOffset": 1029,
+              "count": 158
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getSnapshot",
+          "ranges": [
+            {
+              "startOffset": 1411,
+              "endOffset": 1427,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "award",
+          "ranges": [
+            {
+              "startOffset": 1438,
+              "endOffset": 1552,
+              "count": 27
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "spend",
+          "ranges": [
+            {
+              "startOffset": 1563,
+              "endOffset": 1679,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "subscribe",
+          "ranges": [
+            {
+              "startOffset": 1683,
+              "endOffset": 1905,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "handler",
+          "ranges": [
+            {
+              "startOffset": 1725,
+              "endOffset": 1758,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 1847,
+              "endOffset": 1900,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "awardDiscovery",
+          "ranges": [
+            {
+              "startOffset": 1963,
+              "endOffset": 2145,
+              "count": 27
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "mountEconomyHud",
+          "ranges": [
+            {
+              "startOffset": 2154,
+              "endOffset": 2403,
+              "count": 1
+            },
+            {
+              "startOffset": 2206,
+              "endOffset": 2222,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "IndrolendEconomy.subscribe.balance.balance",
+          "ranges": [
+            {
+              "startOffset": 2213,
+              "endOffset": 2221,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 2259,
+              "endOffset": 2399,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "20",
+      "url": "http://localhost:8766/js/spa/particleTransitionEngine.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 10659,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "sampleParticles",
+          "ranges": [
+            {
+              "startOffset": 418,
+              "endOffset": 1489,
+              "count": 37
+            },
+            {
+              "startOffset": 508,
+              "endOffset": 563,
+              "count": 1
+            },
+            {
+              "startOffset": 627,
+              "endOffset": 655,
+              "count": 33
+            },
+            {
+              "startOffset": 657,
+              "endOffset": 718,
+              "count": 6
+            },
+            {
+              "startOffset": 1158,
+              "endOffset": 1470,
+              "count": 4440
+            },
+            {
+              "startOffset": 1217,
+              "endOffset": 1466,
+              "count": 613788
+            },
+            {
+              "startOffset": 1378,
+              "endOffset": 1460,
+              "count": 67840
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "shuffle",
+          "ranges": [
+            {
+              "startOffset": 1491,
+              "endOffset": 1700,
+              "count": 37
+            },
+            {
+              "startOffset": 1587,
+              "endOffset": 1684,
+              "count": 217960
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "parseRgba",
+          "ranges": [
+            {
+              "startOffset": 1702,
+              "endOffset": 1922,
+              "count": 246266
+            },
+            {
+              "startOffset": 1811,
+              "endOffset": 1837,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "lerpColor",
+          "ranges": [
+            {
+              "startOffset": 1924,
+              "endOffset": 2254,
+              "count": 3451390
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "easeOutBack",
+          "ranges": [
+            {
+              "startOffset": 2256,
+              "endOffset": 2406,
+              "count": 835
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "sampleByCoverage",
+          "ranges": [
+            {
+              "startOffset": 2408,
+              "endOffset": 2673,
+              "count": 37
+            },
+            {
+              "startOffset": 2483,
+              "endOffset": 2493,
+              "count": 0
+            },
+            {
+              "startOffset": 2550,
+              "endOffset": 2653,
+              "count": 217997
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "transition",
+          "ranges": [
+            {
+              "startOffset": 3022,
+              "endOffset": 6393,
+              "count": 10
+            },
+            {
+              "startOffset": 3154,
+              "endOffset": 3231,
+              "count": 0
+            },
+            {
+              "startOffset": 3269,
+              "endOffset": 3340,
+              "count": 0
+            },
+            {
+              "startOffset": 3648,
+              "endOffset": 3659,
+              "count": 0
+            },
+            {
+              "startOffset": 3728,
+              "endOffset": 3733,
+              "count": 0
+            },
+            {
+              "startOffset": 3796,
+              "endOffset": 3801,
+              "count": 0
+            },
+            {
+              "startOffset": 3954,
+              "endOffset": 3960,
+              "count": 0
+            },
+            {
+              "startOffset": 4367,
+              "endOffset": 4383,
+              "count": 0
+            },
+            {
+              "startOffset": 4452,
+              "endOffset": 4470,
+              "count": 0
+            },
+            {
+              "startOffset": 4590,
+              "endOffset": 4593,
+              "count": 0
+            },
+            {
+              "startOffset": 4755,
+              "endOffset": 5228,
+              "count": 94864
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "safeComplete",
+          "ranges": [
+            {
+              "startOffset": 4021,
+              "endOffset": 4155,
+              "count": 10
+            },
+            {
+              "startOffset": 4066,
+              "endOffset": 4073,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "animate",
+          "ranges": [
+            {
+              "startOffset": 5256,
+              "endOffset": 6361,
+              "count": 445
+            },
+            {
+              "startOffset": 5312,
+              "endOffset": 5436,
+              "count": 0
+            },
+            {
+              "startOffset": 5457,
+              "endOffset": 5472,
+              "count": 10
+            },
+            {
+              "startOffset": 5573,
+              "endOffset": 5890,
+              "count": 166
+            },
+            {
+              "startOffset": 5647,
+              "endOffset": 5846,
+              "count": 1556224
+            },
+            {
+              "startOffset": 5890,
+              "endOffset": 6357,
+              "count": 279
+            },
+            {
+              "startOffset": 5920,
+              "endOffset": 6322,
+              "count": 269
+            },
+            {
+              "startOffset": 6054,
+              "endOffset": 6278,
+              "count": 2509296
+            },
+            {
+              "startOffset": 6322,
+              "endOffset": 6357,
+              "count": 10
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "transitionFromPull",
+          "ranges": [
+            {
+              "startOffset": 6965,
+              "endOffset": 10658,
+              "count": 17
+            },
+            {
+              "startOffset": 7547,
+              "endOffset": 7584,
+              "count": 0
+            },
+            {
+              "startOffset": 7683,
+              "endOffset": 7720,
+              "count": 0
+            },
+            {
+              "startOffset": 8573,
+              "endOffset": 9009,
+              "count": 28269
+            },
+            {
+              "startOffset": 8744,
+              "endOffset": 8752,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "safeComplete",
+          "ranges": [
+            {
+              "startOffset": 7360,
+              "endOffset": 7494,
+              "count": 17
+            },
+            {
+              "startOffset": 7405,
+              "endOffset": 7412,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "animate",
+          "ranges": [
+            {
+              "startOffset": 9037,
+              "endOffset": 10622,
+              "count": 737
+            },
+            {
+              "startOffset": 9093,
+              "endOffset": 9217,
+              "count": 0
+            },
+            {
+              "startOffset": 9238,
+              "endOffset": 9253,
+              "count": 17
+            },
+            {
+              "startOffset": 9375,
+              "endOffset": 9941,
+              "count": 171
+            },
+            {
+              "startOffset": 9606,
+              "endOffset": 9897,
+              "count": 284265
+            },
+            {
+              "startOffset": 9941,
+              "endOffset": 10618,
+              "count": 566
+            },
+            {
+              "startOffset": 10100,
+              "endOffset": 10103,
+              "count": 0
+            },
+            {
+              "startOffset": 10242,
+              "endOffset": 10506,
+              "count": 942094
+            },
+            {
+              "startOffset": 10524,
+              "endOffset": 10573,
+              "count": 549
+            },
+            {
+              "startOffset": 10573,
+              "endOffset": 10612,
+              "count": 17
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "21",
+      "url": "http://localhost:8766/js/spa/slingshotGesture.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 6558,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "initSlingshot",
+          "ranges": [
+            {
+              "startOffset": 623,
+              "endOffset": 6557,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "clamp",
+          "ranges": [
+            {
+              "startOffset": 983,
+              "endOffset": 1056,
+              "count": 280
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "dist",
+          "ranges": [
+            {
+              "startOffset": 1060,
+              "endOffset": 1128,
+              "count": 401
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "addWindowListeners",
+          "ranges": [
+            {
+              "startOffset": 1352,
+              "endOffset": 1576,
+              "count": 21
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "removeWindowListeners",
+          "ranges": [
+            {
+              "startOffset": 1580,
+              "endOffset": 1816,
+              "count": 21
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "handlePointerDown",
+          "ranges": [
+            {
+              "startOffset": 1820,
+              "endOffset": 2841,
+              "count": 38
+            },
+            {
+              "startOffset": 1878,
+              "endOffset": 1885,
+              "count": 0
+            },
+            {
+              "startOffset": 1939,
+              "endOffset": 1946,
+              "count": 1
+            },
+            {
+              "startOffset": 1946,
+              "endOffset": 2113,
+              "count": 37
+            },
+            {
+              "startOffset": 2120,
+              "endOffset": 2141,
+              "count": 16
+            },
+            {
+              "startOffset": 2141,
+              "endOffset": 2682,
+              "count": 21
+            },
+            {
+              "startOffset": 2682,
+              "endOffset": 2724,
+              "count": 0
+            },
+            {
+              "startOffset": 2724,
+              "endOffset": 2837,
+              "count": 21
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "handlePointerMove",
+          "ranges": [
+            {
+              "startOffset": 2845,
+              "endOffset": 4510,
+              "count": 401
+            },
+            {
+              "startOffset": 2912,
+              "endOffset": 2919,
+              "count": 0
+            },
+            {
+              "startOffset": 2946,
+              "endOffset": 2967,
+              "count": 263
+            },
+            {
+              "startOffset": 2969,
+              "endOffset": 2976,
+              "count": 0
+            },
+            {
+              "startOffset": 3127,
+              "endOffset": 4179,
+              "count": 138
+            },
+            {
+              "startOffset": 3162,
+              "endOffset": 3169,
+              "count": 121
+            },
+            {
+              "startOffset": 3169,
+              "endOffset": 3297,
+              "count": 17
+            },
+            {
+              "startOffset": 3279,
+              "endOffset": 3287,
+              "count": 14
+            },
+            {
+              "startOffset": 3288,
+              "endOffset": 3296,
+              "count": 3
+            },
+            {
+              "startOffset": 3298,
+              "endOffset": 3326,
+              "count": 0
+            },
+            {
+              "startOffset": 3527,
+              "endOffset": 3820,
+              "count": 17
+            },
+            {
+              "startOffset": 3752,
+              "endOffset": 3812,
+              "count": 0
+            },
+            {
+              "startOffset": 3820,
+              "endOffset": 3846,
+              "count": 17
+            },
+            {
+              "startOffset": 3846,
+              "endOffset": 4159,
+              "count": 0
+            },
+            {
+              "startOffset": 4159,
+              "endOffset": 4179,
+              "count": 17
+            },
+            {
+              "startOffset": 4179,
+              "endOffset": 4506,
+              "count": 263
+            },
+            {
+              "startOffset": 4451,
+              "endOffset": 4500,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "finalize",
+          "ranges": [
+            {
+              "startOffset": 4514,
+              "endOffset": 5799,
+              "count": 21
+            },
+            {
+              "startOffset": 4590,
+              "endOffset": 4597,
+              "count": 0
+            },
+            {
+              "startOffset": 4624,
+              "endOffset": 4631,
+              "count": 0
+            },
+            {
+              "startOffset": 5063,
+              "endOffset": 5470,
+              "count": 4
+            },
+            {
+              "startOffset": 5088,
+              "endOffset": 5212,
+              "count": 0
+            },
+            {
+              "startOffset": 5343,
+              "endOffset": 5373,
+              "count": 3
+            },
+            {
+              "startOffset": 5375,
+              "endOffset": 5442,
+              "count": 3
+            },
+            {
+              "startOffset": 5404,
+              "endOffset": 5432,
+              "count": 0
+            },
+            {
+              "startOffset": 5470,
+              "endOffset": 5795,
+              "count": 17
+            },
+            {
+              "startOffset": 5651,
+              "endOffset": 5789,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "handlePointerUp",
+          "ranges": [
+            {
+              "startOffset": 5803,
+              "endOffset": 5854,
+              "count": 21
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "handlePointerCancel",
+          "ranges": [
+            {
+              "startOffset": 5857,
+              "endOffset": 5911,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "destroy",
+          "ranges": [
+            {
+              "startOffset": 6137,
+              "endOffset": 6550,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        }
+      ]
+    },
+    {
+      "scriptId": "22",
+      "url": "http://localhost:8766/examples/indrolend/content.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 2092,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "23",
+      "url": "http://localhost:8766/js/spa/contentModel.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 2819,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "assertIdentifier",
+          "ranges": [
+            {
+              "startOffset": 70,
+              "endOffset": 269,
+              "count": 16
+            },
+            {
+              "startOffset": 191,
+              "endOffset": 267,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "deepFreeze",
+          "ranges": [
+            {
+              "startOffset": 271,
+              "endOffset": 478,
+              "count": 94
+            },
+            {
+              "startOffset": 342,
+              "endOffset": 367,
+              "count": 33
+            },
+            {
+              "startOffset": 369,
+              "endOffset": 382,
+              "count": 61
+            },
+            {
+              "startOffset": 382,
+              "endOffset": 427,
+              "count": 33
+            },
+            {
+              "startOffset": 427,
+              "endOffset": 445,
+              "count": 93
+            },
+            {
+              "startOffset": 445,
+              "endOffset": 477,
+              "count": 33
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "defineContent",
+          "ranges": [
+            {
+              "startOffset": 487,
+              "endOffset": 2818,
+              "count": 1
+            },
+            {
+              "startOffset": 579,
+              "endOffset": 653,
+              "count": 0
+            },
+            {
+              "startOffset": 779,
+              "endOffset": 2784,
+              "count": 5
+            },
+            {
+              "startOffset": 882,
+              "endOffset": 941,
+              "count": 0
+            },
+            {
+              "startOffset": 1042,
+              "endOffset": 1119,
+              "count": 0
+            },
+            {
+              "startOffset": 1189,
+              "endOffset": 1278,
+              "count": 0
+            },
+            {
+              "startOffset": 1349,
+              "endOffset": 2780,
+              "count": 10
+            },
+            {
+              "startOffset": 1445,
+              "endOffset": 1512,
+              "count": 0
+            },
+            {
+              "startOffset": 1605,
+              "endOffset": 1694,
+              "count": 0
+            },
+            {
+              "startOffset": 1764,
+              "endOffset": 1868,
+              "count": 0
+            },
+            {
+              "startOffset": 1905,
+              "endOffset": 1942,
+              "count": 2
+            },
+            {
+              "startOffset": 1944,
+              "endOffset": 2037,
+              "count": 0
+            },
+            {
+              "startOffset": 2075,
+              "endOffset": 2111,
+              "count": 8
+            },
+            {
+              "startOffset": 2113,
+              "endOffset": 2206,
+              "count": 0
+            },
+            {
+              "startOffset": 2231,
+              "endOffset": 2774,
+              "count": 1
+            },
+            {
+              "startOffset": 2364,
+              "endOffset": 2428,
+              "count": 0
+            },
+            {
+              "startOffset": 2660,
+              "endOffset": 2766,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 2597,
+              "endOffset": 2657,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "24",
+      "url": "http://localhost:8766/js/vendor/gifler.min.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 10223,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e",
+          "ranges": [
+            {
+              "startOffset": 75,
+              "endOffset": 511,
+              "count": 1
+            },
+            {
+              "startOffset": 465,
+              "endOffset": 474,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "i",
+          "ranges": [
+            {
+              "startOffset": 93,
+              "endOffset": 429,
+              "count": 2
+            },
+            {
+              "startOffset": 128,
+              "endOffset": 295,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 342,
+              "endOffset": 387,
+              "count": 1
+            },
+            {
+              "startOffset": 383,
+              "endOffset": 385,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "1",
+          "ranges": [
+            {
+              "startOffset": 516,
+              "endOffset": 6433,
+              "count": 1
+            },
+            {
+              "startOffset": 6422,
+              "endOffset": 6432,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "n",
+          "ranges": [
+            {
+              "startOffset": 532,
+              "endOffset": 2662,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "i",
+          "ranges": [
+            {
+              "startOffset": 2662,
+              "endOffset": 3150,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "a",
+          "ranges": [
+            {
+              "startOffset": 3150,
+              "endOffset": 5747,
+              "count": 46
+            },
+            {
+              "startOffset": 3260,
+              "endOffset": 3295,
+              "count": 0
+            },
+            {
+              "startOffset": 3477,
+              "endOffset": 3489,
+              "count": 4348
+            },
+            {
+              "startOffset": 3491,
+              "endOffset": 4547,
+              "count": 4348
+            },
+            {
+              "startOffset": 3506,
+              "endOffset": 4094,
+              "count": 2176
+            },
+            {
+              "startOffset": 3529,
+              "endOffset": 3807,
+              "count": 48
+            },
+            {
+              "startOffset": 3562,
+              "endOffset": 3720,
+              "count": 46
+            },
+            {
+              "startOffset": 3721,
+              "endOffset": 3750,
+              "count": 46
+            },
+            {
+              "startOffset": 3750,
+              "endOffset": 3801,
+              "count": 2
+            },
+            {
+              "startOffset": 3767,
+              "endOffset": 3801,
+              "count": 4
+            },
+            {
+              "startOffset": 3790,
+              "endOffset": 3801,
+              "count": 2
+            },
+            {
+              "startOffset": 3807,
+              "endOffset": 3963,
+              "count": 2126
+            },
+            {
+              "startOffset": 3842,
+              "endOffset": 3883,
+              "count": 0
+            },
+            {
+              "startOffset": 3933,
+              "endOffset": 3943,
+              "count": 0
+            },
+            {
+              "startOffset": 3963,
+              "endOffset": 4019,
+              "count": 2
+            },
+            {
+              "startOffset": 3979,
+              "endOffset": 4013,
+              "count": 4
+            },
+            {
+              "startOffset": 4002,
+              "endOffset": 4013,
+              "count": 2
+            },
+            {
+              "startOffset": 4019,
+              "endOffset": 4087,
+              "count": 0
+            },
+            {
+              "startOffset": 4094,
+              "endOffset": 4471,
+              "count": 2126
+            },
+            {
+              "startOffset": 4236,
+              "endOffset": 4257,
+              "count": 0
+            },
+            {
+              "startOffset": 4275,
+              "endOffset": 4309,
+              "count": 26188
+            },
+            {
+              "startOffset": 4298,
+              "endOffset": 4304,
+              "count": 2126
+            },
+            {
+              "startOffset": 4304,
+              "endOffset": 4309,
+              "count": 24062
+            },
+            {
+              "startOffset": 4471,
+              "endOffset": 4490,
+              "count": 46
+            },
+            {
+              "startOffset": 4490,
+              "endOffset": 4546,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "numFrames",
+          "ranges": [
+            {
+              "startOffset": 4562,
+              "endOffset": 4589,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "loopCount",
+          "ranges": [
+            {
+              "startOffset": 4605,
+              "endOffset": 4625,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "frameInfo",
+          "ranges": [
+            {
+              "startOffset": 4641,
+              "endOffset": 4718,
+              "count": 4252
+            },
+            {
+              "startOffset": 4673,
+              "endOffset": 4706,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "decodeAndBlitFrameBGRA",
+          "ranges": [
+            {
+              "startOffset": 4747,
+              "endOffset": 5232,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "decodeAndBlitFrameRGBA",
+          "ranges": [
+            {
+              "startOffset": 5261,
+              "endOffset": 5746,
+              "count": 2126
+            },
+            {
+              "startOffset": 5414,
+              "endOffset": 5423,
+              "count": 0
+            },
+            {
+              "startOffset": 5518,
+              "endOffset": 5530,
+              "count": 0
+            },
+            {
+              "startOffset": 5566,
+              "endOffset": 5745,
+              "count": 36600718
+            },
+            {
+              "startOffset": 5586,
+              "endOffset": 5645,
+              "count": 297192
+            },
+            {
+              "startOffset": 5602,
+              "endOffset": 5644,
+              "count": 0
+            },
+            {
+              "startOffset": 5652,
+              "endOffset": 5657,
+              "count": 10768572
+            },
+            {
+              "startOffset": 5657,
+              "endOffset": 5741,
+              "count": 25832146
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "o",
+          "ranges": [
+            {
+              "startOffset": 5747,
+              "endOffset": 6390,
+              "count": 2126
+            },
+            {
+              "startOffset": 5873,
+              "endOffset": 6316,
+              "count": 4355560
+            },
+            {
+              "startOffset": 5883,
+              "endOffset": 5890,
+              "count": 5859214
+            },
+            {
+              "startOffset": 5892,
+              "endOffset": 5929,
+              "count": 5857884
+            },
+            {
+              "startOffset": 5915,
+              "endOffset": 5924,
+              "count": 24062
+            },
+            {
+              "startOffset": 5924,
+              "endOffset": 5928,
+              "count": 5833822
+            },
+            {
+              "startOffset": 5936,
+              "endOffset": 5942,
+              "count": 0
+            },
+            {
+              "startOffset": 5972,
+              "endOffset": 6281,
+              "count": 4353106
+            },
+            {
+              "startOffset": 5982,
+              "endOffset": 5988,
+              "count": 2126
+            },
+            {
+              "startOffset": 5988,
+              "endOffset": 6001,
+              "count": 4350980
+            },
+            {
+              "startOffset": 6001,
+              "endOffset": 6003,
+              "count": 3737548
+            },
+            {
+              "startOffset": 6003,
+              "endOffset": 6005,
+              "count": 613432
+            },
+            {
+              "startOffset": 6019,
+              "endOffset": 6033,
+              "count": 31636306
+            },
+            {
+              "startOffset": 6033,
+              "endOffset": 6053,
+              "count": 4350980
+            },
+            {
+              "startOffset": 6053,
+              "endOffset": 6055,
+              "count": 613432
+            },
+            {
+              "startOffset": 6055,
+              "endOffset": 6057,
+              "count": 3737548
+            },
+            {
+              "startOffset": 6066,
+              "endOffset": 6135,
+              "count": 0
+            },
+            {
+              "startOffset": 6135,
+              "endOffset": 6166,
+              "count": 4350980
+            },
+            {
+              "startOffset": 6166,
+              "endOffset": 6178,
+              "count": 613432
+            },
+            {
+              "startOffset": 6188,
+              "endOffset": 6214,
+              "count": 31636306
+            },
+            {
+              "startOffset": 6214,
+              "endOffset": 6222,
+              "count": 4350980
+            },
+            {
+              "startOffset": 6222,
+              "endOffset": 6276,
+              "count": 4348526
+            },
+            {
+              "startOffset": 6253,
+              "endOffset": 6259,
+              "count": 5420
+            },
+            {
+              "startOffset": 6259,
+              "endOffset": 6275,
+              "count": 5092
+            },
+            {
+              "startOffset": 6281,
+              "endOffset": 6315,
+              "count": 2454
+            },
+            {
+              "startOffset": 6328,
+              "endOffset": 6387,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "2.omggif",
+          "ranges": [
+            {
+              "startOffset": 6441,
+              "endOffset": 10200,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "u",
+          "ranges": [
+            {
+              "startOffset": 6477,
+              "endOffset": 6538,
+              "count": 138
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 6498,
+              "endOffset": 6537,
+              "count": 200275
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "h",
+          "ranges": [
+            {
+              "startOffset": 6565,
+              "endOffset": 6976,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "get",
+          "ranges": [
+            {
+              "startOffset": 6674,
+              "endOffset": 6721,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "animate",
+          "ranges": [
+            {
+              "startOffset": 6730,
+              "endOffset": 6829,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 6773,
+              "endOffset": 6813,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "frames",
+          "ranges": [
+            {
+              "startOffset": 6837,
+              "endOffset": 6974,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "f",
+          "ranges": [
+            {
+              "startOffset": 6979,
+              "endOffset": 7065,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 6998,
+              "endOffset": 7064,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "s",
+          "ranges": [
+            {
+              "startOffset": 7068,
+              "endOffset": 7336,
+              "count": 46
+            },
+            {
+              "startOffset": 7109,
+              "endOffset": 7178,
+              "count": 0
+            },
+            {
+              "startOffset": 7179,
+              "endOffset": 7188,
+              "count": 0
+            },
+            {
+              "startOffset": 7220,
+              "endOffset": 7227,
+              "count": 0
+            },
+            {
+              "startOffset": 7238,
+              "endOffset": 7335,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "a",
+          "ranges": [
+            {
+              "startOffset": 7339,
+              "endOffset": 7538,
+              "count": 2126
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "o",
+          "ranges": [
+            {
+              "startOffset": 7541,
+              "endOffset": 7834,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 7568,
+              "endOffset": 7657,
+              "count": 46
+            },
+            {
+              "startOffset": 7616,
+              "endOffset": 7620,
+              "count": 2172
+            },
+            {
+              "startOffset": 7620,
+              "endOffset": 7624,
+              "count": 0
+            },
+            {
+              "startOffset": 7629,
+              "endOffset": 7633,
+              "count": 2126
+            },
+            {
+              "startOffset": 7633,
+              "endOffset": 7637,
+              "count": 0
+            },
+            {
+              "startOffset": 7638,
+              "endOffset": 7648,
+              "count": 2126
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 7674,
+              "endOffset": 7826,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 7693,
+              "endOffset": 7825,
+              "count": 2126
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 7837,
+              "endOffset": 10036,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e",
+          "ranges": [
+            {
+              "startOffset": 7848,
+              "endOffset": 8196,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e.start",
+          "ranges": [
+            {
+              "startOffset": 8221,
+              "endOffset": 8353,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e.stop",
+          "ranges": [
+            {
+              "startOffset": 8371,
+              "endOffset": 8411,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "e.reset",
+          "ranges": [
+            {
+              "startOffset": 8430,
+              "endOffset": 8486,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "e._nextFrame",
+          "ranges": [
+            {
+              "startOffset": 8510,
+              "endOffset": 8566,
+              "count": 65903
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e._nextFrameRender",
+          "ranges": [
+            {
+              "startOffset": 8596,
+              "endOffset": 8756,
+              "count": 65896
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e._advanceFrame",
+          "ranges": [
+            {
+              "startOffset": 8783,
+              "endOffset": 8954,
+              "count": 68476
+            },
+            {
+              "startOffset": 8851,
+              "endOffset": 8953,
+              "count": 1605
+            },
+            {
+              "startOffset": 8873,
+              "endOffset": 8916,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e._enqueueNextFrame",
+          "ranges": [
+            {
+              "startOffset": 8985,
+              "endOffset": 9302,
+              "count": 65896
+            },
+            {
+              "startOffset": 9048,
+              "endOffset": 9301,
+              "count": 68476
+            },
+            {
+              "startOffset": 9243,
+              "endOffset": 9280,
+              "count": 65896
+            },
+            {
+              "startOffset": 9280,
+              "endOffset": 9301,
+              "count": 2580
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "e.animateInCanvas",
+          "ranges": [
+            {
+              "startOffset": 9331,
+              "endOffset": 10033,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onDrawFrame.onDrawFrame",
+          "ranges": [
+            {
+              "startOffset": 9482,
+              "endOffset": 9535,
+              "count": 65896
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 9571,
+              "endOffset": 10007,
+              "count": 46
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 9590,
+              "endOffset": 10006,
+              "count": 65896
+            },
+            {
+              "startOffset": 9633,
+              "endOffset": 9667,
+              "count": 2126
+            },
+            {
+              "startOffset": 9701,
+              "endOffset": 9719,
+              "count": 65850
+            },
+            {
+              "startOffset": 9813,
+              "endOffset": 9948,
+              "count": 0
+            },
+            {
+              "startOffset": 9998,
+              "endOffset": 10005,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "t.disposeFrame",
+          "ranges": [
+            {
+              "startOffset": 9754,
+              "endOffset": 9806,
+              "count": 65850
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "t.disposeFrame",
+          "ranges": [
+            {
+              "startOffset": 9874,
+              "endOffset": 9914,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        }
+      ]
+    },
+    {
+      "scriptId": "25",
+      "url": "http://localhost:8766/examples/indrolend/asymptote/asymptoteApp.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 45901,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 771,
+              "endOffset": 45896,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "apply",
+          "ranges": [
+            {
+              "startOffset": 2381,
+              "endOffset": 2416,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "apply",
+          "ranges": [
+            {
+              "startOffset": 2624,
+              "endOffset": 2669,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "apply",
+          "ranges": [
+            {
+              "startOffset": 2898,
+              "endOffset": 2935,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "apply",
+          "ranges": [
+            {
+              "startOffset": 3164,
+              "endOffset": 3209,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "canDo",
+          "ranges": [
+            {
+              "startOffset": 3406,
+              "endOffset": 3454,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "execute",
+          "ranges": [
+            {
+              "startOffset": 3471,
+              "endOffset": 3566,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "canDo",
+          "ranges": [
+            {
+              "startOffset": 3728,
+              "endOffset": 3783,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "execute",
+          "ranges": [
+            {
+              "startOffset": 3800,
+              "endOffset": 3894,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "canDo",
+          "ranges": [
+            {
+              "startOffset": 4093,
+              "endOffset": 4191,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "execute",
+          "ranges": [
+            {
+              "startOffset": 4208,
+              "endOffset": 4456,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "createState",
+          "ranges": [
+            {
+              "startOffset": 5206,
+              "endOffset": 5735,
+              "count": 1
+            },
+            {
+              "startOffset": 5546,
+              "endOffset": 5606,
+              "count": 5
+            },
+            {
+              "startOffset": 5653,
+              "endOffset": 5717,
+              "count": 4
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getCurrentSection",
+          "ranges": [
+            {
+              "startOffset": 5823,
+              "endOffset": 5901,
+              "count": 1351
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getCurrentItem",
+          "ranges": [
+            {
+              "startOffset": 5905,
+              "endOffset": 6028,
+              "count": 456
+            },
+            {
+              "startOffset": 6016,
+              "endOffset": 6023,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getGeneratorCost",
+          "ranges": [
+            {
+              "startOffset": 6032,
+              "endOffset": 6315,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "getProductionPerSecond",
+          "ranges": [
+            {
+              "startOffset": 6319,
+              "endOffset": 6579,
+              "count": 476
+            },
+            {
+              "startOffset": 6422,
+              "endOffset": 6528,
+              "count": 2380
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "canDoCurrentItem",
+          "ranges": [
+            {
+              "startOffset": 6583,
+              "endOffset": 7234,
+              "count": 439
+            },
+            {
+              "startOffset": 6697,
+              "endOffset": 6710,
+              "count": 0
+            },
+            {
+              "startOffset": 6759,
+              "endOffset": 7233,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "doCurrentItemAction",
+          "ranges": [
+            {
+              "startOffset": 7238,
+              "endOffset": 8079,
+              "count": 16
+            },
+            {
+              "startOffset": 7355,
+              "endOffset": 7362,
+              "count": 0
+            },
+            {
+              "startOffset": 7537,
+              "endOffset": 8078,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getNextGameTarget",
+          "ranges": [
+            {
+              "startOffset": 8351,
+              "endOffset": 8717,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "getPrevGameTarget",
+          "ranges": [
+            {
+              "startOffset": 8721,
+              "endOffset": 9162,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "navigateTo",
+          "ranges": [
+            {
+              "startOffset": 9166,
+              "endOffset": 9337,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "startTick",
+          "ranges": [
+            {
+              "startOffset": 9508,
+              "endOffset": 10159,
+              "count": 1
+            },
+            {
+              "startOffset": 9562,
+              "endOffset": 9569,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 9665,
+              "endOffset": 9982,
+              "count": 38
+            },
+            {
+              "startOffset": 9701,
+              "endOffset": 9708,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "stopTick",
+          "ranges": [
+            {
+              "startOffset": 10163,
+              "endOffset": 10390,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onVisibilityChange",
+          "ranges": [
+            {
+              "startOffset": 10394,
+              "endOffset": 10568,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 11589,
+              "endOffset": 11843,
+              "count": 1
+            },
+            {
+              "startOffset": 11660,
+              "endOffset": 11825,
+              "count": 22
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "startRender",
+          "ranges": [
+            {
+              "startOffset": 12151,
+              "endOffset": 12454,
+              "count": 1
+            },
+            {
+              "startOffset": 12208,
+              "endOffset": 12215,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "loop",
+          "ranges": [
+            {
+              "startOffset": 12221,
+              "endOffset": 12446,
+              "count": 438
+            },
+            {
+              "startOffset": 12290,
+              "endOffset": 12329,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "stopRender",
+          "ranges": [
+            {
+              "startOffset": 12458,
+              "endOffset": 12596,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "fmt",
+          "ranges": [
+            {
+              "startOffset": 12684,
+              "endOffset": 12935,
+              "count": 1314
+            },
+            {
+              "startOffset": 12736,
+              "endOffset": 12747,
+              "count": 0
+            },
+            {
+              "startOffset": 12766,
+              "endOffset": 12800,
+              "count": 0
+            },
+            {
+              "startOffset": 12819,
+              "endOffset": 12853,
+              "count": 0
+            },
+            {
+              "startOffset": 12872,
+              "endOffset": 12906,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getItemHeroText",
+          "ranges": [
+            {
+              "startOffset": 13177,
+              "endOffset": 13594,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "wire",
+          "ranges": [
+            {
+              "startOffset": 13899,
+              "endOffset": 14043,
+              "count": 6
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 13964,
+              "endOffset": 14011,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "setElText",
+          "ranges": [
+            {
+              "startOffset": 14047,
+              "endOffset": 14143,
+              "count": 1314
+            },
+            {
+              "startOffset": 14117,
+              "endOffset": 14139,
+              "count": 56
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "updateLiveDisplay",
+          "ranges": [
+            {
+              "startOffset": 14380,
+              "endOffset": 16030,
+              "count": 438
+            },
+            {
+              "startOffset": 14427,
+              "endOffset": 14434,
+              "count": 0
+            },
+            {
+              "startOffset": 15062,
+              "endOffset": 15257,
+              "count": 0
+            },
+            {
+              "startOffset": 15585,
+              "endOffset": 15594,
+              "count": 0
+            },
+            {
+              "startOffset": 15853,
+              "endOffset": 15861,
+              "count": 0
+            },
+            {
+              "startOffset": 15863,
+              "endOffset": 16026,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "renderGameDOM",
+          "ranges": [
+            {
+              "startOffset": 16242,
+              "endOffset": 16332,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "renderSectionNav",
+          "ranges": [
+            {
+              "startOffset": 16487,
+              "endOffset": 18485,
+              "count": 1
+            },
+            {
+              "startOffset": 16603,
+              "endOffset": 16610,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 17344,
+              "endOffset": 17870,
+              "count": 4
+            },
+            {
+              "startOffset": 17569,
+              "endOffset": 17577,
+              "count": 1
+            },
+            {
+              "startOffset": 17579,
+              "endOffset": 17589,
+              "count": 3
+            },
+            {
+              "startOffset": 17645,
+              "endOffset": 17653,
+              "count": 1
+            },
+            {
+              "startOffset": 17655,
+              "endOffset": 17659,
+              "count": 3
+            },
+            {
+              "startOffset": 17725,
+              "endOffset": 17733,
+              "count": 1
+            },
+            {
+              "startOffset": 17734,
+              "endOffset": 17743,
+              "count": 3
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 17763,
+              "endOffset": 17821,
+              "count": 4
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 17785,
+              "endOffset": 17818,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 18175,
+              "endOffset": 18367,
+              "count": 1
+            },
+            {
+              "startOffset": 18290,
+              "endOffset": 18361,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "renderHero",
+          "ranges": [
+            {
+              "startOffset": 18633,
+              "endOffset": 21032,
+              "count": 1
+            },
+            {
+              "startOffset": 18752,
+              "endOffset": 18759,
+              "count": 0
+            },
+            {
+              "startOffset": 18879,
+              "endOffset": 18886,
+              "count": 0
+            },
+            {
+              "startOffset": 18974,
+              "endOffset": 18983,
+              "count": 0
+            },
+            {
+              "startOffset": 18985,
+              "endOffset": 19003,
+              "count": 0
+            },
+            {
+              "startOffset": 19222,
+              "endOffset": 19278,
+              "count": 0
+            },
+            {
+              "startOffset": 19443,
+              "endOffset": 19459,
+              "count": 0
+            },
+            {
+              "startOffset": 20289,
+              "endOffset": 20990,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 19500,
+              "endOffset": 19667,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "renderDots",
+          "ranges": [
+            {
+              "startOffset": 21158,
+              "endOffset": 21906,
+              "count": 1
+            },
+            {
+              "startOffset": 21255,
+              "endOffset": 21262,
+              "count": 0
+            },
+            {
+              "startOffset": 21440,
+              "endOffset": 21905,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 21460,
+              "endOffset": 21900,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "buildGameHeroProbe",
+          "ranges": [
+            {
+              "startOffset": 22192,
+              "endOffset": 24985,
+              "count": 1
+            },
+            {
+              "startOffset": 22342,
+              "endOffset": 22354,
+              "count": 0
+            },
+            {
+              "startOffset": 22451,
+              "endOffset": 22463,
+              "count": 0
+            },
+            {
+              "startOffset": 23003,
+              "endOffset": 23117,
+              "count": 0
+            },
+            {
+              "startOffset": 24035,
+              "endOffset": 24039,
+              "count": 0
+            },
+            {
+              "startOffset": 24357,
+              "endOffset": 24984,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "cleanup",
+          "ranges": [
+            {
+              "startOffset": 24313,
+              "endOffset": 24348,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "cleanup",
+          "ranges": [
+            {
+              "startOffset": 24943,
+              "endOffset": 24978,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "navigateInDir",
+          "ranges": [
+            {
+              "startOffset": 25133,
+              "endOffset": 25296,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "createPlotMapper",
+          "ranges": [
+            {
+              "startOffset": 25384,
+              "endOffset": 25906,
+              "count": 1016
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "canX",
+          "ranges": [
+            {
+              "startOffset": 25624,
+              "endOffset": 25683,
+              "count": 17588
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "canY",
+          "ranges": [
+            {
+              "startOffset": 25688,
+              "endOffset": 25741,
+              "count": 17588
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "computeLeadDotIndex",
+          "ranges": [
+            {
+              "startOffset": 25910,
+              "endOffset": 26359,
+              "count": 1016
+            },
+            {
+              "startOffset": 26171,
+              "endOffset": 26276,
+              "count": 22352
+            },
+            {
+              "startOffset": 26261,
+              "endOffset": 26270,
+              "count": 16600
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "computeMountCameraScale",
+          "ranges": [
+            {
+              "startOffset": 26363,
+              "endOffset": 26694,
+              "count": 1016
+            },
+            {
+              "startOffset": 26473,
+              "endOffset": 26532,
+              "count": 509
+            },
+            {
+              "startOffset": 26532,
+              "endOffset": 26564,
+              "count": 507
+            },
+            {
+              "startOffset": 26564,
+              "endOffset": 26575,
+              "count": 261
+            },
+            {
+              "startOffset": 26575,
+              "endOffset": 26693,
+              "count": 246
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "drawMountSceneCore",
+          "ranges": [
+            {
+              "startOffset": 26698,
+              "endOffset": 29246,
+              "count": 1016
+            },
+            {
+              "startOffset": 28044,
+              "endOffset": 29242,
+              "count": 22352
+            },
+            {
+              "startOffset": 28152,
+              "endOffset": 28182,
+              "count": 5752
+            },
+            {
+              "startOffset": 28182,
+              "endOffset": 28394,
+              "count": 16600
+            },
+            {
+              "startOffset": 28210,
+              "endOffset": 28307,
+              "count": 11188
+            },
+            {
+              "startOffset": 28307,
+              "endOffset": 28394,
+              "count": 5412
+            },
+            {
+              "startOffset": 28422,
+              "endOffset": 28431,
+              "count": 5780
+            },
+            {
+              "startOffset": 28431,
+              "endOffset": 28563,
+              "count": 16572
+            },
+            {
+              "startOffset": 28564,
+              "endOffset": 28594,
+              "count": 16572
+            },
+            {
+              "startOffset": 28595,
+              "endOffset": 28621,
+              "count": 16572
+            },
+            {
+              "startOffset": 28623,
+              "endOffset": 28632,
+              "count": 0
+            },
+            {
+              "startOffset": 28632,
+              "endOffset": 29242,
+              "count": 16572
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "drawMountFrame",
+          "ranges": [
+            {
+              "startOffset": 29337,
+              "endOffset": 30008,
+              "count": 1016
+            },
+            {
+              "startOffset": 29433,
+              "endOffset": 29450,
+              "count": 0
+            },
+            {
+              "startOffset": 29768,
+              "endOffset": 29771,
+              "count": 0
+            },
+            {
+              "startOffset": 29826,
+              "endOffset": 29944,
+              "count": 1014
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "drawIdleEngine",
+          "ranges": [
+            {
+              "startOffset": 30095,
+              "endOffset": 31304,
+              "count": 73
+            },
+            {
+              "startOffset": 30299,
+              "endOffset": 30338,
+              "count": 72
+            },
+            {
+              "startOffset": 30339,
+              "endOffset": 30342,
+              "count": 1
+            },
+            {
+              "startOffset": 30503,
+              "endOffset": 30622,
+              "count": 219
+            },
+            {
+              "startOffset": 30667,
+              "endOffset": 31105,
+              "count": 1314
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "drawEngineBgCanvas",
+          "ranges": [
+            {
+              "startOffset": 31308,
+              "endOffset": 32226,
+              "count": 438
+            },
+            {
+              "startOffset": 31393,
+              "endOffset": 31400,
+              "count": 0
+            },
+            {
+              "startOffset": 31487,
+              "endOffset": 31491,
+              "count": 0
+            },
+            {
+              "startOffset": 31604,
+              "endOffset": 31611,
+              "count": 0
+            },
+            {
+              "startOffset": 31723,
+              "endOffset": 31749,
+              "count": 437
+            },
+            {
+              "startOffset": 31751,
+              "endOffset": 31816,
+              "count": 1
+            },
+            {
+              "startOffset": 31926,
+              "endOffset": 32164,
+              "count": 367
+            },
+            {
+              "startOffset": 32023,
+              "endOffset": 32066,
+              "count": 1
+            },
+            {
+              "startOffset": 32066,
+              "endOffset": 32158,
+              "count": 366
+            },
+            {
+              "startOffset": 32164,
+              "endOffset": 32225,
+              "count": 72
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "drawItemMotifCanvas",
+          "ranges": [
+            {
+              "startOffset": 32230,
+              "endOffset": 37399,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "startMountAnimation",
+          "ranges": [
+            {
+              "startOffset": 37642,
+              "endOffset": 38592,
+              "count": 3
+            },
+            {
+              "startOffset": 37816,
+              "endOffset": 37819,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "frame",
+          "ranges": [
+            {
+              "startOffset": 37852,
+              "endOffset": 38534,
+              "count": 14974
+            },
+            {
+              "startOffset": 37951,
+              "endOffset": 37967,
+              "count": 3
+            },
+            {
+              "startOffset": 38059,
+              "endOffset": 38063,
+              "count": 0
+            },
+            {
+              "startOffset": 38168,
+              "endOffset": 38180,
+              "count": 648
+            },
+            {
+              "startOffset": 38182,
+              "endOffset": 38189,
+              "count": 14326
+            },
+            {
+              "startOffset": 38189,
+              "endOffset": 38308,
+              "count": 648
+            },
+            {
+              "startOffset": 38308,
+              "endOffset": 38334,
+              "count": 645
+            },
+            {
+              "startOffset": 38336,
+              "endOffset": 38407,
+              "count": 3
+            },
+            {
+              "startOffset": 38407,
+              "endOffset": 38533,
+              "count": 648
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "stopMountAnimation",
+          "ranges": [
+            {
+              "startOffset": 38596,
+              "endOffset": 38751,
+              "count": 5
+            },
+            {
+              "startOffset": 38663,
+              "endOffset": 38747,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "buildMountHeroProbe",
+          "ranges": [
+            {
+              "startOffset": 39059,
+              "endOffset": 41453,
+              "count": 2
+            },
+            {
+              "startOffset": 39139,
+              "endOffset": 39187,
+              "count": 0
+            },
+            {
+              "startOffset": 39213,
+              "endOffset": 39225,
+              "count": 0
+            },
+            {
+              "startOffset": 39922,
+              "endOffset": 40036,
+              "count": 0
+            },
+            {
+              "startOffset": 41110,
+              "endOffset": 41114,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "cleanup",
+          "ranges": [
+            {
+              "startOffset": 41411,
+              "endOffset": 41446,
+              "count": 2
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "mount",
+          "ranges": [
+            {
+              "startOffset": 41787,
+              "endOffset": 43480,
+              "count": 3
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 42156,
+              "endOffset": 42499,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "enterGame",
+          "ranges": [
+            {
+              "startOffset": 43631,
+              "endOffset": 44951,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "getFromTarget",
+          "ranges": [
+            {
+              "startOffset": 43974,
+              "endOffset": 44119,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "getToTarget",
+          "ranges": [
+            {
+              "startOffset": 44202,
+              "endOffset": 44313,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "buildHeroProbe",
+          "ranges": [
+            {
+              "startOffset": 44421,
+              "endOffset": 44509,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "commitTo",
+          "ranges": [
+            {
+              "startOffset": 44593,
+              "endOffset": 44666,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "navigateNext",
+          "ranges": [
+            {
+              "startOffset": 44763,
+              "endOffset": 44801,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "navigatePrev",
+          "ranges": [
+            {
+              "startOffset": 44823,
+              "endOffset": 44861,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": false
+        },
+        {
+          "functionName": "stopGame",
+          "ranges": [
+            {
+              "startOffset": 45189,
+              "endOffset": 45281,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "deactivate",
+          "ranges": [
+            {
+              "startOffset": 45433,
+              "endOffset": 45502,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "buildEntryGameHeroProbe",
+          "ranges": [
+            {
+              "startOffset": 45506,
+              "endOffset": 45607,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    },
+    {
+      "scriptId": "26",
+      "url": "http://localhost:8766/examples/indrolend/asymptote/gamesView.js",
+      "functions": [
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 2762,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "",
+          "ranges": [
+            {
+              "startOffset": 437,
+              "endOffset": 2757,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "mount",
+          "ranges": [
+            {
+              "startOffset": 480,
+              "endOffset": 1018,
+              "count": 3
+            },
+            {
+              "startOffset": 550,
+              "endOffset": 557,
+              "count": 0
+            },
+            {
+              "startOffset": 640,
+              "endOffset": 1014,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onActivate",
+          "ranges": [
+            {
+              "startOffset": 1022,
+              "endOffset": 1409,
+              "count": 2
+            },
+            {
+              "startOffset": 1084,
+              "endOffset": 1091,
+              "count": 0
+            },
+            {
+              "startOffset": 1269,
+              "endOffset": 1276,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onDeactivate",
+          "ranges": [
+            {
+              "startOffset": 1413,
+              "endOffset": 1890,
+              "count": 3
+            },
+            {
+              "startOffset": 1477,
+              "endOffset": 1484,
+              "count": 0
+            },
+            {
+              "startOffset": 1506,
+              "endOffset": 1513,
+              "count": 2
+            },
+            {
+              "startOffset": 1513,
+              "endOffset": 1886,
+              "count": 1
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "onEnterGame",
+          "ranges": [
+            {
+              "startOffset": 1894,
+              "endOffset": 2101,
+              "count": 1
+            },
+            {
+              "startOffset": 1939,
+              "endOffset": 1946,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        },
+        {
+          "functionName": "buildHeroProbe",
+          "ranges": [
+            {
+              "startOffset": 2259,
+              "endOffset": 2505,
+              "count": 2
+            },
+            {
+              "startOffset": 2338,
+              "endOffset": 2350,
+              "count": 0
+            },
+            {
+              "startOffset": 2494,
+              "endOffset": 2500,
+              "count": 0
+            }
+          ],
+          "isBlockCoverage": true
+        }
+      ]
+    }
+  ],
+  "css": [
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 144,
+      "endOffset": 175,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 177,
+      "endOffset": 221,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 40,
+      "endOffset": 142,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 223,
+      "endOffset": 406,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 656,
+      "endOffset": 835,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 837,
+      "endOffset": 1049,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 1051,
+      "endOffset": 1206,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 4160,
+      "endOffset": 4257,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 1402,
+      "endOffset": 1555,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 1208,
+      "endOffset": 1400,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 3671,
+      "endOffset": 3987,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 9576,
+      "endOffset": 9781,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 408,
+      "endOffset": 654,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 1847,
+      "endOffset": 2039,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 2354,
+      "endOffset": 2624,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 3488,
+      "endOffset": 3669,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 2626,
+      "endOffset": 2707,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 2041,
+      "endOffset": 2081,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 2083,
+      "endOffset": 2125,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 2872,
+      "endOffset": 3075,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 3200,
+      "endOffset": 3320,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 3402,
+      "endOffset": 3486,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 1557,
+      "endOffset": 1754,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 1756,
+      "endOffset": 1845,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 3077,
+      "endOffset": 3198,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 2127,
+      "endOffset": 2176,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 3989,
+      "endOffset": 4067,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 6467,
+      "endOffset": 6918,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 6920,
+      "endOffset": 7041,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 7043,
+      "endOffset": 7580,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 7727,
+      "endOffset": 7951,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 5373,
+      "endOffset": 5555,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 5557,
+      "endOffset": 5626,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 5628,
+      "endOffset": 5657,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 6191,
+      "endOffset": 6225,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 7582,
+      "endOffset": 7725,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    },
+    {
+      "styleSheetId": "style-sheet-84227-2",
+      "startOffset": 6227,
+      "endOffset": 6286,
+      "used": true,
+      "url": "http://localhost:8766/style.css"
+    }
+  ]
+}
