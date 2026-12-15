@@ -6,6 +6,7 @@ import hashlib
 import inspect
 import json
 import re
+import sys
 import time
 from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
@@ -125,7 +126,12 @@ def main():
     run.add_argument("--program", type=Path)
     show = sub.add_parser("result")
     show.add_argument("id")
+    sequence = sub.add_parser("sequence", help="Fit a candidate using observations only")
+    sequence.add_argument("observations", type=Path)
+    sequence.add_argument("--index", type=int, default=4096)
     args = parser.parse_args()
+    if args.operation == "sequence":
+        return sequence_candidate(args, parser)
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", args.id):
         parser.error("Invalid job ID")
     job = JOBS / args.id
@@ -135,6 +141,32 @@ def main():
     result = json.loads((job / "result.json").read_text(encoding="utf-8")) if receipt["task_success"] else None
     print(json.dumps({"receipt": receipt, "result": result}, indent=2))
     return 0 if receipt["task_success"] else 1
+
+
+def sequence_candidate(args, parser):
+    with args.observations.open("rb") as handle:
+        raw = handle.read(16385)
+    if len(raw) > 16384:
+        parser.error("Observation file exceeds 16 KiB")
+    values = json.loads(raw)
+    if (not isinstance(values, list) or not 24 <= len(values) <= 128
+            or any(type(x) is not int or x.bit_length() > 64 for x in values)
+            or not len(values) <= args.index <= 100000):
+        parser.error("Expected 24 to 128 bounded integers and an unseen index up to 100000")
+    sys.path.insert(0, str(ROOT.parent / "lab"))
+    from blind_sequences import discover, predict
+
+    method, model, trace = discover(values)
+    prediction = None
+    if method:
+        try:
+            prediction = predict(method, model, values, args.index)
+        except KeyError:
+            pass
+    print(json.dumps({"method": method, "representation": repr(model) if method else None,
+                      "index": args.index, "prediction": prediction, "hypotheses": trace,
+                      "verification": "prefix_only" if method else "no_candidate"}))
+    return 0 if prediction is not None else 1
 
 
 if __name__ == "__main__":

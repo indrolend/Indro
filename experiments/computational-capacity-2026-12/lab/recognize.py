@@ -70,40 +70,41 @@ functions={
     "and_shift":lambda x:x&(x>>1)
 }
 
-results={}
+if __name__ == "__main__":
+    results={}
 
-for name,f in functions.items():
-    t=time.perf_counter()
-    model=discover(f)
-    discovery=time.perf_counter()-t
-
-    if model["class"]!="non-affine":
-        for _ in range(32):
-            seed=rng.getrandbits(64)
-            n=rng.randrange(1,1000)
-            expected=seed
-            for i in range(n):
-                expected=f(expected)
-            assert advance(model,seed,n)==expected
-
-        model["iterationTests"]=32
-
+    for name,f in functions.items():
         t=time.perf_counter()
-        model["jump"]=advance(model,1,10**18)
-        model["jumpMs"]=(time.perf_counter()-t)*1000
+        model=discover(f)
+        discovery=time.perf_counter()-t
 
-    model["discoveryMs"]=discovery*1000
-    results[name]=model
+        if model["class"]!="non-affine":
+            for _ in range(32):
+                seed=rng.getrandbits(64)
+                n=rng.randrange(1,1000)
+                expected=seed
+                for i in range(n):
+                    expected=f(expected)
+                assert advance(model,seed,n)==expected
 
-    print(name,model["class"],
-          "tests",model["tests"],
-          "discovery_ms",round(discovery*1000,3),
-          "jump_ms",round(model.get("jumpMs",0),3))
+            model["iterationTests"]=32
 
-Path("algebraic-capabilities.json").write_text(
-    json.dumps(results,indent=2))
+            t=time.perf_counter()
+            model["jump"]=advance(model,1,10**18)
+            model["jumpMs"]=(time.perf_counter()-t)*1000
 
-print("Accepted:",sum(
-    r["class"]!="non-affine" for r in results.values()))
-print("Rejected:",sum(
-    r["class"]=="non-affine" for r in results.values()))
+        model["discoveryMs"]=discovery*1000
+        results[name]=model
+
+        print(name,model["class"],
+              "tests",model["tests"],
+              "discovery_ms",round(discovery*1000,3),
+              "jump_ms",round(model.get("jumpMs",0),3))
+
+    Path("algebraic-capabilities.json").write_text(
+        json.dumps(results,indent=2))
+
+    print("Accepted:",sum(
+        r["class"]!="non-affine" for r in results.values()))
+    print("Rejected:",sum(
+        r["class"]=="non-affine" for r in results.values()))
