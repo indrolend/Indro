@@ -12,6 +12,7 @@ import hashlib
 import json
 import re
 import shlex
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,6 +38,8 @@ PRIMITIVE_EFFECTS = {
     "build": {"read", "write", "exec"}, "test": {"read", "write", "exec"},
     "smoke": {"read", "write", "exec"}, "play": {"read", "write", "exec"},
     "verify": {"read", "write", "exec"}, "agent": {"read", "write", "exec"},
+    "verify-native": {"read", "write", "exec"},
+    "verify-footing": {"read", "exec"},
     "dogfood": {"read", "exec"}, "suggest": {"read", "exec"},
     "bench": {"read", "exec"}, "languagebench": {"read", "exec"},
     "crosscheck": {"read", "exec"}, "selftest": {"read", "exec"},
@@ -396,20 +399,112 @@ def _sets(items: list[str]) -> dict[str, str]:
     return result
 
 
+def executable_steps(plan: dict[str, Any]) -> list[tuple[str, list[str]]]:
+    """Preflight the entire sequential subset before any operation runs."""
+    steps = []
+    for node in plan["nodes"]:
+        if node["kind"] == "emit":
+            steps.append(("emit", [node["value"]]))
+        elif node["kind"] == "action":
+            for step in node["steps"]:
+                word, args = step["word"], step["args"]
+                if word not in {"verify-native", "verify-footing"} or len(args) != 1 or not NAME_RE.fullmatch(args[0]):
+                    raise IndroError(f"unsupported executable step '{word}' or missing exact name")
+                steps.append((word, args))
+        else:
+            raise IndroError(f"unsupported evaluator node '{node['kind']}'")
+    return steps
+
+
+def specialize(plan: dict[str, Any]) -> str:
+    """Produce executable source with bindings and composite definitions resolved."""
+    lines = [f"program {plan['program']}", "intent " + shlex.quote(plan["intent"])]
+    if plan["inferredEffects"]:
+        lines.append("permit " + " ".join(plan["inferredEffects"]))
+    lines.append("flow main:")
+    steps = executable_steps(plan)
+    for word, args in steps:
+        if any("\n" in value or "\r" in value or "${" in value for value in args):
+            raise IndroError("cannot specialize a multiline or unresolved operand")
+        lines.append("  " + shlex.join((["emit"] if word == "emit" else ["do", word]) + args))
+    if not steps or any("\n" in line or "\r" in line or "${" in line for line in lines):
+        raise IndroError("cannot specialize empty, multiline, or unresolved source")
+    return "\n".join(lines)
+
+
+def evaluate(plan: dict[str, Any], authority: set[str], root: Path | None,
+             build: Path | None, store: Path | None, runner=subprocess.run, *,
+             runtime: Path | None = None, runtime_sha256: str | None = None,
+             rule: Path | None = None, single_process: bool = False) -> int:
+    steps = executable_steps(plan)
+    native = any(word == "verify-native" for word, _ in steps)
+    footing = any(word == "verify-footing" for word, _ in steps)
+    required = {"exec", "write"} if native else {"exec"} if footing else set()
+    denied = required - authority
+    if denied:
+        raise IndroError("evaluation has not allowed effects: " + ", ".join(sorted(denied)))
+    if native and (root is None or build is None or store is None):
+        raise IndroError("verify-native requires --root, --build, and --store")
+    if footing and (runtime is None or not re.fullmatch(r"[0-9a-fA-F]{64}", runtime_sha256 or "")):
+        raise IndroError("verify-footing requires --runtime and --runtime-sha256")
+    cli = Path(__file__).with_name("cli.mjs").resolve()
+    for word, args in steps:
+        if word == "emit":
+            print(args[0], flush=True)
+            continue
+        if word == "verify-native":
+            argv = ["--root", str(root.resolve()), "--build", str(build.resolve()),
+                    "--store", str(store.resolve()), "--test-regex", "^" + re.escape(args[0]) + "$"]
+        else:
+            argv = ["--fixture", args[0], "--runtime", str(runtime.resolve()), "--runtime-sha256", runtime_sha256]
+            if rule is not None:
+                argv += ["--rule", str(rule.resolve())]
+            if single_process:
+                argv.append("--single-process")
+        result = runner(["node", str(cli), word, *argv], check=False)
+        if result.returncode != 0:
+            return result.returncode if result.returncode > 0 else 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="indro-lang")
     parser.add_argument("source", type=Path)
-    parser.add_argument("--words", type=Path, default=Path(__file__).with_name("words.json"))
+    vocabulary = parser.add_mutually_exclusive_group()
+    vocabulary.add_argument("--words", type=Path, default=Path(__file__).with_name("words.json"))
+    vocabulary.add_argument("--no-words", action="store_true")
     parser.add_argument("--entry", default="main")
     parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE")
     parser.add_argument("--allow-effect", action="append", default=[], choices=EFFECT_ORDER)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--format", choices=("json", "compact"), default="json")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--eval", action="store_true")
+    mode.add_argument("--specialize", action="store_true")
+    parser.add_argument("--root", type=Path)
+    parser.add_argument("--build", type=Path)
+    parser.add_argument("--store", type=Path)
+    parser.add_argument("--runtime", type=Path)
+    parser.add_argument("--runtime-sha256")
+    parser.add_argument("--rule", type=Path)
+    parser.add_argument("--single-process", action="store_true")
     ns = parser.parse_args(argv)
     try:
         program = parse(ns.source.read_text(encoding="utf-8"))
         values = bind(program, _sets(ns.set))
-        plan = compile_program(program, values, load_words(ns.words), set(ns.allow_effect), ns.entry)
+        definitions = {} if ns.no_words else load_words(ns.words)
+        plan = compile_program(program, values, definitions, set(ns.allow_effect), ns.entry)
+        if ns.eval:
+            if ns.check:
+                raise IndroError("--check cannot be combined with --eval")
+            return evaluate(plan, set(ns.allow_effect), ns.root, ns.build, ns.store,
+                            runtime=ns.runtime, runtime_sha256=ns.runtime_sha256, rule=ns.rule,
+                            single_process=ns.single_process)
+        if ns.specialize:
+            if ns.check:
+                raise IndroError("--check cannot be combined with --specialize")
+            print(specialize(plan))
+            return 0
     except (OSError, json.JSONDecodeError, IndroError) as exc:
         print(f"INDRO_ERROR {exc}", file=sys.stderr)
         return 2

@@ -24,13 +24,15 @@ $target:path
 ```
 
 ```powershell
-python packages/indro/indro_lang.py packages/indro/examples/repair.indro --set target=src/audio.cpp --allow-effect write
+node packages/indro/cli.mjs lang packages/indro/examples/repair.indro --set target=src/audio.cpp --allow-effect write
 node packages/indro/cli.mjs proof-plan verified --state packages/indro/examples/proof-state.json
 ```
 
 Indro provides typed parameters, intent declarations, nested semantic words, parallel and recovery plans, assertions, evidence events, deterministic compact IR, static effect inference, two-layer authority checks, and content-addressed proof planning. Consequential actions cannot be hidden inside abstractions.
 
 `indro compile <transcripts...> --output <skill-directory>` is the transcript recipe compiler. See the [language specification](packages/indro/SPEC.md) for the source formats and effect model.
+
+`indro lang SOURCE --eval` runs the restricted executable subset with invocation-bound authority. `indro lang SOURCE --specialize` emits source with its word references and bindings resolved. See the language specification for the supported operations and their required effects.
 
 ## Current authority
 
@@ -103,6 +105,36 @@ indro search currentState tools
 ```
 
 `indro` is canonical and `i` is its short form. `hud` and `commandhud` remain compatibility aliases for the integrated execution/evidence subsystem.
+
+## Experimental visualizer
+
+From the Indro checkout, run `node experiments/visualizer/server.mjs` and open
+`http://127.0.0.1:8787/`. Auto cycles the Fibonacci sphere, torus, and Lorenz
+attractor. Eco caps the motion at 20 FPS and the canvas at 650 × 380. Regular
+mode caps at 30 FPS and 1,050 × 660. Hidden tabs suspend the draw loop. Record
+captures the live field to a local video file and adds work only while recording.
+
+Use the opt-in wrapper to send real Indro activity to the viewer:
+
+```powershell
+node experiments/visualizer/live.mjs -- lang packages/indro/examples/repair.indro --set target=src/audio.cpp --allow-effect write
+```
+
+The wrapper forwards the command and exit status. The local viewer receives
+only compile, execute, complete, or failure signals. Commands and results stay
+in the terminal. The same command runs when the viewer is unavailable.
+
+The renderer keeps one static WebGL point buffer and one animation clock.
+Spring-damped formation weights move each persistent point between three
+mathematical positions. Perspective, orbital rotation, delayed points, and
+soft additive sprites supply depth and trails in one draw without a bloom pass.
+Add `?measure=1` to enable frame and GPU-timer sampling when supported.
+
+For a terminal bitmap, split a Windows Terminal pane beside Indro or Codex CLI
+and run `node experiments/visualizer/terminal.mjs`. It paints two color pixels
+per character cell at up to 15 FPS. The field runs on its own and uses the same
+local event server and opt-in wrapper for Indro activity. Press 1–3 for a
+formation, A for Auto, Space to pause, or Q to close the pane's visualizer.
 
 ## Project identity
 

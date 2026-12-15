@@ -6,6 +6,45 @@ Indro minimizes `explicit semantic tokens / correctly evidenced work`. It
 does not minimize spelling at the cost of hidden authority or missing causal
 information. Full and compact syntax are two surfaces over one typed IR.
 
+## Executable subset
+
+`indro lang SOURCE` compiles source. `--eval` executes a sequential subset of
+that plan, and `--specialize` emits Indro source with its word and parameter
+references resolved. Use `--no-words` to check that specialized source can be
+compiled and evaluated without a vocabulary file. `indro compile` remains the
+history-to-recipe command.
+
+Evaluation supports `emit`, `do verify-native TEST_NAME`, and
+`do verify-footing FIXTURE`. Native test verification
+requires declared `read write exec`, explicit `--allow-effect write` and
+`--allow-effect exec`, and invocation-bound `--root`, `--build`, and `--store`.
+It delegates one exact test name to the native verifier, whose Git and build
+authority checks still apply. The evaluator propagates execution failure and
+rejects unsupported nodes before running any action. An emitted message is
+output, not an assertion. Specialization produces source, not an execution
+grant or a proof receipt.
+
+`verify-footing` reports the first loss of footing after three consecutive
+supported ticks, or zero when no such loss occurs within the declared horizon.
+It requires declared `read exec`, explicit `--allow-effect exec`, and an
+invocation-bound `--runtime` and `--runtime-sha256`. The approved runtime is
+trusted code. An optional `--rule` is data, and selects the native witness
+route only when the runtime digest, world, contract, and horizon match.
+Missing, unreadable, or stale rules use a full replay. Failure of the runtime
+or an invalid witness is reported as an error. The direct `verify-footing`
+CLI's `--audit` checks the witness against a full trace reduced independently.
+`--single-process` uses a compatible research runtime's `select` protocol.
+Indro pins the executable and admits the candidate rule as data. The native
+process checks world and horizon, then runs either route and reports its choice.
+The separate full replay still runs when auditing a witness.
+
+For deterministic transitions with equal starting state and inputs, the two
+routes see the same prefix if they evaluate the same footing predicate. If that
+prefix contains the first violation, later ticks cannot change its index. If no
+violation is observed, both routes must reach the horizon. This establishes the
+transformation under those premises. Native conformance is checked separately
+with a full trace and an independent reducer on the bounded fixtures.
+
 | Full | Compact | Meaning |
 |---|---|---|
 | `program repair` | `@repair` | program identity |

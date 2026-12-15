@@ -11,6 +11,8 @@ const HELP = `Indro · verified capability router
   indro plan "<objective>" [--json]  explain the cheapest verified route
   indro do "<objective>" [--json]    execute or safely reuse that route
   indro compile <transcripts...> --output <skill-directory>
+  indro lang <source> [--eval | --specialize]
+  indro verify-footing --fixture NAME --runtime PATH --runtime-sha256 SHA [--rule PATH] [--audit]
   indro evidence <id>                inspect retained local evidence
 
 Indro uses native commands first, verifies their observations, reuses only
@@ -41,6 +43,11 @@ if (command === 'help' || command === '--help' || command === '-h') {
 } else if (command === 'compile') {
   const { runCompileCli } = await import('./recipe-compiler.mjs');
   process.exitCode = await runCompileCli(args);
+} else if (command === 'lang') {
+  process.exitCode = python(path.join(here, 'indro_lang.py'), args);
+} else if (command === 'verify-footing') {
+  const { runFootingCli } = await import('./footing-verify.mjs');
+  process.exitCode = runFootingCli(args);
 } else if (command === 'proof-plan') {
   process.exitCode = python(path.join(here, 'indro_proof.py'), args);
 } else if (command === 'work') {
