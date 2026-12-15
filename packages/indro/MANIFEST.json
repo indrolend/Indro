@@ -107,8 +107,8 @@
     },
     {
       "path": "cli.mjs",
-      "bytes": 2856,
-      "sha256": "a7a91360fee2eeae358cd72ca5715fc1187cd21cd68232e6ceb587c9a9e41045"
+      "bytes": 2918,
+      "sha256": "b7d65a2c6a9d0eb827b5d8c2e4c0c5902505e502d3a2727db66965be8fdf84aa"
     },
     {
       "path": "cli.test.mjs",
@@ -124,16 +124,6 @@
       "path": "DOGFOOD.md",
       "bytes": 3817,
       "sha256": "5bb1774bd0f4a28feb662ae9d05b5317f9fa73c6671053d80968e5b41f8d2a9a"
-    },
-    {
-      "path": "godot-replay.mjs",
-      "bytes": 15313,
-      "sha256": "a46e39d50e36df666ca4ea9160a837ae528f70936c290497cb3da5aa3ac3bbdd"
-    },
-    {
-      "path": "godot-replay.test.mjs",
-      "bytes": 3496,
-      "sha256": "420daf2890b2e7158db36c99b4cd6daec3fff67a318b3ded56154f968288a86c"
     },
     {
       "path": "examples/digital-breakdown-convergence.indro",
@@ -164,6 +154,16 @@
       "path": "examples/session.indro",
       "bytes": 53,
       "sha256": "0da7cba84fd1f29f393445b6fe69ef0b246cb0539ad92bb0b1b5273fa07776d0"
+    },
+    {
+      "path": "godot-replay.mjs",
+      "bytes": 15313,
+      "sha256": "a46e39d50e36df666ca4ea9160a837ae528f70936c290497cb3da5aa3ac3bbdd"
+    },
+    {
+      "path": "godot-replay.test.mjs",
+      "bytes": 3496,
+      "sha256": "420daf2890b2e7158db36c99b4cd6daec3fff67a318b3ded56154f968288a86c"
     },
     {
       "path": "indro_lang.py",
@@ -207,8 +207,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 312,
-      "sha256": "9c648d63b19040c9dd94783dcac6a1118d486d2de9a128c2b1873b2cf9d7ce92"
+      "bytes": 329,
+      "sha256": "50c365dcee80bc8dff20563b3f96de1a3bb7c58316b12e6618a5b5cd607a81d6"
     },
     {
       "path": "README.md",
@@ -251,9 +251,9 @@
       "sha256": "ca5ec303e50179c80f38d50ab1364f9db7518d49876a26b2d8e00cb094285fda"
     },
     {
-      "path": "tools/crosscheck-hud.py",
-      "bytes": 2801,
-      "sha256": "c5b8ef508e879010090f76c1b6a53348124198ec0e9775a9239c19ebac4028d0"
+      "path": "tools/convergence_gauntlet_node.mjs",
+      "bytes": 5882,
+      "sha256": "48470c142cd2a973c951e54ef0f9460b783fd039ef49708f5e472402ffb58689"
     },
     {
       "path": "tools/convergence_gauntlet.py",
@@ -261,9 +261,9 @@
       "sha256": "9dd096ed12e965f17e00b7aba847f261b3efff8ef714b810d2f74c66d7f7f628"
     },
     {
-      "path": "tools/convergence_gauntlet_node.mjs",
-      "bytes": 5882,
-      "sha256": "48470c142cd2a973c951e54ef0f9460b783fd039ef49708f5e472402ffb58689"
+      "path": "tools/crosscheck-hud.py",
+      "bytes": 2801,
+      "sha256": "c5b8ef508e879010090f76c1b6a53348124198ec0e9775a9239c19ebac4028d0"
     },
     {
       "path": "tools/mine-hud.py",
@@ -286,11 +286,6 @@
       "sha256": "67794367675f8ea94d9a145d1a86176a8afd03a5e9b339be4dca1cf6f4a16e70"
     },
     {
-      "path": "tools/test-convergence-gauntlet.py",
-      "bytes": 301,
-      "sha256": "51031933e7b5c2d039097fb7c6db4df52cc1f4c86b5c7f72fc51e0a020e475b3"
-    },
-    {
       "path": "tools/test-cli.py",
       "bytes": 724,
       "sha256": "b285d3d6ffc71e3fb311438874f6f6d8a13bd2f6f2e69012f2a59a30435e94b5"
@@ -304,6 +299,11 @@
       "path": "tools/test-compiler.py",
       "bytes": 2741,
       "sha256": "3c7bd569781c34af8ab56cf1f8bf6edf98ecf4e16f582dc80cf7464afca7f7d1"
+    },
+    {
+      "path": "tools/test-convergence-gauntlet.py",
+      "bytes": 301,
+      "sha256": "51031933e7b5c2d039097fb7c6db4df52cc1f4c86b5c7f72fc51e0a020e475b3"
     },
     {
       "path": "tools/test-determinism.py",
@@ -356,14 +356,44 @@
       "sha256": "9a1490a9a8d1bc0930b3f974fea61b347943d6d78312462cea689f82a8940897"
     },
     {
+      "path": "uai/authority.mjs",
+      "bytes": 1672,
+      "sha256": "a2c34a47a591a1e311c3eb30ed8b083d7c5b0494a86d35a0e8e7d7436d5b26c8"
+    },
+    {
+      "path": "uai/authority.test.mjs",
+      "bytes": 1738,
+      "sha256": "2eca7edc4a00c6cc07f8ad6da4ef5342661dd8d5901bf1765f0f11910f919e0f"
+    },
+    {
       "path": "uai/cli.mjs",
-      "bytes": 1105,
-      "sha256": "3ee08da4c774f77b1a8cb97b29395bc71b6dc19ebb23cdf6c688761540f54b71"
+      "bytes": 1892,
+      "sha256": "52646700c509c8b9a49e9bed34baa0f20fb1169eb69bfeb7677c02e6ff635233"
+    },
+    {
+      "path": "uai/cli.test.mjs",
+      "bytes": 616,
+      "sha256": "7f97ec550c1f96a9d9325a14f99edd0b24cab16b46a1bddc44d52fad570914ba"
+    },
+    {
+      "path": "uai/process-priority.mjs",
+      "bytes": 4625,
+      "sha256": "b0cde91cebd5dead38a8eab61ee1ce889a36563e5e787c3a327222d5c3c138d3"
+    },
+    {
+      "path": "uai/process-priority.test.mjs",
+      "bytes": 3035,
+      "sha256": "170310d453ba140b22e16855cdd5d2cdc709911ff77154e077ff9354c58981c7"
     },
     {
       "path": "uai/README.md",
-      "bytes": 1912,
-      "sha256": "0ca2042ff9bccec5756c11fcd1b72eac0b064c995633c53241dddce9c2965285"
+      "bytes": 2411,
+      "sha256": "5c5633e04a3b36a4cfcefecadc3fe1064ac5deec93dede4fe338691bae33bffa"
+    },
+    {
+      "path": "uai/receipt-validator.mjs",
+      "bytes": 2869,
+      "sha256": "816e56185a2fb1bb076145f98c8365b0d2122564d7e9c31e8e8503c170858820"
     },
     {
       "path": "uai/transaction.mjs",
@@ -374,6 +404,16 @@
       "path": "uai/transaction.test.mjs",
       "bytes": 3113,
       "sha256": "d77d0a947397ddc38f40b6c666edff0a6fdb1b742d97325715a82e7a2095a7b2"
+    },
+    {
+      "path": "uai/windows-process-adapter.mjs",
+      "bytes": 3736,
+      "sha256": "1bcd95b33019c88987106f3dca4fe01fa77bae53d79feb34c5ba2599b64ef4aa"
+    },
+    {
+      "path": "uai/windows-process-adapter.test.mjs",
+      "bytes": 1624,
+      "sha256": "eb2ff316017a85d22ac62f68b64755d39fc7f0d3ffb4c96f48797a26429c4f68"
     },
     {
       "path": "words.json",

@@ -17,6 +17,7 @@ Language:
   indro work evidence <id>
   indro app help
   indro app fixture set <number> --json  # offline fixture
+  indro app process priority --spawn --set BelowNormal --json
   indro verify-native --root PATH --build PATH --store PATH [--declare-runtime-closure]
 
 Execution and evidence (CommandHUD compatibility):
