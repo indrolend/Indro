@@ -1,39 +1,5 @@
 {
-  "schemaVersion": 1,
-  "version": "0.7.0-semantic-compression",
-  "corpus": {
-    "runs": 863,
-    "projects": 17,
-    "pass": 663,
-    "fail": 153,
-    "cancelled": 34,
-    "blocked": 13
-  },
-  "validation": {
-    "pythonSelfTests": 12,
-    "hudBenchmark": "pass",
-    "languageGeneralizationBenchmark": "pass",
-    "prefixCanonicalCrosscheck": {
-      "status": "pass",
-      "checked": 860,
-      "skippedHugeStressRecords": 3,
-      "mismatches": 0
-    },
-    "portableLearnDogfood": "pass",
-    "archiveIntegrity": "pass",
-    "windowsPowerShellStaticValidation": "pass",
-    "windowsPowerShellIsolatedImport": "pass",
-    "windowsPowerShellLiveInstall": "not-run"
-  },
-  "findings": {
-    "meaningfulHistoricalObjectives": 197,
-    "genericHistoricalObjectives": 477,
-    "missingHistoricalObjectives": 189,
-    "semanticHoldoutMotifReduction": 0.2093,
-    "phaseAbstractionHoldoutReduction": 0.56122,
-    "combinedHistoricalRepresentationReduction": 0.65306,
-    "sessionGapTop10MinJaccard": 0.667
-  },
+  "schema": "indro.package-manifest/v1",
   "files": [
     {
       "path": "benchmarks/crosscheck.json",
@@ -122,13 +88,43 @@
     },
     {
       "path": "cli.mjs",
-      "bytes": 3981,
-      "sha256": "fb1a24bc401e687726536dd19ff1ed59f260129dccf0e7943b41189a5a8a6ee0"
+      "bytes": 4224,
+      "sha256": "0ceb984835b5d60d26a085b439359f15a7ffacad86e461bb97dccec773b3c29e"
     },
     {
       "path": "cli.test.mjs",
       "bytes": 1603,
       "sha256": "9ae993cccf8272e015ee51df1548c6333122e01d0b991f2a25406fa921488248"
+    },
+    {
+      "path": "desktop/adapter.mjs",
+      "bytes": 5437,
+      "sha256": "763027faadfa4c829fa100cbab87bcde93f188a59bb04a976939095135a9e2a2"
+    },
+    {
+      "path": "desktop/adapter.test.mjs",
+      "bytes": 2429,
+      "sha256": "4ba01a29044bed6937071ed8319bc7a21869923dda24c9395fad20d49fa487c9"
+    },
+    {
+      "path": "desktop/cli.mjs",
+      "bytes": 2361,
+      "sha256": "e6ee0967bfdf4618338325a24adf5fa070960038e237eb7afdc63f005a2b276b"
+    },
+    {
+      "path": "desktop/reconcile.mjs",
+      "bytes": 5660,
+      "sha256": "1be98c9deaaef9563ff1c276bf6e632e487f16c4669dfa0c9a3bd3ff7c0054f0"
+    },
+    {
+      "path": "desktop/reconcile.test.mjs",
+      "bytes": 1396,
+      "sha256": "2358da9072bb9b0fc9f24b37af378468a4fe086f26d045e67e278d11a6c157e2"
+    },
+    {
+      "path": "desktop/uia.ps1",
+      "bytes": 6615,
+      "sha256": "2bf43286f356955c76c51538227bcaf626b3b7de8f6fe6e822502205ffd1bd55"
     },
     {
       "path": "doctor.ps1",
@@ -277,8 +273,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 412,
-      "sha256": "6757c280c332f159c8537b92b8ab264bad388f317fd888e9f73711326fe34ff4"
+      "bytes": 433,
+      "sha256": "0e62b7fd199a50c546f9c811d1bed127b7ec286ed2b9654908c81f1bb0f05577"
     },
     {
       "path": "paint/artifact.mjs",

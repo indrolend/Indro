@@ -23,6 +23,7 @@ Language:
   indro capability validate <id> --json
   indro capability invoke <id> --value 0..1 --verify --authorize-write --json
   indro experiment m3b plan|run|verify|report --json
+  indro desktop authorize|reconcile|window inspect|control list|inspect|invoke|set-value --json
   indro paint verify --file PATH --width N --height N --json
   indro fl doctor --json
   indro fl plugin set --channel N --param N --value 0..1 --verify --json
@@ -81,6 +82,9 @@ if (command === 'help' || command === '--help' || command === '-h') {
 } else if (command === 'experiment' && args[0] === 'm3b') {
   const { runM3bCli } = await import('./experiment/m3b-cli.mjs');
   process.exitCode = await runM3bCli(args.slice(1));
+} else if (command === 'desktop') {
+  const { runDesktopCli } = await import('./desktop/cli.mjs');
+  process.exitCode = await runDesktopCli(args);
 } else if (command === 'godot') {
   const { runGodotCli } = await import('./godot-replay.mjs');
   process.exitCode = await runGodotCli(args);

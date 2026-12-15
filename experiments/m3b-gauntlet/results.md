@@ -21,6 +21,14 @@ The pilot validates harness behavior only and is excluded from any future confir
 
 Subsequent reconnaissance found CommandHUD's existing fresh-agent authority and retained token telemetry. The remaining live blocker is narrower: CommandHUD child agents lack the Windows UI-control tool needed to operate Paint. A corrected second offline pilot is required after regenerating the manifest.
 
+## M3-B1 bounded desktop-control probe
+
+The native Windows UI Automation boundary loaded successfully and discovered the live Paint control tree under an authorization bound to process, start time, executable, package version, expiry, allowed operations, and disposable workspace. A separate blank Paint process was resized through generic select, toggle, value, and invoke patterns with observed dimension-field readback.
+
+Export did not complete. After PNG Save As and filename readback, Save timed out and no file appeared. The adapter preserved `UNCERTAIN` and prohibited retry. CommandHUD exposure and A-D pilots were not attempted because terminal-level mutation has not yet satisfied the required postcondition.
+
+M3-B2 reconciled the same transaction without mutation. The exact Paint process remained alive with a disabled main window and an overwrite-confirmation modal for `Untitled.png`. This satisfies the explicit `PENDING` predicate and explains the blocking UIA boundary without asserting that the requested target was saved. See `uncertainty-laboratory.md` and `desktop-probe/reconciliation-pending.json`.
+
 ## Corrected offline pilot
 
 - Run: `runs/2026-10-27T02-23-20-847Z-5a5c58b6-5258-47da-ae28-524cebaccc05`
