@@ -1,8 +1,7 @@
 import random,time,json
 from pathlib import Path
 
-source=Path("recognize.py").read_text()
-exec(source[:source.index("\nresults={}")])
+from recognize import MASK, rng, functions, discover, advance
 
 def jump(f,x,n,budget=4096):
     seen={}
@@ -24,40 +23,42 @@ def jump(f,x,n,budget=4096):
 
     return x,i,None
 
-results={}
 
-for name,f in functions.items():
-    tests=0
-    resolved=0
-    costs=[]
-    periods=set()
+if __name__ == "__main__":
+    results={}
 
-    for _ in range(128):
-        seed=rng.getrandbits(64)
-        n=rng.randrange(256)
-        expected=seed
-        for i in range(n):
-            expected=f(expected)
+    for name,f in functions.items():
+        tests=0
+        resolved=0
+        costs=[]
+        periods=set()
 
-        actual,steps,period=jump(f,seed,n)
-        assert actual==expected
-        tests+=1
+        for _ in range(128):
+            seed=rng.getrandbits(64)
+            n=rng.randrange(256)
+            expected=seed
+            for i in range(n):
+                expected=f(expected)
 
-        actual,steps,period=jump(f,seed,10**18)
-        if actual is not None:
-            resolved+=1
-            costs.append(steps)
-            periods.add(period)
+            actual,steps,period=jump(f,seed,n)
+            assert actual==expected
+            tests+=1
 
-    results[name]={
-        "equivalenceTests":tests,
-        "resolved":resolved,
-        "trials":128,
-        "maxSteps":max(costs,default=None),
-        "periods":sorted(periods)
-    }
+            actual,steps,period=jump(f,seed,10**18)
+            if actual is not None:
+                resolved+=1
+                costs.append(steps)
+                periods.add(period)
 
-    print(name,results[name])
+        results[name]={
+            "equivalenceTests":tests,
+            "resolved":resolved,
+            "trials":128,
+            "maxSteps":max(costs,default=None),
+            "periods":sorted(periods)
+        }
 
-Path("convergence-capabilities.json").write_text(
-    json.dumps(results,indent=2))
+        print(name,results[name])
+
+    Path("convergence-capabilities.json").write_text(
+        json.dumps(results,indent=2))
