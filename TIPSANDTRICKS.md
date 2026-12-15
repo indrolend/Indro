@@ -14,6 +14,18 @@ This is the fast path to previously verified operational knowledge. It does not 
 
 Governing loop: **consult → observe current state → reuse → execute the smallest operation → verify → retain only leverage**.
 
+### Native test scope
+
+- Use `indro verify-native --test-regex PATTERN` with an audited build when the requested contract is a focused CTest selection. Keep the pattern with the receipt and use `ctest -N -R PATTERN` to check the selected names before execution.
+- Native objective discovery requires an unfiltered historical invocation. A successful focused CTest run establishes behavior only for its selected fixtures. For DataEngine checkpoint work, the reference and causal tests provide separate evidence from `DataEngineCheckpointTest`.
+- On a Windows assay with 3,001 history directories and a 100-record search limit, objective planning took 62.8 ms median before linear-time history enumeration and 44.1 ms afterward. The fresh checkpoint runs still cost more through the retained paths than through direct source inspection. Recheck both behavior and total cost when transferring these procedures.
+
+### Incremental behavioral verification
+
+- A deterministic check can reuse a prior verdict when all inputs it observes are unchanged and the prior evidence is still valid. A change outside the declared dependency set is relevant whenever the check can observe it. Rerun when that closure is uncertain.
+- The four-fixture Digital Breakdown assay in `experiments/incremental-verification.mjs` binds Release evidence to the executable bytes, command, fixture contract, working directory, and inherited environment. It compares every selective result with a fresh CTest execution. Its scope is the same host and fixed, argument-free fixtures with stable runtime dependencies. It rebuilds first and measures verification savings separately from build time.
+- For one batch, reuse pays when the wall time of the skipped checks exceeds evidence retrieval, fingerprinting, applicability checks, and receipt maintenance. Include initial acquisition and failed lookups when deciding whether reuse pays across a sequence.
+
 ## Reconnaissance: establish authority without exporting the world
 
 ### Repository, source identity, and runtime

@@ -405,7 +405,9 @@ export function discoverNativeVerificationWorkflow(objective, { projectRoot, rec
   for (const record of records) {
     if (record?.status !== 'pass' || record?.exitCode !== 0) continue;
     const options = nativeOptionsFromArgv(record.operation?.argv);
-    if (!options || !options.runtimeClosureDeclared || !existsSync(options.build)) continue;
+    // Natural-language native objectives currently describe unfiltered claims.
+    // Focused invocations remain available through verify-native --test-regex.
+    if (!options || options.testRegex || !options.runtimeClosureDeclared || !existsSync(options.build)) continue;
     try { if (root && realpathSync(options.root) !== root) continue; } catch { continue; }
     const claims = nativeVerificationClaims(objective);
     return {

@@ -47,6 +47,10 @@ test('native objective candidate recovers only a successful reusable historical 
   assert.deepEqual(candidate.claims, ['provenance', 'behavior', 'runtime_closure']);
   assert.deepEqual(nativeVerificationClaims('Verify native provenance.'), ['provenance']);
   assert.equal(discoverNativeVerificationWorkflow('Verify the current native test suite.', { projectRoot: root, records: [{ ...record, status: 'fail' }] }), null);
+  const focused = { ...record, id: 'focused', operation: { argv: [...argv, '--test-regex', '^probe$'] } };
+  const objective = 'Verify the current native test suite.';
+  assert.equal(discoverNativeVerificationWorkflow(objective, { projectRoot: root, records: [focused] }), null);
+  assert.equal(discoverNativeVerificationWorkflow(objective, { projectRoot: root, records: [focused, record] }).evidenceId, record.id);
   const rendered = [];
   const originalLog = console.log;
   try {

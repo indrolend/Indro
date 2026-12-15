@@ -2993,10 +2993,9 @@ function runIdsNewest(project) {
   const root = join(project.store, 'runs', project.key);
   if (!existsSync(root)) return { root, ids: [] };
   const state = readProjectState(project);
-  const ids = [];
-  if (state?.lastRunId) ids.push(state.lastRunId);
-  for (const id of readdirSync(root).sort().reverse()) if (!ids.includes(id)) ids.push(id);
-  return { root, ids };
+  const ids = readdirSync(root).sort().reverse();
+  const latest = state?.lastRunId;
+  return { root, ids: latest ? [latest, ...ids.filter(id => id !== latest)] : ids };
 }
 
 export function listRuns(project, limit = 10, { reportUnreadable = false } = {}) {
