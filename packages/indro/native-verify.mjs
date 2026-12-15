@@ -150,10 +150,37 @@ function buildGraphHashes(build) {
   }
   return names.sort().map(name => [name, fileHash(join(build, name))]);
 }
-/** A scoped, explicit-dependency CTest proof. Not a certificate of undeclared runtime dependencies. */
-export function snapshotNative({ root, build, store, configuration = 'Release', runtimeFiles = [], testRegex = null }) {
+const enemyTest = 'EnemyEvidenceScenarioTest';
+const enemyClaim = 'digital-breakdown/enemy-obstruction-checkpoint/v1';
+
+function assertEnemyTarget(root, revision) {
+  const origin = run('git', ['remote', 'get-url', 'origin'], root).trim();
+  if (!/^(https:\/\/github\.com\/|git@github\.com:)indrolend\/data-game(?:\.git)?$/.test(origin)) {
+    throw new Error('Wrong Digital Breakdown repository');
+  }
+  if (!/^[a-f0-9]{40}$/.test(revision) || run('git', ['rev-parse', 'HEAD'], root).trim() !== revision) {
+    throw new Error('Wrong Digital Breakdown revision');
+  }
+  if (run('git', ['status', '--porcelain', '--untracked-files=all'], root).trim()) {
+    throw new Error('Digital Breakdown verification requires a clean checkout');
+  }
+}
+
+function enemyWitness(output) {
+  const observations = [...output.matchAll(/^ENEMY_EVIDENCE_SCENARIO_OK detour=(\d+\.\d+) progress=(\d+\.\d+) stall=(\d+) memory=YES cognition=SEARCH_TO_ENGAGE plants=(\d+) [^\r\n]*\breacquired=YES\b[^\r\n]*$/gm)];
+  const checkpoints = [...output.matchAll(/^ENEMY_LUNGE_RUNTIME_OK trajectory_difference=(\d+\.\d+) history_only=YES\r?$/gm)];
+  if (observations.length !== 1 || checkpoints.length !== 1) return null;
+  const [detour, progress, stall, plants] = observations[0].slice(1).map(Number);
+  const trajectoryDifference = Number(checkpoints[0][1]);
+  if (detour <= 1.8 || detour >= 4 || progress <= 7 || stall > 90 || plants < 12 || trajectoryDifference <= 0.03) return null;
+  return { detour, progress, stall, plants, trajectoryDifference };
+}
+
+/** A scoped, explicit-dependency CTest proof. */
+export function snapshotNative({ root, build, store, configuration = 'Release', runtimeFiles = [], testRegex = null, enemyRevision = null }) {
   root = realpathSync(root); build = realpathSync(build); store = resolve(store);
   assertGitRoot(root);
+  if (enemyRevision !== null) assertEnemyTarget(root, enemyRevision);
   assertExternalEvidenceStore(root, store);
   const cache = readFileSync(join(build, 'CMakeCache.txt'), 'utf8');
   if (realpathSync(cacheSource(cache)) !== root) throw new Error('CMake cache belongs to another source tree');
@@ -164,6 +191,15 @@ export function snapshotNative({ root, build, store, configuration = 'Release', 
   const potentiallySkippedTests = plan.tests.filter(test => (test.properties || []).some(property =>
     (property.name === 'DISABLED' && property.value === true) ||
     property.name === 'SKIP_RETURN_CODE' || property.name === 'SKIP_REGULAR_EXPRESSION')).map(test => test.name);
+  if (enemyRevision !== null && (plan.tests.length !== 1 || plan.tests[0].name !== enemyTest || potentiallySkippedTests.length)) {
+    throw new Error('Expected one enabled EnemyEvidenceScenarioTest');
+  }
+  if (enemyRevision !== null && plan.tests[0].command) {
+    const [executable, ...args] = plan.tests[0].command;
+    if (!executable || basename(executable, process.platform === 'win32' ? '.exe' : '') !== enemyTest || args.length) {
+      throw new Error('EnemyEvidenceScenarioTest must select its native executable directly');
+    }
+  }
   const executables = new Map(); let complete = potentiallySkippedTests.length === 0;
   for (const test of plan.tests) {
     const exe = test.command?.[0];
@@ -205,6 +241,8 @@ export function snapshotNative({ root, build, store, configuration = 'Release', 
   const head = run('git', ['rev-parse', 'HEAD'], root).trim();
   const inputs = {
     root, build, configuration, testRegex, head,
+    ...(enemyRevision === null ? {} : { claim: enemyClaim, requestedRevision: enemyRevision,
+      effectiveTest: enemyTest, observationTicks: { obstruction: 1200, checkpoint: 120 } }),
     source: sourceFingerprint(root, build, store), cache: sha(cache), buildGraph,
     testPlan: digest(plan.tests),
     executables: [...executables].sort(([a], [b]) => a.localeCompare(b)),
@@ -254,6 +292,10 @@ function readReceipt(path) {
         value.snapshot.complete !== true || !Array.isArray(value.snapshot.potentiallySkippedTests) ||
         value.snapshot.potentiallySkippedTests.length !== 0 ||
         JSON.stringify(value.command) !== JSON.stringify(expectedCommand)) return null;
+      if (value.snapshot.inputs.claim === enemyClaim) {
+        const witness = enemyWitness(typeof value.witnessOutput === 'string' ? value.witnessOutput : '');
+        if (!witness || JSON.stringify(witness) !== JSON.stringify(value.witness)) return null;
+      }
     }
     return value;
   } catch { return null; }
@@ -282,25 +324,33 @@ function retainedTestEvidence(junitPath) {
 }
 
 /** Reuses only a complete current snapshot; otherwise runs CMake and CTest authority. Receipts are append-only. */
-export function verifyNative({ root, build, store, configuration = 'Release', runtimeFiles = [], runtimeClosureDeclared = false, testRegex = null }) {
+export function verifyNative({ root, build, store, configuration = 'Release', runtimeFiles = [], runtimeClosureDeclared = false, testRegex = null, enemyRevision = null, reuseOnly = false }) {
   const started = performance.now();
+  if (enemyRevision !== null) {
+    if (testRegex !== null) throw new Error('Enemy obstruction selects its own exact test');
+    testRegex = '^EnemyEvidenceScenarioTest$';
+  }
   root = realpathSync(root); build = realpathSync(build); store = resolve(store);
-  assertGitRoot(root);
-  assertExternalEvidenceStore(root, store);
-  const initialCache = readFileSync(join(build, 'CMakeCache.txt'), 'utf8');
-  if (realpathSync(cacheSource(initialCache)) !== root) throw new Error('CMake cache belongs to another source tree');
-  const beforeBuild = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex });
+  const guardStarted = performance.now();
+  const beforeBuild = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex, enemyRevision });
+  const guardMs = performance.now() - guardStarted;
+  const retrievalStarted = performance.now();
   const previous = newestReceipt(store);
+  const retrievalMs = performance.now() - retrievalStarted;
   if (runtimeClosureDeclared === true && beforeBuild.complete && previous.receipt?.status === 'PASS' &&
       previous.receipt.reusable === true && previous.receipt.snapshot?.fingerprint === beforeBuild.fingerprint &&
       previous.receipt.snapshot?.testCount === beforeBuild.testCount) {
     return { outcome: 'REUSED', reuseDecision: 'CURRENT', changedInputs: [], changedExecutables: [],
-      testCount: beforeBuild.testCount, buildMs: 0, elapsedMs: performance.now() - started, receipt: previous.filename };
+      testCount: beforeBuild.testCount, buildMs: 0, testMs: 0, guardMs, retrievalMs, elapsedMs: performance.now() - started, receipt: previous.filename };
   }
+  if (reuseOnly) return { outcome: 'BLOCKED', reuseDecision: 'NO_APPLICABLE_RECEIPT',
+    buildMs: 0, testMs: 0, guardMs, retrievalMs, elapsedMs: performance.now() - started };
   const buildStarted = performance.now();
-  run('cmake', ['--build', build, '--config', configuration], root);
+  const buildArgs = ['--build', build, '--config', configuration,
+    ...(enemyRevision === null ? [] : ['--target', enemyTest])];
+  run('cmake', buildArgs, root);
   const buildMs = performance.now() - buildStarted;
-  const before = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex });
+  const before = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex, enemyRevision });
   const sourceStableDuringBuild = beforeBuild.inputs.source === before.inputs.source;
   const reusable = runtimeClosureDeclared === true && before.complete && sourceStableDuringBuild;
   let reuseDecision = !runtimeClosureDeclared ? 'RUNTIME_CLOSURE_UNDECLARED'
@@ -329,18 +379,34 @@ export function verifyNative({ root, build, store, configuration = 'Release', ru
   const testStarted = performance.now();
   const junitDirectory = mkdtempSync(join(nativeTempRoot, 'indro-native-junit-'));
   const junitPath = join(junitDirectory, 'ctest.xml');
-  let result, testEvidence = [];
+  let result, testEvidence = [], witnessOutput = '', witness = null, executionMs = 0;
   try {
     const selection = testRegex ? ['-R', testRegex] : [];
+    const executionStarted = performance.now();
     result = spawnSync('ctest', ['--test-dir', build, '-C', configuration, ...selection, '--output-on-failure', '--output-junit', junitPath],
       { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, windowsHide: true });
+    executionMs = performance.now() - executionStarted;
     testEvidence = retainedTestEvidence(junitPath);
+    if (enemyRevision !== null && existsSync(junitPath)) {
+      const xml = readFileSync(junitPath, 'utf8');
+      const cases = [...xml.matchAll(/<testcase\b([^>]*)>([\s\S]*?)<\/testcase>/g)];
+      if (cases.length === 1 && /\bname="EnemyEvidenceScenarioTest"/.test(cases[0][1]) &&
+          !/<(?:failure|error|skipped)\b/.test(cases[0][2])) {
+        witnessOutput = cases[0][2].match(/<system-out>([\s\S]*?)<\/system-out>/)?.[1] ?? '';
+        witnessOutput = witnessOutput.replace(/^<!\[CDATA\[|\]\]>$/g, '');
+        witness = enemyWitness(witnessOutput);
+      }
+    }
   } finally { rmSync(junitDirectory, { recursive: true, force: true }); }
   const testMs = performance.now() - testStarted;
-  const after = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex });
+  const after = snapshotNative({ root, build, store, configuration, runtimeFiles, testRegex, enemyRevision });
   const stable = sourceStableDuringBuild && before.fingerprint === after.fingerprint;
-  const pass = !result.error && result.status === 0 && stable;
+  const pass = !result.error && result.status === 0 && stable &&
+    (enemyRevision === null || (before.complete && witness !== null));
   const body = { schema: 1, status: pass ? 'PASS' : 'FAIL', reusable: pass && reusable,
+    ...(enemyRevision === null ? {} : { verification: pass ? 'independently-verified' : 'failed',
+      witness, witnessOutput, buildCommand: ['cmake', ...buildArgs],
+      executionMs, verificationMs: performance.now() - testStarted - executionMs, guardMs, retrievalMs }),
     snapshot: before, command: ['ctest', '--test-dir', build, '-C', configuration,
       ...(testRegex ? ['-R', testRegex] : []), '--output-on-failure'],
     exitCode: result.status, error: result.error?.message ?? null, stable,
@@ -351,6 +417,7 @@ export function verifyNative({ root, build, store, configuration = 'Release', ru
   writeFileSync(join(store, filename), JSON.stringify(receipt, null, 2), { flag: 'wx' });
   return { outcome: pass ? 'EXECUTED' : 'FAILED', reuseDecision, changedInputs, changedExecutables,
     testCount: before.testCount, reusable: receipt.reusable,
+    ...(enemyRevision === null ? {} : { guardMs, retrievalMs, executionMs, verificationMs: receipt.verificationMs }),
     buildMs, testMs, elapsedMs: performance.now() - started, receipt: filename, exitCode: result.status, stable };
 }
 
@@ -359,6 +426,7 @@ export function nativeOptionsFromArgv(argv) {
   const marker = argv.indexOf('verify-native');
   if (marker < 0) return null;
   const args = argv.slice(marker + 1);
+  if (args.includes('--enemy-obstruction-at') || args.includes('--reuse-only')) return null;
   const get = flag => { const index = args.indexOf(flag); return index < 0 ? undefined : args[index + 1]; };
   const root = get('--root'), build = get('--build'), store = get('--store');
   if (!root || !build || !store) return null;
@@ -422,12 +490,12 @@ export function discoverNativeVerificationWorkflow(objective, { projectRoot, rec
 }
 
 export function runNativeCli(args) {
-  const valueFlags = new Set(['--root', '--build', '--store', '--configuration', '--runtime-file', '--test-regex']);
+  const valueFlags = new Set(['--root', '--build', '--store', '--configuration', '--runtime-file', '--test-regex', '--enemy-obstruction-at']);
   const values = new Map(), runtimeFiles = [];
   try {
     for (let i = 0; i < args.length; i++) {
       const flag = args[i];
-      if (flag === '--declare-runtime-closure') continue;
+      if (flag === '--declare-runtime-closure' || flag === '--reuse-only') continue;
       if (!valueFlags.has(flag)) throw new Error('Unknown verify-native argument: ' + flag);
       const value = args[++i];
       if (!value || value.startsWith('--')) throw new Error('Missing value for ' + flag);
@@ -437,11 +505,12 @@ export function runNativeCli(args) {
         values.set(flag, value);
       }
     }
-    if (!values.get('--root') || !values.get('--build') || !values.get('--store')) throw new Error('Usage: indro verify-native --root PATH --build PATH --store PATH [--configuration Release] [--test-regex REGEX] [--runtime-file PATH ...] [--declare-runtime-closure]');
+    if (!values.get('--root') || !values.get('--build') || !values.get('--store')) throw new Error('Usage: indro verify-native --root PATH --build PATH --store PATH [--configuration Release] [--test-regex REGEX | --enemy-obstruction-at SHA] [--runtime-file PATH ...] [--declare-runtime-closure] [--reuse-only]');
     const result = verifyNative({ root: values.get('--root'), build: values.get('--build'), store: values.get('--store'),
       configuration: values.get('--configuration') || 'Release', testRegex: values.get('--test-regex') || null, runtimeFiles,
+      enemyRevision: values.get('--enemy-obstruction-at') ?? null, reuseOnly: args.includes('--reuse-only'),
       runtimeClosureDeclared: args.includes('--declare-runtime-closure') });
     console.log(JSON.stringify(result));
-    return result.outcome === 'FAILED' ? 1 : 0;
+    return result.outcome === 'FAILED' ? 1 : result.outcome === 'BLOCKED' ? 2 : 0;
   } catch (error) { console.error('INDRO_NATIVE_VERIFY_ERROR ' + error.message); return 2; }
 }

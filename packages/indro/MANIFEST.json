@@ -272,8 +272,8 @@
     },
     {
       "path": "native-verify.mjs",
-      "bytes": 27547,
-      "sha256": "64fe05cc0c7c5aecf499b82c905e24beea4acf47c294343aba0ec6c6fca7ce20"
+      "bytes": 32149,
+      "sha256": "2bbc39d4bbb86222d5640c913c7bdb88e382a5507eeebd418e3d3a2a0f19c80d"
     },
     {
       "path": "native-verify.test.mjs",

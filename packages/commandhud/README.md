@@ -387,3 +387,6 @@ Set `HUD_STATE_ROOT` to isolate state in tests or automation.
 - The selected repository remains authoritative and is never silently substituted.
 - HUD never commits, pushes, publishes, deploys, resets, or cleans by default.
 - Repository scripts remain the verification adapters; GitHub Actions remains release authority.
+
+For the commit-only progress adapter and native witness assay, see
+[CommandHUD Fresh local integration](../../docs/COMMANDHUD-FRESH-INTEGRATION.md).
