@@ -57,3 +57,93 @@ def advance_affine(powers, state, n):
         n >>= 1
         i += 1
     return x[:-1]
+
+
+def prepare_representations(inputs, features):
+    return (
+        tuple(features),
+        [tuple(f(x) for f in features.values()) for x in inputs]
+    )
+
+
+def search_representations(prepared, outcomes, guided=False):
+    from itertools import combinations
+
+    names, matrix = prepared
+    outcomes = list(outcomes)
+    assert len(matrix) == len(outcomes)
+
+    rejected = {}
+    constraints = []
+    tested = pruned = checks = 0
+
+    def result(accepted, size):
+        return {
+            "minimal": accepted,
+            "dimensions": size,
+            "rejected": rejected,
+            "tested": tested,
+            "pruned": pruned,
+            "checks": checks,
+            "constraints": len(constraints)
+        }
+
+    for size in range(len(names)+1):
+        accepted = []
+
+        for indices in combinations(range(len(names)), size):
+            selected = tuple(names[i] for i in indices)
+            mask = sum(1 << i for i in indices)
+
+            if guided:
+                witness = next(
+                    (w for c, w in constraints if not mask & c),
+                    None
+                )
+                if witness is not None:
+                    rejected[selected] = witness
+                    pruned += 1
+                    continue
+
+            tested += 1
+            mapping = {}
+
+            for j, (values, outcome) in enumerate(zip(matrix, outcomes)):
+                checks += 1
+                key = tuple(values[i] for i in indices)
+
+                if key in mapping:
+                    previous, index = mapping[key]
+
+                    if previous != outcome:
+                        witness = (index, j)
+                        rejected[selected] = witness
+
+                        if guided:
+                            distinction = sum(
+                                1 << i for i in range(len(names))
+                                if matrix[index][i] != values[i]
+                            )
+                            constraints.append((distinction, witness))
+                        break
+                else:
+                    mapping[key] = (outcome, j)
+            else:
+                accepted.append(selected)
+
+        if accepted:
+            return result(accepted, size)
+
+    return result([], None)
+
+
+def discover_representations(observations, features):
+    observations = list(observations)
+    prepared = prepare_representations(
+        (x for x, y in observations), features
+    )
+    result = search_representations(
+        prepared, (y for x, y in observations)
+    )
+    return {k: result[k] for k in
+            ("minimal", "dimensions", "rejected")}
