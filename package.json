@@ -10,6 +10,7 @@
     "commandhud": "./packages/commandhud/cli.mjs"
   },
   "scripts": {
+    "audit:shadow": "node experiments/computational-capacity-2026-12/local-runtime/audit-shadow.mjs",
     "test": "npm --prefix packages/commandhud test && npm --prefix packages/indro test"
   },
   "engines": {

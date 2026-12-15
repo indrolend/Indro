@@ -57,6 +57,14 @@ Field or remote CommandHUD Fresh integration was run.
 
 ## Game optimization dogfood
 
+From the Indro repository root, run `npm run audit:shadow`. It selects
+`~/Projects/data-game` by default. Use
+`npm run --silent audit:shadow -- <repo-root> --json` for machine-readable
+output. The command compiles the reviewed read-only INDRO plan, binds
+it to the fixed Python probe, and obtains a durable receipt from local
+CommandHUD. It prints a source candidate and the next independent proof,
+using the existing CommandHUD evidence store.
+
 The workstation funnel identified the real dirty Windows checkout.
 INDRO's language checker accepted the read-only `shadow-audit.indro`
 plan. The local CommandHUD executor ran `shadow_audit.py` against that
@@ -68,8 +76,9 @@ optimization `d13e3c6f` guards the normal call, but is outside the
 checked-out HEAD's ancestry.
 
 The proof planner, given scoped source, test and configuration hashes,
-scheduled parse, build, test and smoke with zero reusable proofs. The
-language plan and Python invocation were connected manually. This is
+scheduled parse, build, test and smoke with zero reusable proofs. That
+original run connected the language plan and Python invocation manually.
+The new one-command entry point automates the reviewed binding. This is
 evidence for source triage, execution and proof scheduling, with no
 new patch, native timing or pixel-equivalence result. The separate
 pinned Digital Breakdown acquisition pilot retains its isolation gate.
