@@ -1,0 +1,9 @@
+program shadow_audit
+intent "audit the renderer's shadow normal computation before proposing an optimization"
+param target: path
+permit read
+
+flow main:
+  do orient
+  do audit ${target}
+  emit "retain source identity, lighting state, candidate, and missing runtime proof"

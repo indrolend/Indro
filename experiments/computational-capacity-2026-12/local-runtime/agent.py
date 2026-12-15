@@ -129,6 +129,7 @@ def main():
     sequence = sub.add_parser("sequence", help="Fit a candidate using observations only")
     sequence.add_argument("observations", type=Path)
     sequence.add_argument("--index", type=int, default=4096)
+    sequence.add_argument("--adaptive", action="store_true", help="Query an indexed observation file")
     args = parser.parse_args()
     if args.operation == "sequence":
         return sequence_candidate(args, parser)
@@ -149,14 +150,23 @@ def sequence_candidate(args, parser):
     if len(raw) > 16384:
         parser.error("Observation file exceeds 16 KiB")
     values = json.loads(raw)
-    if (not isinstance(values, list) or not 24 <= len(values) <= 128
+    size_ok = isinstance(values, list) and (len(values) == 192 if args.adaptive else 24 <= len(values) <= 128)
+    if (not size_ok
             or any(type(x) is not int or x.bit_length() > 64 for x in values)
             or not len(values) <= args.index <= 100000):
-        parser.error("Expected 24 to 128 bounded integers and an unseen index up to 100000")
+        parser.error("Expected 24 to 128 bounded integers (192 for --adaptive) and an unseen index up to 100000")
     sys.path.insert(0, str(ROOT.parent / "lab"))
     from blind_sequences import discover, predict
 
-    method, model, trace = discover(values)
+    if args.adaptive:
+        from adaptive_sequences import acquire
+
+        method, model, prefix, observed, trace, counters, costs = acquire(values.__getitem__, "B")
+        values = prefix
+        extra = {"observed_indexes": sorted(observed), "counters": counters, "costs": costs}
+    else:
+        method, model, trace = discover(values)
+        extra = {}
     prediction = None
     if method:
         try:
@@ -165,7 +175,8 @@ def sequence_candidate(args, parser):
             pass
     print(json.dumps({"method": method, "representation": repr(model) if method else None,
                       "index": args.index, "prediction": prediction, "hypotheses": trace,
-                      "verification": "prefix_only" if method else "no_candidate"}))
+                      "verification": ("oracle_probes_only" if args.adaptive else "prefix_only")
+                      if method else "no_candidate", **extra}))
     return 0 if prediction is not None else 1
 
 
