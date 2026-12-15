@@ -348,7 +348,7 @@ async function main() {
     return;
   }
   if (command === 'state') {
-    const value = await currentState(project);
+    const value = await currentState(project, { compact: !options.json });
     if (options.json) return console.log(JSON.stringify(value, null, 2));
     printObject({
       project: value.project.name,

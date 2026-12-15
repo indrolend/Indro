@@ -7,7 +7,7 @@ const OMIT = /^(?:yield_time_ms|max_(?:output_)?tokens|timeout_ms|session_id|cel
 const SECRET = /(?:password|secret|authorization|cookie|api[_-]?key|access[_-]?token|bearer)/i;
 const NOISE = /^(?:wait|write_stdin|functions\.wait)$/i;
 const sha = value => createHash('sha256').update(value).digest('hex');
-const stable = value => JSON.stringify(value, Object.keys(value || {}).sort());
+const stable = value => JSON.stringify(value);
 
 function clean(value, key = '') {
   if (SECRET.test(key)) return '<redacted>';
@@ -61,7 +61,7 @@ async function filesAt(location) {
   for (const entry of await readdir(location, { withFileTypes: true })) {
     const child = path.join(location, entry.name);
     if (entry.isDirectory()) found.push(...await filesAt(child));
-    else if (/\.(?:json|jsonl)$/i.test(entry.name)) found.push(child);
+    else if (/\.(?:json|jsonl|md)$/i.test(entry.name)) found.push(child);
   }
   return found.sort();
 }
@@ -94,42 +94,72 @@ function skill(recipes) {
 export async function compileRecipes(inputs, output) {
   const directory = path.resolve(output), indexFile = path.join(directory, 'references', 'recipes.json');
   const previous = existsSync(indexFile) ? JSON.parse(await readFile(indexFile, 'utf8')) : { schema: 'indro.recipe-index/v1', sources: {}, recipes: [] };
-  const recipes = new Map(previous.recipes.map(recipe => [recipe.id, recipe]));
+  const recipes = new Map((previous.candidates || previous.recipes).map(recipe => [recipe.id, recipe]));
   const sources = { ...previous.sources };
   let files = 0, calls = 0, addedSources = 0;
   for (const input of inputs) for (const filename of await filesAt(path.resolve(input))) {
     const text = await readFile(filename, 'utf8'), digest = sha(text);
     files += 1;
     if (sources[digest]) continue;
-    const extracted = callsFrom(parse(text, filename));
+    const extracted = /\.md$/i.test(filename)
+      ? markdownCalls(text)
+      : callsFrom(parse(text, filename));
     for (const call of extracted) {
       const id = recipeKey(call), current = recipes.get(id) || { id, tool: call.tool, arguments: call.arguments, uses: 0, successes: 0, failures: 0, unknown: 0 };
+      current.sources = [...new Set([...(current.sources || []), digest])];
       current.uses += 1;
       if (call.success === true) current.successes += 1;
       else if (call.success === false) current.failures += 1;
       else current.unknown += 1;
       recipes.set(id, current); calls += 1;
     }
-    sources[digest] = { bytes: Buffer.byteLength(text), calls: extracted.length };
+    sources[digest] = { filename: path.basename(filename), bytes: Buffer.byteLength(text), calls: extracted.length };
     addedSources += 1;
   }
   const retained = [...recipes.values()].filter(recipe => recipe.uses > 1 && recipe.successes > recipe.failures)
     .map(recipe => ({ ...recipe, leverage: leverage(recipe) }))
     .sort((a, b) => b.leverage - a.leverage || b.uses - a.uses || a.id.localeCompare(b.id));
-  const index = { schema: 'indro.recipe-index/v1', sources, recipes: retained };
+  const index = { schema: 'indro.recipe-index/v1', sources, candidates: [...recipes.values()], recipes: retained };
   await mkdir(path.join(directory, 'references'), { recursive: true });
   await atomic(indexFile, JSON.stringify(index, null, 2) + '\n');
   await atomic(path.join(directory, 'references', 'tools.json'), JSON.stringify([...new Set(retained.map(row => row.tool))].sort(), null, 2) + '\n');
   await atomic(path.join(directory, 'SKILL.md'), skill(retained));
   await atomic(path.join(directory, 'AGENTS.indro.md'), '# Indro competence include\n\nBefore inventing a workflow, consult `SKILL.md` and `references/recipes.json`. Use a retained recipe only when its assumptions match current state; otherwise revalidate or escalate.\n');
-  return { files, addedSources, calls, retained: retained.length, output: directory };
+  return { files, addedSources, calls, candidates: recipes.size, retained: retained.length, output: directory };
 }
 
 export async function runCompileCli(argv) {
   const outputAt = argv.indexOf('--output'), inputs = argv.filter((value, index) => !value.startsWith('--') && index !== outputAt + 1);
   if (outputAt < 0 || !argv[outputAt + 1] || inputs.length === 0) {
-    console.error('INDRO_COMPILE FAIL Usage: indro compile <transcript.json|directory>... --output <skill-directory>'); return 2;
+    console.error('INDRO_COMPILE FAIL Usage: indro compile <transcript.json|transcript.md|directory>... --output <skill-directory>'); return 2;
   }
   try { console.log(JSON.stringify(await compileRecipes(inputs, argv[outputAt + 1]))); return 0; }
   catch (error) { console.error(`INDRO_COMPILE FAIL ${error.message}`); return 1; }
+}
+
+
+function markdownCalls(text) {
+  const allowed = new Set([
+    'bash', 'sh', 'zsh', 'shell', 'powershell', 'ps1',
+    'pwsh', 'python', 'py', 'javascript', 'js',
+    'typescript', 'ts', 'cmd', 'bat'
+  ]);
+
+  const calls = [];
+  const pattern = /^\x60{3}([^\n\x60]*)\n([\s\S]*?)^\x60{3}[ \t]*$/gm;
+
+  for (const match of text.matchAll(pattern)) {
+    const language = match[1].trim().toLowerCase().split(/\s+/)[0];
+    const cmd = match[2].trim();
+
+    if (!allowed.has(language) || !cmd) continue;
+
+    calls.push({
+      tool: 'code_block',
+      arguments: clean({ language, cmd }),
+      success: null
+    });
+  }
+
+  return calls;
 }

@@ -37,3 +37,44 @@ test('extracts native commands from Codex custom calls and rejects polling noise
   assert.equal(index.recipes[0].tool, 'exec_command');
   assert.equal(index.recipes[0].arguments.cmd, 'db status');
 });
+
+
+{
+  const { test } = await import('node:test');
+  const assert = await import('node:assert/strict');
+  const fs = await import('node:fs/promises');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { compileRecipes } = await import('./recipe-compiler.mjs');
+
+  test('Markdown candidates retain provenance across imports', async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'indro-md-'));
+
+    try {
+      const a = path.join(root, 'a.md');
+      const b = path.join(root, 'b.md');
+      const output = path.join(root, 'output');
+      const fence = String.fromCharCode(96).repeat(3);
+      const block = `${fence}bash\ngit status\n${fence}\n`;
+
+      await fs.writeFile(a, block);
+      await fs.writeFile(b, '# Second conversation\n' + block);
+
+      await compileRecipes([a], output);
+      await compileRecipes([b], output);
+      await compileRecipes([a, b], output);
+
+      const index = JSON.parse(await fs.readFile(
+        path.join(output, 'references', 'recipes.json'), 'utf8'
+      ));
+
+      assert.equal(index.candidates.length, 1);
+      assert.equal(index.candidates[0].uses, 2);
+      assert.equal(index.candidates[0].unknown, 2);
+      assert.equal(index.candidates[0].sources.length, 2);
+      assert.equal(index.recipes.length, 0);
+    } finally {
+      await fs.rm(root, { recursive: true, force: true });
+    }
+  });
+}

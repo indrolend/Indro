@@ -7,6 +7,7 @@ param(
     [string]$ExecutorCredentialTarget = 'CommandHudHome/ExecutorToken',
     [string]$TunnelCredentialTarget = 'CommandHudHome/TunnelToken',
     [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CommandHud\home-remote'),
+    [string]$ProjectStateRoot = (Join-Path $env:LOCALAPPDATA 'CommandHud'),
     [int]$MaxRestartsPerHour = 12
 )
 
@@ -16,6 +17,7 @@ $ErrorActionPreference = 'Stop'
 if (-not (Test-Path -LiteralPath $WorkerScript)) { throw "Home executor was not found at '$WorkerScript'." }
 if (-not (Test-Path -LiteralPath $CloudflaredPath)) { throw "cloudflared was not found at '$CloudflaredPath'." }
 if (-not (Test-Path -LiteralPath $CredentialModulePath)) { throw "Credential helper was not found at '$CredentialModulePath'." }
+if (-not (Test-Path -LiteralPath (Join-Path $ProjectStateRoot 'projects'))) { throw "CommandHUD project registry was not found under '$ProjectStateRoot'." }
 
 Import-Module $CredentialModulePath -Force
 New-Item -ItemType Directory -Force -Path $StateRoot | Out-Null
@@ -59,6 +61,7 @@ while ($true) {
     $homeProcess = $null
     $tunnel = $null
     try {
+        $env:HUD_STATE_ROOT = $ProjectStateRoot
         $env:COMMANDHUD_HOME_TOKEN = $executorToken
         $homeProcess = Start-Process -FilePath 'node.exe' -ArgumentList @($WorkerScript) -WindowStyle Hidden -PassThru `
             -RedirectStandardOutput (Join-Path $StateRoot 'home-stdout.log') `

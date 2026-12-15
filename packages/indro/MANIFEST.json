@@ -272,13 +272,13 @@
     },
     {
       "path": "native-verify.mjs",
-      "bytes": 27547,
-      "sha256": "64fe05cc0c7c5aecf499b82c905e24beea4acf47c294343aba0ec6c6fca7ce20"
+      "bytes": 28114,
+      "sha256": "1633cbd7567f392ab9249947b27bae9b52d380cf0ca2d3339355f2a0b0e80ea2"
     },
     {
       "path": "native-verify.test.mjs",
-      "bytes": 40605,
-      "sha256": "434440b0ddd14fbba6f2ece80f7fa577d5b88745f2fd019851b9e84a81c015ff"
+      "bytes": 41338,
+      "sha256": "e7a257e52b119191678f85af654d2eb3606d663d040f227f9769e77e82f965f9"
     },
     {
       "path": "objective-resolution.mjs",

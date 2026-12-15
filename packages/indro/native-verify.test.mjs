@@ -338,6 +338,22 @@ test('Codex tool-call tracing does not invalidate reusable native proof', () => 
   }
 });
 
+test('Codex per-call PATH launcher shims do not invalidate reusable native proof', () => {
+  const f = fixture();
+  const previous = process.env.PATH;
+  try {
+    assert.equal(verifyNative(f).outcome, 'EXECUTED');
+    const shims = process.platform === 'win32'
+      ? String.raw`C:\Users\fixture\.codex\tmp\arg0-windows\codex-arg0ABC;C:\Users\fixture\AppData\Roaming\npm\node_modules\@openai\codex\vendor\codex-path;`
+      : '/home/fixture/.codex/tmp/arg0-linux/codex-arg0ABC:/home/fixture/@openai/codex/vendor/codex-path:';
+    process.env.PATH = shims + previous;
+    assert.equal(verifyNative(f).outcome, 'REUSED');
+  } finally {
+    process.env.PATH = previous;
+    rmSync(f.parent, { recursive: true, force: true });
+  }
+});
+
 for (const property of ['DISABLED TRUE', 'SKIP_RETURN_CODE 0', 'SKIP_REGULAR_EXPRESSION PASS']) {
   test(`CTest ${property} cannot produce reusable proof despite exit code zero`, () => {
     const f = fixture();

@@ -9,9 +9,17 @@ import { fileURLToPath } from 'node:url';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const digest = value => sha(JSON.stringify(value));
 const nativeTempRoot = tmpdir();
+const pathSeparator = process.platform === 'win32' ? ';' : ':';
+const proofEnvironmentValue = (key, value) => key.toUpperCase() === 'PATH' && value
+  ? value.split(pathSeparator).filter(entry =>
+    !/[\\/]\.codex[\\/]tmp[\\/]arg0-[^\\/]+[\\/]codex-arg0/i.test(entry)
+    && !/[\\/]@openai[\\/]codex[\\/].*[\\/]codex-path$/i.test(entry)).join(pathSeparator)
+  : value;
 const proofEnvironment = env => Object.entries(env)
   // Codex assigns a fresh tracing ID to every tool call; it cannot affect CMake or CTest behavior.
   .filter(([key]) => key !== 'CODEX_TOOL_CALL_ID')
+  // Codex prepends per-call launcher shims. Tool bytes and resolved paths are fingerprinted separately.
+  .map(([key, value]) => [key, proofEnvironmentValue(key, value)])
   .sort(([a], [b]) => a.localeCompare(b));
 const inside = (root, file) => { const r = relative(root, file); return r !== '' && r !== '..' && !r.startsWith(`..${sep}`) && !isAbsolute(r); };
 function assertExternalEvidenceStore(root, store) {
@@ -217,7 +225,7 @@ export function snapshotNative({ root, build, store, configuration = 'Release', 
     environmentDigest: digest(proofEnvironment(process.env)),
     environment: Object.fromEntries(['PATH', 'INCLUDE', 'LIB', 'CC', 'CXX', 'CMAKE_GENERATOR', 'CTEST_PARALLEL_LEVEL',
       'LD_LIBRARY_PATH', 'DYLD_LIBRARY_PATH', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'LOCALAPPDATA', 'HOME',
-      'XDG_DATA_HOME'].map(k => [k, process.env[k] ?? null])),
+      'XDG_DATA_HOME'].map(k => [k, proofEnvironmentValue(k, process.env[k] ?? null)])),
   };
   return { fingerprint: digest(inputs), inputs, testCount: plan.tests.length, complete, potentiallySkippedTests };
 }

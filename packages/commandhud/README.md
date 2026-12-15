@@ -100,6 +100,8 @@ This checkpoint deliberately does not yet claim structured questions/approvals, 
 
 The default route is the local `codex/ollama` harness. The external `codex/local` harness is visible as an explicit escalation choice, and the routing response records `automaticPaidFallback: false`. Starting, stopping, and discarding work always require a deliberate tool call; the widget adds review and confirmation controls but does not become authority. The plugin can be carried through a private authenticated tunnel, which must remain live while ChatGPT uses it.
 
+The Windows home worker uses `%LOCALAPPDATA%\CommandHud` as the single project registry and evidence authority. `Invoke-CommandHudHomeWorker.ps1` passes that location explicitly to its child worker; use `-ProjectStateRoot` only for a deliberate migration or isolated test. Lifecycle logs remain under `%LOCALAPPDATA%\CommandHud\home-remote`. Start, stop, and restart the scheduled service only through `CommandHudHomeControl.ps1` so the parent can terminate both the worker and tunnel. A canonical health check is `node packages/commandhud/cli.mjs projects --json` from the Indro repository, followed by the remote `commandhud.projects` tool when validating tunnel parity.
+
 `hud compare-files` is an immutable typed operation: it records both absolute identities, exact SHA-256 values, equality status, raw JSON, process outcome, and repository currency. Absolute paths allow source-to-built or source-to-installed comparisons; filenames, sizes, and timestamps never substitute for byte equality.
 
 On Windows, `hud service <name>` performs a validated read-only service probe and records status, start type, process identity, dependencies, dependents, raw JSON, and Git currency as one immutable operation. The runtime owns the encoded PowerShell transport; the caller supplies only a restricted service name, never executable text.
@@ -107,6 +109,12 @@ On Windows, `hud service <name>` performs a validated read-only service probe an
 `hud service-reset-plan <name>` recursively observes dependent services and records a deterministic dependent-first stop order and reverse start order. It excludes previously stopped dependents from both actions and reports running services that cannot stop as blockers. This operation is planning only and never changes service state.
 
 ## Terminal-only HUD
+
+The prompt shows local time, the current repository path, the last observed Git branch and status, and the previous command duration. The shell retains the working directory and uses the provider selected at startup. Commands still launch child processes, so PowerShell variables and functions are scoped to a command.
+
+Automatic receipts show the recorded execution start with its local UTC offset. AT_COMPLETION refers to the repository fingerprint captured when the run finished. Historical /copy and /context check current currency separately. Small output is included directly and may expand once provenance is added. Large terminal output keeps a bounded head and tail. Use /find or /raw for the omitted part.
+
+On Windows, run node packages/commandhud/bench-terminal.mjs packages/commandhud <game-root> <game-build> 8 from Indro to compare warmed PowerShell, fresh PowerShell, the recorded shell session, receipt delivery, and historical retrieval. Set HUD_BENCH_CLIPBOARD=1 only when the benchmark should use the actual system clipboard. The game build needs MenuNavigationTest. The benchmark uses a temporary evidence store and excludes physical terminal rendering from its delivery timer.
 
 Run `hud shell` for a persistent terminal interface over the same immutable evidence and reduction system as the desktop command bar. Paste ordinary commands directly; CommandHUD executes them in the selected shell, displays the shortened result, and automatically copies that identical ChatGPT-ready context to the clipboard while retaining complete stdout and stderr.
 
