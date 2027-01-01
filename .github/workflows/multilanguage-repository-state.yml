@@ -65,6 +65,69 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: Check out DATA game (native C++)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: indrolend/data-game
+          ref: 1874b5d6b4c44e1d84a307b3a2b94818219fe955
+          path: fixtures/data-game
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check out Browser SPA (JavaScript)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: indrolend/basic-browser-spa
+          ref: 51948af43c031ebbe3b8a5576ff682005dc61329
+          path: fixtures/basic-browser-spa
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check out DATA workstation tools (PowerShell)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: indrolend/data-game-tools
+          ref: cf647f8209090dce8a5a1745a01a6ecadd9e3313
+          path: fixtures/data-game-tools
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check out Brokeman (PowerShell)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: indrolend/brokeman
+          ref: 4e58c05c1033301a35d7db04c9d943201c7e9b5b
+          path: fixtures/brokeman
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check out WebGL particle engine (JavaScript)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: indrolend/webgl-particle-engine
+          ref: b6a4afb6f6208f633411d7b0b180aceb735bb90f
+          path: fixtures/webgl-particle-engine
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check out Runtime tools mine (Python, initial commit)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: indrolend/runtime-tools-mine
+          ref: d41e1a68327b0df2de46528c8b4ff7f8e9b444c0
+          path: fixtures/runtime-tools-mine
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check out INDRO production (assets, initial commit)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: indrolend/indro-production
+          ref: a9f28d5132cce09532c30008f2bee7925a190617
+          path: fixtures/indro-production
+          fetch-depth: 2
+          persist-credentials: false
+
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -96,7 +159,7 @@ jobs:
             printf '%s,%s,%s,%s,%s\n' "$repository" "$language" "$phase" "$(( (end-start)/1000000 ))" "$evidence_id" >> "$evidence/measurements.csv"
           }
 
-          for specification in 'ripgrep:Rust' 'cobra:Go' 'express:JavaScript' 'fmt:C++'; do
+          for specification in 'ripgrep:Rust' 'cobra:Go' 'express:JavaScript' 'fmt:C++' 'data-game:C++/DATA' 'basic-browser-spa:JavaScript/SPA' 'data-game-tools:PowerShell' 'brokeman:PowerShell' 'webgl-particle-engine:JavaScript/WebGL' 'runtime-tools-mine:Python' 'indro-production:Production'; do
             repository="${specification%%:*}"
             language="${specification#*:}"
             export HUD_STATE_ROOT="$evidence/state/$repository"
@@ -112,11 +175,34 @@ jobs:
             grep -q ' reuse=reused$' "$evidence/receipts/$repository-warm.txt"
             test "$(sed -n 's/^EVIDENCE=//p' "$evidence/receipts/$repository-warm.txt" | tail -n 1)" = "$cold_evidence"
 
-            git checkout --quiet --detach HEAD^
+            if git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+              git checkout --quiet --detach HEAD^
+            else
+              # Single-commit repositories cannot supply HEAD^; mutate only the fixture worktree.
+              printf 'indro repository-state probe\\n' > .indro-repository-state-probe
+            fi
             run_probe "$repository" "$language" changed-head
-            grep -q ' reuse=invalidated$' "$evidence/receipts/$repository-changed-head.txt"
+            grep -q ' reuse=invalidated
+            run_probe "$repository" "$language" restored
+            grep -q ' reuse=reused$' "$evidence/receipts/$repository-restored.txt"
+            test "$(sed -n 's/^EVIDENCE=//p' "$evidence/receipts/$repository-restored.txt" | tail -n 1)" = "$cold_evidence"
+            test -z "$(git status --short)"
+          done
+
+          cd "$GITHUB_WORKSPACE"
+          find evidence -type f ! -name manifest.sha256 -print0 | sort -z | xargs -0 sha256sum > evidence/manifest.sha256
+
+      - name: Retain measured evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: multilanguage-repository-state-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+ "$evidence/receipts/$repository-changed-head.txt"
             test "$(sed -n 's/^EVIDENCE=//p' "$evidence/receipts/$repository-changed-head.txt" | tail -n 1)" != "$cold_evidence"
 
+            rm -f .indro-repository-state-probe
             git checkout --quiet --detach "$original"
             run_probe "$repository" "$language" restored
             grep -q ' reuse=reused$' "$evidence/receipts/$repository-restored.txt"
